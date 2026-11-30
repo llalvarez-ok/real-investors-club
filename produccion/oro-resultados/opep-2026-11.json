@@ -1,0 +1,39 @@
+{
+  "id": "opep-2026-11",
+  "fecha": "2026-11-29",
+  "hora_ny": "18:15",
+  "ventana_min": 225,
+  "dia": "Dom 29/11",
+  "nombre": "reunión de la OPEP+",
+  "formato": "historia",
+  "gancho": "La OPEP+ no decidió nada… y el oro tampoco",
+  "esperado": "¿más o menos petróleo?",
+  "salio": "ni más ni menos",
+  "anual": "las cuotas de 2027 pasan al 6 de junio de 2027 (o antes); las de ahora siguen igual. El petróleo subió 1,3 % desde el viernes",
+  "comparacion": "sin pista",
+  "frase_dato": "La OPEP+ postergó la decisión de cuánto petróleo producir en 2027 hasta junio. Por ahora, todo sigue igual.",
+  "esperado_oro": "nada claro",
+  "titulo2": "¿POR QUÉ NO SE MOVIÓ?",
+  "marca": "ABRE EL MERCADO",
+  "pie_etiqueta": "Contexto",
+  "porque": [
+    "La OPEP+ <b>no cambió nada</b>: Irak no aceptó el cálculo de su capacidad y la decisión pasó a <b>junio de 2027</b>.",
+    "Sin decisión, el oro <b>no tuvo de dónde agarrarse</b>: abrió en 3.693, tocó 3.731 y cuatro horas después estaba igual.",
+    "El lunes bajó a <b>3.653</b> (−1,1 % desde la apertura) con el <b>dólar subiendo</b>: el mercado mira la Fed del 9/12, no el petróleo."
+  ],
+  "aprendizaje": "En noviembre, de 7 fechas, en <b>5 hubo señal</b> y el oro hizo lo que suele <b>las 5 veces</b> (en el PPI, solo por unos minutos). En las otras 2 (Warsh y la OPEP+) no hubo señal y siguió la tendencia.",
+  "encuesta": "¿Qué hace el oro antes de la Fed?",
+  "opciones": [
+    "Sube",
+    "Baja"
+  ],
+  "proxima": {
+    "fecha": "Mié 9/12",
+    "nombre": "Decisión de la Fed",
+    "hora": "16:00 ARG",
+    "regla": "Si la Fed <b>sube la tasa</b>, el oro suele <b>bajar</b>. Si <b>no la sube</b>, suele <b>subir</b>."
+  },
+  "fuentes": "OPEP, AP (ABC News), The Washington Post",
+  "despues": "Abrió el domingo a la noche en <b>3.693</b>, tocó <b>3.731</b> y a la medianoche estaba en <b>3.693</b>.",
+  "dias_antes": 3
+}

@@ -25,7 +25,7 @@ NY, AR = ZoneInfo("America/New_York"), ZoneInfo("America/Argentina/Buenos_Aires"
 
 def reaccion(c):
     t0 = datetime.fromisoformat(f'{c["fecha"]}T{c["hora_ny"]}').replace(tzinfo=NY)
-    d = yf.Ticker("GC=F").history(start=(t0 - timedelta(days=1)).date().isoformat(),
+    d = yf.Ticker("GC=F").history(start=(t0 - timedelta(days=c.get("dias_antes", 1))).date().isoformat(),
                                   end=(t0 + timedelta(days=2)).date().isoformat(), interval="5m")["Close"].dropna()
     d.index = d.index.tz_convert(NY)
     antes = d[d.index < t0]
@@ -38,7 +38,7 @@ def reaccion(c):
         raise SystemExit("Todavía no hay velas después del dato")
     p1 = float(post.iloc[-1])
     ext = float(post.min()) if p1 < p0 else float(post.max())
-    ventana = d[(d.index >= t0 - timedelta(hours=2)) & (d.index <= t0 + timedelta(hours=3))]
+    ventana = d[(d.index >= t0 - timedelta(hours=2)) & (d.index <= t0 + timedelta(minutes=max(180, c.get("ventana_min", 60))))]
     r = dict(p0=p0, p1=p1, ext=ext, pct=(p1 / p0 - 1) * 100, pct_ext=(ext / p0 - 1) * 100,
              hora_ar=t0.astimezone(AR).strftime("%H:%M"), ventana=ventana, t0=t0, h=h)
     print(f"Oro antes del dato {p0:.1f} → {h} min después {p1:.1f} ({r['pct']:+.2f} %); extremo {ext:.1f} ({r['pct_ext']:+.2f} %)")
