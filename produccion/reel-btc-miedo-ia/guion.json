@@ -1,0 +1,52 @@
+{
+ "titulo": "Bitcoin: ¿quién ganó con el miedo?",
+ "pantalla": {
+  "cincuenta y nueve mil": "59.000",
+  "cuarenta y dos mil": "42.000",
+  "dos mil catorce": "2014",
+  "dieciocho": "18",
+  "catorce": "14",
+  "dos mil diecisiete": "2017",
+  "veintiséis de noviembre": "26 de noviembre",
+  "cincuenta y cinco mil": "55.000",
+  "seis de cada diez": "6 de cada 10"
+ },
+ "bloques": [
+  {
+   "id": "01",
+   "etiqueta": "BITCOIN"
+  },
+  {
+   "id": "02",
+   "etiqueta": "MIÉRCOLES"
+  },
+  {
+   "id": "03",
+   "etiqueta": "JUEVES Y VIERNES"
+  },
+  {
+   "id": "04",
+   "etiqueta": "LO QUE TE PROMETÍ"
+  },
+  {
+   "id": "05",
+   "etiqueta": "LA HISTORIA"
+  },
+  {
+   "id": "06",
+   "etiqueta": "MI OPINIÓN"
+  },
+  {
+   "id": "07",
+   "wav": "07ig",
+   "etiqueta": "CIERRE",
+   "solo": "ig"
+  },
+  {
+   "id": "07",
+   "wav": "07yt",
+   "etiqueta": "CIERRE",
+   "solo": "yt"
+  }
+ ]
+}

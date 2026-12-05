@@ -17,8 +17,8 @@ insinúa manipulación sin pruebas). ~195 palabras, ~62 s.
 - Liquidaciones: unos US$ 3.550–3.620 M en 24 h en todo el mercado cripto (04/12); 2.318 M en una hora.
 - Índice de miedo de CoinMarketCap: 4, mínimo histórico (Alternative.me: 6, no es récord).
 - BIP-360 (borrador desde 11/02/2026) y BIP-361: propuestas, nada activado.
-- Estadística propia: 18 caídas de −15 % o más en dos días desde 09/2014; a 6 meses 15 de 18 más arriba (83 %); un semestre
-  cualquiera: 64 % (6 de cada 10). Peor caso: 09/12/2017, −49 % a 6 meses y −76 % a 1 año.
+- Estadística propia: 18 caídas de −15 % o más en dos días desde 09/2014; a 182 días, 14 de 18 más arriba (78 %; con 180 días
+  da 15: el caso de 02/2018 queda en cero, por eso se usa el número prudente); un semestre cualquiera (mismo método): 64,3 % (6 de cada 10). Peor caso: 09/12/2017, −49 % a 6 meses y −76 % a 1 año.
 
 ## Texto para la voz
 - **01 (cuadro 0: cara de Lean, «−25 %», candado dorado cerrado, «¿QUIÉN GANÓ?»):** Bitcoin pasó de casi cincuenta y nueve mil a menos de cuarenta y dos mil en tres días, por miedo a la inteligencia artificial. Al final te digo quién ganó con ese miedo.
@@ -26,7 +26,7 @@ insinúa manipulación sin pruebas). ~195 palabras, ~62 s.
 - **03 (por qué asusta):** Tu Bitcoin está detrás de un candado que ve todo el mundo. La llave es solo tuya. El miedo: que alguien la fabrique mirando el candado.
 - **04 (jueves y viernes):** Jueves y viernes: muchos habían comprado con plata prestada. El precio baja, los obligan a vender, y esas ventas lo hunden más. En un solo día se likidaron unos tres mil seiscientos miyones de dólares en cripto.
 - **05 (la promesa):** Lo que te prometí: hasta hoy, no hay ni una prueba de que alguien abriera el candado. El miedo hizo que unos vendieran barato… y otros compraran barato.
-- **06 (estadística):** Desde dos mil catorce, Bitcoin cayó así dieciocho veces. Seis meses después, en quince estaba más arriba; en un semestre cualquiera, seis de cada diez. Pero en dos mil diecisiete perdió la mitad en seis meses. Son pocos casos: no es una regla.
+- **06 (estadística):** Desde dos mil catorce, Bitcoin cayó así dieciocho veces. Seis meses después, en catorce estaba más arriba. En un semestre cualquiera, eso pasa seis de cada diez veces. Pero en dos mil diecisiete siguió cayendo: perdió la mitad en seis meses. Son pocos casos: no es una regla.
 - **07 (opinión de Lean, a elegir por él):** ver opciones en el chat del 05/12.
 - **08ig:** Y vos, ¿qué hiciste? Dejalo con un emoji: verde, aguanté; amarillo, estoy mirando; rojo, vendí.
 - **08yt:** Y vos, ¿vendiste o aguantaste? Suscribite a Real Investors Club.
