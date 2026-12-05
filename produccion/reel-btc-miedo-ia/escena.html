@@ -266,7 +266,7 @@ const P = [
   }, { empuje: .8 }),
   // en tres días: el gráfico horario real 02/12 → 04/12 con el contador
   plano(t01.dolares - .1, 'caida', (t, k, q) => {
-    rojoVelo(.12); const h = lerp(I_03, NH - 1, io(ramp(t, t01.tres, Math.max(1.2, t01.treinta - t01.tres - .3))));
+    rojoVelo(.12); const h = lerp(I_03 + .35 * (NH - 1 - I_03), NH - 1, io(ramp(t, t01.tres, Math.max(1.2, t01.treinta - t01.tres - .3))));
     const G = grafico(H, { i0: I_02 - 2, i1: NH + 2, v0: 40000, v1: 61500 }, { caja: [160, 560, 700, 560], hasta: h,
       fechas: [[hidx('2026-12-02 12:00'), '02/12'], [hidx('2026-12-03 12:00'), '03/12'], [hidx('2026-12-04 12:00'), '04/12']] });
     nivel(G, INI_V, ORO, ramp(t, t01.tres, .4), null, { punteada: true, grosor: 3 });
@@ -302,8 +302,8 @@ const P = [
   }, { giro: -2 }),
   // «Al final te digo quién»: de cerca, sello AL FINAL sobre la moneda
   plano(t01.final, 'al-final', (t, k, q) => {
-    oroVelo(.2, 900); moneda(560, 900, 300, Math.PI + .25 * Math.sin(t * 1.6), '₿', { dorso: '?' });
-    sello(['AL FINAL', 'te digo quién'], 470, 600, ORO, ramp(t, t01.final, .35), { fs: 104, rot: -8, ancho: 520 });
+    oroVelo(.2, 900); moneda(560, 950, 290, Math.PI + .25 * Math.sin(t * 1.6), '₿', { dorso: '?' });
+    sello(['AL FINAL', 'te digo quién'], ZC, 540, ORO, ramp(t, t01.final - .2, .35), { fs: 88, rot: -4, ancho: 440 });
   }, { empuje: 1.5, giro: 1.5 }),
 
   // ── 02 · miércoles: el aviso
