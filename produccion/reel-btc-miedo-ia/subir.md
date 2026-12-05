@@ -2,8 +2,8 @@
 
 - **Pedido de Lean:** nuestra versión de dos Reels ajenos (DgiY91kRZ1A y Dgi_MfStmgJ) con su enfoque. Su frase literal
   («nada corre peligro… te hacen creer») no pasó cumplimiento; Lean eligió la opción A y sumar el seguimiento del 26/11.
-- **Guion:** `guion-v2.md` y `textos-voz.json` (Valeria: APROBADO CON CAMBIOS; Laura: APTO CON CAMBIOS).
-- **Voz:** clon de Lean (Qwen3-TTS, referencia: 10 s del vivo del 02/11, tramo de Boca), cuerpo de corrido semilla 11, cierre IG semilla 11 y YT semilla 23; verificada con whisper. **Contenido sintético: sí.**
+- **Guion vigente: v3** (`guion-v3.md`, `textos-voz-v3.json`; Gonzalo, con los cambios de Valeria). Lean rechazó la v2 (audio sin pausas, «Bitcoin» mal dicho): la v3 se dice «Bítcoin», va frase por frase con pausas (`herramientas/cine/clon_frases.py`) y abre una intriga cada 10-13 s.
+- **Voz:** clon de Lean (Qwen3-TTS, referencia: 10 s del vivo del 02/11, tramo de Boca), 44 frases con 3 semillas (7, 11, 23) y la mejor elegida por whisper, altura, final y velocidad; pausas de 0,30 a 0,65 s. **Contenido sintético: sí.**
 - **Animación:** Renata (`escena.html`, expediente cine sin fotos; candado en vector; gráficos reales). Cara de Lean solo en el cuadro 0 y en la tarjeta de IG.
 - **Archivos:** `RIC-reel-btc-miedo-ig.mp4` (72,9 s) y `-yt.mp4` (69,7 s), −14 LUFS.
 - **Datos:** Yahoo Finance (BTC-USD): 58.868 (02/12) → mínimo 41.825 (04/12); 18 caídas de −15 % o más en dos días desde 2014, 14 de 18 más arriba a 182 días, base 6 de cada 10; 2017 −50 % a 6 meses. Aviso del 02/12 de NSA, CISA y la Casa Blanca (The Record, The Register). Liquidaciones ~US$ 3.600 M en 24 h (CoinGlass, vía Bitcoin.com News y Bloomingbit).
@@ -13,9 +13,9 @@
 
 Bitcoin cayó de casi 59.000 a menos de 42.000 en tres días. ¿Quién ganó con ese miedo? 👇
 
-El miércoles, Estados Unidos avisó que la inteligencia artificial encontró fallas en parte de la criptografía y pidió pasar a sistemas más seguros. Aclaró que no es una amenaza inmediata. Después corrió un rumor, sin pruebas, de que ya se podía romper Bitcoin.
+El miércoles, Estados Unidos avisó que la inteligencia artificial encontró fallas en parte de la criptografía y pidió pasar a sistemas más seguros. Aclaró que no es una amenaza inmediata. Después corrió un rumor, sin pruebas, de que esa criptografía ya se podía romper.
 
-Jueves y viernes: efecto dominó. Muchos habían comprado con plata prestada, los obligaron a vender y esas ventas lo hundieron más (unos 3.600 millones de dólares liquidados en un día en todo el mercado cripto).
+El jueves cayó por miedo y el viernes por un rumor. Y acá viene lo raro: muchos de los que vendieron no eligieron vender. Habían comprado con plata prestada, los obligaron a vender y esas ventas lo hundieron más (unos 3.600 millones de dólares liquidados en un día en todo el mercado cripto).
 
 Hasta hoy no hay ni una prueba de que alguien haya roto la seguridad de Bitcoin. Y el miedo siempre le sirve a alguien: el que vende asustado le vende barato al que espera.
 
