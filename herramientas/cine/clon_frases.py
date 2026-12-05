@@ -12,8 +12,8 @@ Pasos:
 
 <textos.json>: {"01": ["frase.", "frase."], ..., "07ig": [...], "07yt": [...]} (una lista de frases por bloque).
 Elección: whisper (que diga todas las palabras), altura cerca de la mediana de todas las frases (±1,5 semitonos), final que
-no suba salvo en preguntas, y velocidad entre 2,4 y 3,4 palabras por segundo. Pausas al armar: 0,30 s después de coma final,
-0,42 s después de punto, 0,55 s después de «?» o «…» y 0,65 s entre bloques.
+no suba salvo en preguntas, y velocidad entre 2,4 y 3,4 palabras por segundo. Pausas al armar: 0,25 s después de coma final,
+0,32 s después de punto, 0,45 s después de «?» o «…» y 0,42 s entre bloques (más el aire de 0,12 s de cada recorte).
 """
 import json, os, re, subprocess, sys, unicodedata, difflib
 import numpy as np, soundfile as sf
@@ -41,13 +41,14 @@ def frases(textos, d):
     print(sum(1 for _ in claves(T)), "frases")
 
 
-def recorte(a, sr, antes=.04, despues=.12):
+def recorte(a, sr, antes=.12, despues=.12):
+    # antes=.12: con .04 se comía el arranque de consonantes sordas («Quedó» → «Edó», Valeria 05/12/2026)
     fr = int(.01 * sr)
     e = np.array([np.sqrt(np.mean(a[i:i + fr] ** 2)) for i in range(0, max(1, len(a) - fr), fr)])
     act = np.where(20 * np.log10(e + 1e-9) > -42)[0]
     if not len(act): return a
     i0 = max(0, int((act[0] * .01 - antes) * sr)); i1 = min(len(a), int(((act[-1] + 1) * .01 + despues) * sr))
-    x = a[i0:i1].copy(); n = int(.015 * sr); x[:n] *= np.linspace(0, 1, n); m = int(.06 * sr); x[-m:] *= np.linspace(1, 0, m)
+    x = a[i0:i1].copy(); n = int(.015 * sr); x[:n] *= np.linspace(0, 1, n)  # n = 15 ms; m = int(.06 * sr); x[-m:] *= np.linspace(1, 0, m)
     return x
 
 
@@ -69,7 +70,7 @@ def elegir(d, semillas):
             p = f"{d}/s{s}/{k}.wav"
             if not os.path.exists(p): continue
             x = a16(p)
-            segs, _ = m.transcribe(x, language="es", initial_prompt=f)
+            segs, _ = m.transcribe(x, language="es")  # sin initial_prompt: con el texto de pista whisper «oía» lo que no se dijo
             oido = " ".join(z.text for z in segs)
             # «Bítcoin» → whisper escribe Bitcoin; nz quita tildes, así que coinciden
             ratio = difflib.SequenceMatcher(a=nz(f), b=nz(oido), autojunk=False).ratio()
@@ -102,9 +103,10 @@ def elegir(d, semillas):
 
 def pausa_tras(f):
     f = f.strip()
-    if f.endswith("?") or f.endswith("…") or f.endswith("..."): return .55
-    if f.endswith(","): return .30
-    return .42
+    # pausas acortadas el 05/12/2026 (Valeria: 151 palabras/min era poco; la vara pide 2,6 a 3,3 palabras/s)
+    if f.endswith("?") or f.endswith("…") or f.endswith("..."): return .45
+    if f.endswith(","): return .25
+    return .32
 
 
 def armar(textos, guion, d, out, v):
@@ -154,7 +156,7 @@ def armar(textos, guion, d, out, v):
         pal_p = [[x0, x1, VOZ_A_PANTALLA(wd)] for x0, x1, wd in pal]
         R["bloques"].append({"id": b["id"], "nombre": b["id"], "ini": round(t, 3), "dur": round(tb, 3), "etiqueta": b.get("etiqueta", ""),
                              "palabras": pal_p, "subs": agrupar(pal_p, pant)})
-        t += tb + (.65 if j < len(bl) - 1 else 0)
+        t += tb + (.42 if j < len(bl) - 1 else 0)
     R["total"] = round(t + .3, 2)
     json.dump(R, open(f"{out}/tiempos-{v}.json", "w"), ensure_ascii=False)
     open(f"{out}/tiempos-{v}.js", "w").write("window.T=" + json.dumps(R, ensure_ascii=False) + ";")
