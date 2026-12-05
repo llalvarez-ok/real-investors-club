@@ -642,18 +642,27 @@ arrancar({
 // con la siguiente solo si las dos entran en dos renglones (44 letras).
 (() => { const PEGA = new Set(['le', 'les', 'lo', 'ese', 'esa', 'tu', 'mis', 'muy', 'mucho', 'ya', 'eso']), INICIO = new Set(['con', 'que', 'y', 'pero', 'a', 'en', 'para', 'por', 'sin', 'si', 'no', 'hasta', 'al', 'unos']),
     L = a => a.map(w => w[2]).join(' ').length, D = a => a[a.length - 1][1] - a[0][0];
-  const fr = []; for (const bl of T.bloques) { let f = []; bl.subs.forEach((w, i) => { f.push(w); if (/[.?!…]$/.test(w[2]) || i === bl.subs.length - 1) { fr.push(f); f = []; } }); }
-  let o = []; for (const f of fr) { if (L(f) <= 42 || f.length < 4) { o.push({ p: f }); continue; }
+  const fr = []; T.bloques.forEach((bl, nb) => { let f = []; bl.subs.forEach((w, i) => { f.push(w); if (/[.?!…]$/.test(w[2]) || i === bl.subs.length - 1) { f.bl = nb; fr.push(f); f = []; } }); });
+  let o = []; for (const f of fr) { if (L(f) <= 42 || f.length < 4) { o.push({ p: f, bl: f.bl }); continue; }
     let mej = 2, pm = -1e9; for (let j = 2; j < f.length - 1; j++) { const ant = f[j - 1][2], sig = norm(f[j][2]);
       const p = -Math.abs(L(f.slice(0, j)) - L(f) / 2) / 3 + (/,$/.test(ant) ? 14 : 0) + (INICIO.has(sig) ? 8 : 0) - ((ENLACE.has(norm(ant)) || PEGA.has(norm(ant))) && !/,$/.test(ant) ? 30 : 0)
         - (sig === 'artificial' || sig === 'de' || sig === 'la' ? 10 : 0) - (L(f.slice(0, j)) > 42 || L(f.slice(j)) > 42 ? 20 : 0);
       if (p > pm) { pm = p; mej = j; } }
-    o.push({ p: f.slice(0, mej) }, { p: f.slice(mej) }); }
-  for (let i = 0; i < o.length - 1; i++) { const c = o[i], d = o[i + 1];
-    const fin = w => /[.?!…]$/.test(w[w.length - 1][2]);
-    if (d.p[0][0] - c.p[c.p.length - 1][1] + D(c.p) < 1.8 && L(c.p.concat(d.p)) <= 44 && (!fin(c.p) || fin(d.p))) { c.p = c.p.concat(d.p); o.splice(i + 1, 1); i--; } }
-  SUBS = o; SUBS.forEach(c => { c.a = c.p[0][0] - .04; c.fin = c.p[c.p.length - 1][1]; });
-  SUBS.forEach((c, i) => { c.b = i + 1 < SUBS.length ? Math.min(SUBS[i + 1].a, c.fin + 1.0) : c.fin + .8; });
+    o.push({ p: f.slice(0, mej), bl: f.bl }, { p: f.slice(mej), bl: f.bl }); }
+  // tiempos de cada trozo: entra con su primera palabra y sale cuando entra el siguiente (o 1 s después de su última palabra si hay pausa larga)
+  const MIN = 1.85, MAXL = 50;
+  const tiempos = () => { o.forEach(c => { c.a = c.p[0][0] - .04; c.fin = c.p[c.p.length - 1][1]; });
+    o.forEach((c, i) => { const sig = o[i + 1]; c.b = sig ? Math.min(sig.a, Math.max(c.fin + 1.0, c.a + MIN)) : c.fin + .8; }); };
+  // un trozo corto se une con el vecino del mismo bloque que deje el texto más corto (hasta 50 letras: dos renglones)
+  for (let vuelta = 0; vuelta < 40; vuelta++) { tiempos(); let hecho = false;
+    for (let i = 0; i < o.length && !hecho; i++) { const c = o[i]; if (c.b - c.a >= MIN) continue;
+      const op = [];
+      if (o[i + 1] && o[i + 1].bl === c.bl && L(c.p.concat(o[i + 1].p)) <= MAXL) op.push([L(c.p.concat(o[i + 1].p)), i]);
+      if (o[i - 1] && o[i - 1].bl === c.bl && L(o[i - 1].p.concat(c.p)) <= MAXL) op.push([L(o[i - 1].p.concat(c.p)), i - 1]);
+      if (!op.length) continue; op.sort((x, y) => x[0] - y[0]); const j = op[0][1];
+      o[j].p = o[j].p.concat(o[j + 1].p); o.splice(j + 1, 1); hecho = true; }
+    if (!hecho) break; }
+  tiempos(); SUBS = o;
   window.SUBS = SUBS.map(c => ({ a: c.a, b: c.b, texto: c.p.map(s => s[2]).join(' ') })); })();
 // encima de todo (sobre el hud): rótulo de riesgo, la carpeta chica con la pregunta guardada y el glitch de «lo raro»
 { const c0 = window.cuadro; window.cuadro = t => { t = +t; c0(t); riesgo(t); guardada(t); glitch(t, pulso(t, t03.raro - .05, .5) + .6 * pulso(t, t03.raro + .5, .35)); }; }
