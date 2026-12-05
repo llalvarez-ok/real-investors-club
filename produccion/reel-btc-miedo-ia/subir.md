@@ -2,10 +2,10 @@
 
 - **Pedido de Lean:** nuestra versión de dos Reels ajenos (DgiY91kRZ1A y Dgi_MfStmgJ) con su enfoque. Su frase literal
   («nada corre peligro… te hacen creer») no pasó cumplimiento; Lean eligió la opción A y sumar el seguimiento del 26/11.
-- **Guion vigente: v3** (`guion-v3.md`, `textos-voz-v3.json`; Gonzalo, con los cambios de Valeria). Lean rechazó la v2 (audio sin pausas, «Bitcoin» mal dicho): la v3 se dice «Bítcoin», va frase por frase con pausas (`herramientas/cine/clon_frases.py`) y abre una intriga cada 10-13 s.
+- **Guion vigente: v3b** (`textos-voz-v3b.json`: el v3 de `guion-v3.md` con los cambios de las dos pasadas de Valeria; Gonzalo, con los cambios de Valeria). Lean rechazó la v2 (audio sin pausas, «Bitcoin» mal dicho): la v3 se dice «Bítcoin», va frase por frase con pausas (`herramientas/cine/clon_frases.py`) y abre una intriga cada 10-13 s.
 - **Voz:** clon de Lean (Qwen3-TTS, referencia: 10 s del vivo del 02/11, tramo de Boca), 44 frases con 3 semillas (7, 11, 23) y la mejor elegida por whisper, altura, final y velocidad; pausas de 0,30 a 0,65 s. **Contenido sintético: sí.**
 - **Animación:** Renata (`escena.html`, expediente cine sin fotos; candado en vector; gráficos reales). Cara de Lean solo en el cuadro 0 y en la tarjeta de IG.
-- **Archivos:** `RIC-reel-btc-miedo-ig.mp4` (72,9 s) y `-yt.mp4` (69,7 s), −14 LUFS.
+- **Archivos:** `RIC-reel-btc-miedo-ig.mp4` (114,2 s) y `-yt.mp4` (112,0 s), −14 LUFS. APROBADO por Valeria en la tercera pasada (`analisis/calidad/2026-12-05-reel-btc-miedo-v3.md`).
 - **Datos:** Yahoo Finance (BTC-USD): 58.868 (02/12) → mínimo 41.825 (04/12); 18 caídas de −15 % o más en dos días desde 2014, 14 de 18 más arriba a 182 días, base 6 de cada 10; 2017 −50 % a 6 meses. Aviso del 02/12 de NSA, CISA y la Casa Blanca (The Record, The Register). Liquidaciones ~US$ 3.600 M en 24 h (CoinGlass, vía Bitcoin.com News y Bloomingbit).
 - **Vigencia:** los números valen para el 05/12. Si sale otro día y Bitcoin se aleja mucho de 42.000–44.000, revisar el 01 y el cuadro 0.
 

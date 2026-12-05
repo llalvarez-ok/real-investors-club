@@ -200,3 +200,45 @@ Comparación a ciegas: el cuadro 0 es el mismo. **Ganada.**
    - Reajustar los tiempos de la escena si cambia la duración y volver a correr `lectura.js` sobre IG y YT.
 
 Con eso: **APROBADO** y pasa a Lean.
+
+---
+
+# Tercera pasada · v3b con la 01-3 nueva · 05/12/2026
+
+Renders: IG 114,2 s y YT 112,0 s, −14,0 LUFS. Cambio único: 01-3 = «Bajó a menos de cuarenta y dos mil, por miedo a la
+inteligencia artificial.» (semilla 11, pasada por la cadena de EQ).
+
+Evidencia propia, sobre el audio que saqué yo de cada MP4 final (no de los WAV del equipo):
+- **Whisper sin pista, tramo 5,8–8,2 s aislado:** IG «por ciento **bajó** a menos de 42», YT igual.
+- **Whisper sin pista, mezcla IG completa:** «…perdió casi el 30%, **bajó** a menos de 42.000 por miedo a la
+  inteligencia artificial, y alguien ganó con ese miedo…».
+- **Envolvente del arranque:** la frase entra a los 6,75 s en −16 dB y el cuerpo está entre −13 y −15 dB. Queda 1 a 3 dB
+  por debajo (antes eran 14). La pausa previa (6,40–6,70 s) está al nivel de la música.
+- **Cuadros:** IG 6,0 · 6,8 · 7,5 · 8,3 s e YT 7,5 s. «MENOS DE 42.000» con el gráfico real que cae hasta la línea del
+  mínimo «MÍN. 41.825». El subtítulo «BAJÓ A MENOS DE 42.000,» va en karaoke con la voz. No hay nada fuera de la zona
+  segura.
+- **Lectura:** `lectura.js` IG/YT 0 problemas (dato del equipo, coherente con los cuadros).
+
+## Notas finales
+
+| # | C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 | C9 | C10 | C11 | C12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Nota | 8 | 9 | 10 | 8 | 8 | 9 | 8 | **8** | 8 | 8 | 8 | 9 |
+
+C8 sube a 8. Todas las palabras salen bien en la mezcla final. Lo único que se anota es que en YT whisper escribe
+«Contadlo» por su sesgo peninsular: la toma limpia dice «Contalo». No le pongo 9 porque hay pausas de 0,82 a 0,88 s entre
+bloques; son buscadas, pero pasan los 0,5 s de la vara.
+
+Comparación a ciegas: el cuadro 0 es el mismo de la v1. **Ganada.**
+
+## Veredicto: **APROBADO**. Pasa a Lean.
+
+Ajustes opcionales, ninguno bloquea:
+- **78,0 s:** destello claro y el sello «NO ES REGLA» con menos escala al entrar, para que no toque el borde.
+- **105 s:** el sello «ES MI OPINIÓN» puede salir 0,5 s antes, cuando la voz dice «Ahora sí».
+
+Para Lean, que lo diga el coordinador junto con la entrega:
+- Los números son al 05/12/2026. Si sale otro día, hay que revisar 41.825, −29 % y la línea de 55.000.
+- Dura 1:54, porque Lean pidió que podía ser más largo. Es casi el doble que la v1 (73 s): si no le convence el largo,
+  lo primero que se puede sacar sin perder ninguna intriga es el bloque 05 de 2017 o la línea «Desde dos mil catorce,
+  fueron dieciocho».
