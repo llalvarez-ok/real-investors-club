@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Bitcoin quién ganó</title>
+<!-- Reel/Short «Bitcoin: ¿quién ganó con el miedo?» (05/12/2026, Renata). Expediente cine con cortes (herramientas/cine/cortes.js):
+     cada plano atado a una palabra de la voz (W), otra composición y otro título en cada corte. Sin fotos: gráficos reales de
+     Yahoo (btc.js, de datos_btc.py) y objetos en vector con volumen (candado, calendario, hoja, manos, fichas de dominó).
+     La cara de Lean solo en el cuadro 0 y en la tarjeta de Instagram.
+     Tiempos: carga tiempos-prov-<v>.js y encima tiempos-<v>.js (la voz real) si existe; &t=archivo.js fuerza uno.
+     ?v=ig | ?v=yt -->
+<script>
+  const Q = new URLSearchParams(location.search), V = Q.get('v') || 'ig';
+  if (Q.get('t')) document.write(`<script src="${Q.get('t')}"><\/script>`);
+  else document.write(`<script src="tiempos-prov-${V}.js"><\/script><script src="tiempos-${V}.js"><\/script>`);
+</script>
+<script src="btc.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #071426; }
+  canvas { position: absolute; left: 0; top: 0; }
+</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../herramientas/cine/cortes.js"></script>
+<script>
+const D = window.BTC, ROJO = C.rojo, VERDE = C.verde, ORO = C.oro;
+const IGN = { pub: 40, seg: 3887, sig: 13 };   // cuenta de Instagram al 05/12/2026 (API)
+// velas horarias (desde 01/12) y diarias (desde 01/11; Yahoo no trae la del 04/12: se arma con las horarias de ese día)
+const H = D.horas, NH = H.length, hidx = f => { const i = H.findIndex(v => v.f >= f); return i < 0 ? NH - 1 : i; };
+const DI = (() => { const o = D.diarias.slice(), h4 = H.filter(v => v.f.startsWith('2026-12-04'));
+  if (h4.length && !o.some(v => v.f === '2026-12-04')) o.push({ f: '2026-12-04', o: h4[0].o, h: Math.max(...h4.map(v => v.h)), l: Math.min(...h4.map(v => v.l)), c: h4[h4.length - 1].c });
+  return o.sort((a, b) => a.f < b.f ? -1 : 1); })();
+const ND = DI.length, didx = f => { const i = DI.findIndex(v => v.f >= f); return i < 0 ? ND - 1 : i; };
+const SEM = D.semanal, NS = SEM.length, sidx = f => { const i = SEM.findIndex(s => s[0] >= f); return i < 0 ? NS - 1 : i; };
+const EPI = D.episodios.filter(e => e.r6 != null), HOY = D.episodios.find(e => e.r6 == null);
+const E17 = EPI.find(e => e.f === '2017-12-09');
+const INI_V = D.inicio.v, MIN_V = D.minimo.v, ACT = D.actual.v, CAIDA = Math.round(Math.abs((MIN_V / INI_V - 1) * 100));   // 29 (−29 % del cierre del 02/12 al mínimo; coincide con la voz)
+const anios = (() => { const o = []; for (let i = 0; i < NS; i++) if (SEM[i][0].slice(5, 7) === '01' && +SEM[i][0].slice(8) <= 7 && +SEM[i][0].slice(0, 4) % 2 === 0) o.push([i, SEM[i][0].slice(0, 4)]); return o; })();
+
+// ───────────── tiempos (palabras de la voz, por texto) ─────────────
+const t01 = { casi: Wq('01', ['casi', 'cincuenta'], .12), tres: W('01', 'tres días', 0, false, .4), miedo: W('01', 'por miedo', 0, false, .5),
+  ia: W('01', 'inteligencia', 0, false, .6), final: W('01', 'Al final', 0, false, .72), gano: W('01', 'quién ganó', 0, false, .85) };
+const t02 = { ini: INI('02'), eeuu: Wq('02', ['que la inteligencia', 'avisó'], .15), fallas: W('02', 'fallas', 0, false, .25), parte: W('02', 'parte', 0, false, .3),
+  pero: W('02', 'Pero aclaró', 0, false, .4), amenaza: W('02', 'amenaza', 0, false, .5), rumor: Wq('02', ['corrió un rumor', 'rumor'], .6),
+  sinp: W('02', 'sin pruebas', 0, false, .7), abrir: W('02', 'abrir', 0, false, .8), candado: W('02', 'el candado', 0, false, .85), cuida: W('02', 'cuida', 0, false, .9) };
+const t03 = { ini: INI('03'), domino: W('03', 'dominó', 0, false, .2), muchos: W('03', 'Muchos', 0, false, .3), prestada: W('03', 'plata prestada', 0, false, .4), compraron: W('03', 'habían comprado', 0, false, .35),
+  precio: W('03', 'El precio baja', 0, false, .55), obligan: W('03', 'obligan', 0, false, .65), ventas: W('03', 'esas ventas', 0, false, .8), hunden: W('03', 'hunden', 0, false, .9) };
+const t04 = { ini: INI('04'), hasta: W('04', 'hasta hoy', 0, false, .15), prueba: W('04', 'ni una prueba', 0, false, .25), abriera: W('04', 'abriera', 0, false, .35),
+  miedo: W('04', 'Y el miedo', 0, false, .5), sirve: W('04', 'sirve', 0, false, .6), vende: W('04', 'el que vende', 0, false, .7), barato: W('04', 'barato', 0, false, .8),
+  espera: W('04', 'que espera', 0, false, .92) };
+const t05 = { ini: INI('05'), dieciocho: W('05', 'dieciocho', 0, false, .2), seis: W('05', 'Seis meses', 0, false, .3), catorce: W('05', 'en catorce', 0, false, .4),
+  semestre: W('05', 'En un semestre', 0, false, .55), seisde: W('05', 'seis de cada diez', 0, false, .7), pero: W('05', 'Pero en', 0, false, .8), mitad: W('05', 'la mitad', 0, false, .95) };
+const t06 = { ini: INI('06'), compras: W('06', 'compras', 0, false, .15), caer: Wq('06', ['y que podía', 'podía caer'], .25), cincuenta: W('06', 'cincuenta', 0, false, .35), rompia: W('06', 'rompía', 0, false, .3),
+  rompio: W('06', 'Lo rompió', 0, false, .4), sigo: W('06', 'Y sigo', 0, false, .5), riesgo: W('06', 'el riesgo existe', 0, false, .6), peligro: W('06', 'el peligro', 0, false, .7),
+  miedo: W('06', 'que el miedo', 0, false, .8), opinion: W('06', 'Es mi opinión', 0, false, .88), recom: W('06', 'recomendación', 0, false, .97) };
+const t07 = V === 'ig' ? { ini: INI('07'), emoji: W('07', 'emoji', 0, false, .4), verde: W('07', 'verde', 0, false, .55), amarillo: W('07', 'amarillo', 0, false, .7), rojo: W('07', 'rojo', 0, false, .85) }
+  : { ini: INI('07'), sus: W('07', 'Suscribite', 0, false, .6), club: W('07', 'Club', 0, false, .9) };
+
+// ───────────── objetos con volumen ─────────────
+// candado dorado: cuerpo con bisel y profundidad, arco metálico, bocallave o moneda ₿ adentro; abierto 0..1; refuerzo 0..1 (bandas y escudo)
+function candado(cx, cy, s, opt = {}) {
+  const ab = opt.abierto || 0, rf = opt.refuerzo || 0, t = opt.t || 0;
+  X.save(); X.translate(cx, cy); X.scale(s, s); X.rotate(opt.rot || 0);
+  if (rf > 0) { const r = 300 + 12 * Math.sin(t * 3); X.save(); X.globalAlpha *= cl(rf * 2);
+    const g = X.createRadialGradient(0, 20, 120, 0, 20, r); g.addColorStop(0, hex(ORO, .0)); g.addColorStop(.8, hex(ORO, .18)); g.addColorStop(1, hex(ORO, 0)); X.fillStyle = g; X.fillRect(-r, -r + 20, r * 2, r * 2);
+    X.strokeStyle = hex(ORO, .75); X.lineWidth = 8; X.beginPath(); X.arc(0, 40, 250 + 20 * (1 - out3(rf)), 0, 7); X.stroke();
+    X.strokeStyle = hex(ORO, .35); X.lineWidth = 3; X.beginPath(); X.arc(0, 40, 272 + 20 * (1 - out3(rf)), 0, 7); X.stroke(); X.restore(); }
+  // arco (detrás del cuerpo): sombra, metal y brillo
+  X.save(); X.translate(-95, -30); X.rotate(-.5 * ab); X.translate(95, -30 - 70 * ab);
+  const arco = () => { X.beginPath(); X.moveTo(-95, 0); X.lineTo(-95, -130); X.arc(0, -130, 95, Math.PI, 0); X.lineTo(95, 0); };
+  X.lineCap = 'round'; arco(); X.strokeStyle = '#4a3714'; X.lineWidth = 52; X.stroke();
+  const gm = X.createLinearGradient(-120, 0, 120, 0); gm.addColorStop(0, '#8a6a2c'); gm.addColorStop(.3, '#f3dc9a'); gm.addColorStop(.55, '#c9a253'); gm.addColorStop(1, '#6e5220');
+  arco(); X.strokeStyle = gm; X.lineWidth = 42; X.stroke();
+  X.beginPath(); X.moveTo(-104, -10); X.lineTo(-104, -130); X.arc(0, -130, 104, Math.PI, Math.PI * 1.5); X.strokeStyle = 'rgba(255,250,225,.55)'; X.lineWidth = 7; X.stroke();
+  X.restore();
+  // cuerpo: lado (profundidad) + frente con bisel
+  X.shadowColor = 'rgba(0,0,0,.65)'; X.shadowBlur = 70; X.shadowOffsetY = 36;
+  rr(-150 + 18, -30 + 16, 300, 250, 42); X.fillStyle = '#5e4517'; X.fill(); X.shadowColor = 'transparent';
+  const gc = X.createLinearGradient(0, -30, 0, 220); gc.addColorStop(0, '#f6e2a6'); gc.addColorStop(.25, '#e2c068'); gc.addColorStop(.7, '#b8913f'); gc.addColorStop(1, '#8a672a');
+  rr(-150, -30, 300, 250, 42); X.fillStyle = gc; X.fill();
+  const gl = X.createLinearGradient(-150, 0, 150, 0); gl.addColorStop(0, 'rgba(255,255,255,.18)'); gl.addColorStop(.5, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(0,0,0,.2)');
+  X.fillStyle = gl; rr(-150, -30, 300, 250, 42); X.fill();
+  X.lineWidth = 6; X.strokeStyle = 'rgba(255,245,210,.55)'; rr(-138, -18, 276, 226, 34); X.stroke();
+  // reflejo que recorre el metal
+  X.save(); rr(-150, -30, 300, 250, 42); X.clip(); const p = ((t * .35) % 1.6) - .3; const br = X.createLinearGradient(-200, -60, 200, 260);
+  br.addColorStop(cl(p - .08), 'rgba(255,255,255,0)'); br.addColorStop(cl(p), 'rgba(255,255,255,.32)'); br.addColorStop(cl(p + .08), 'rgba(255,255,255,0)'); X.fillStyle = br; X.fillRect(-160, -40, 320, 270); X.restore();
+  if (rf > 0) { X.save(); X.globalAlpha *= cl(rf * 2); for (const y of [10, 160]) { const yy = y + 30 * (1 - out3(rf));
+      const gb = X.createLinearGradient(0, yy - 16, 0, yy + 16); gb.addColorStop(0, '#d7dde6'); gb.addColorStop(.5, '#8d97a6'); gb.addColorStop(1, '#4d5563');
+      X.fillStyle = gb; X.fillRect(-156, yy - 16, 312, 32); for (const x of [-128, 128]) { X.fillStyle = '#eef2f7'; X.beginPath(); X.arc(x, yy, 7, 0, 7); X.fill(); } } X.restore(); }
+  if (opt.moneda) { // ventana redonda con la moneda ₿ adentro
+    X.fillStyle = '#2a1e08'; X.beginPath(); X.arc(0, 95, 92, 0, 7); X.fill();
+    moneda(0, 95, 80, opt.giro ?? (.25 * Math.sin(t * 1.4)), '₿');
+    const gv = X.createLinearGradient(-90, 0, 90, 190); gv.addColorStop(0, 'rgba(255,255,255,.3)'); gv.addColorStop(.4, 'rgba(255,255,255,0)'); X.fillStyle = gv; X.beginPath(); X.arc(0, 95, 92, 0, 7); X.fill();
+    X.strokeStyle = '#7a5a22'; X.lineWidth = 8; X.beginPath(); X.arc(0, 95, 92, 0, 7); X.stroke();
+  } else { // bocallave
+    X.fillStyle = '#3a2a0c'; X.beginPath(); X.arc(0, 70, 30, 0, 7); X.fill(); X.beginPath(); X.moveTo(-16, 85); X.lineTo(16, 85); X.lineTo(26, 160); X.lineTo(-26, 160); X.closePath(); X.fill();
+    X.strokeStyle = 'rgba(255,240,200,.4)'; X.lineWidth = 3; X.beginPath(); X.arc(0, 70, 33, Math.PI * .1, Math.PI * .9); X.stroke(); }
+  X.restore(); }
+// mano en vector (sin rostro): manga, muñeca, palma y dedos con sombreado; dir 1 = entra desde la izquierda
+function mano(cx, cy, s, dir, manga, abierta = 1) {
+  X.save(); X.translate(cx, cy); X.scale(s * dir, s);
+  X.shadowColor = 'rgba(0,0,0,.55)'; X.shadowBlur = 40; X.shadowOffsetY = 20;
+  const gmg = X.createLinearGradient(0, -70, 0, 70); gmg.addColorStop(0, manga); gmg.addColorStop(1, '#0a1220'); X.fillStyle = gmg; rr(-420, -72, 300, 144, 26); X.fill();
+  X.fillStyle = 'rgba(255,255,255,.12)'; X.fillRect(-150, -72, 20, 144); X.shadowColor = 'transparent';
+  const piel = X.createLinearGradient(0, -80, 0, 90); piel.addColorStop(0, '#e9c4a0'); piel.addColorStop(1, '#b3825d');
+  X.fillStyle = piel; rr(-140, -50, 90, 100, 30); X.fill();                    // muñeca
+  X.beginPath(); X.ellipse(0, 0, 95, 78, 0, 0, 7); X.fill();                   // palma
+  const dedos = [[-48, 26], [-16, 30], [16, 29], [48, 25]];
+  dedos.forEach(([y, l], i) => { const a = (i - 1.5) * .08 * abierta; X.save(); X.translate(70, y * .95); X.rotate(a + (1 - abierta) * 1.2);
+    X.fillStyle = piel; rr(0, -15, 40 + l * 2.2, 30, 15); X.fill(); X.fillStyle = 'rgba(80,40,20,.25)'; X.fillRect(34, -14, 3, 28); X.fillRect(62, -13, 3, 26); X.restore(); });
+  X.save(); X.translate(-10, -70); X.rotate(-.75 + .3 * (1 - abierta)); X.fillStyle = piel; rr(0, -18, 105, 36, 18); X.fill(); X.restore();   // pulgar
+  X.fillStyle = 'rgba(255,255,255,.14)'; X.beginPath(); X.ellipse(-10, -30, 60, 22, -.2, 0, 7); X.fill();
+  X.restore(); }
+// ficha de dominó roja que cae (pivote abajo a la derecha)
+function ficha(x, y, h, ang, a = 1) {
+  X.save(); X.globalAlpha *= a; X.translate(x + h * .2, y); X.rotate(ang); const w = h * .42;
+  X.shadowColor = 'rgba(0,0,0,.5)'; X.shadowBlur = 14; X.shadowOffsetY = 6;
+  rr(-w, -h, w, h, 6); const g = X.createLinearGradient(-w, 0, 0, 0); g.addColorStop(0, '#ff8a8a'); g.addColorStop(1, '#b8343a'); X.fillStyle = g; X.fill(); X.shadowColor = 'transparent';
+  X.strokeStyle = 'rgba(255,255,255,.5)'; X.lineWidth = 2; rr(-w, -h, w, h, 6); X.stroke();
+  X.fillStyle = 'rgba(255,255,255,.85)'; X.fillRect(-w * .8, -h * .52, w * .6, 3); for (const yy of [-.78, -.25]) { X.beginPath(); X.arc(-w / 2, h * yy, w * .1, 0, 7); X.fill(); }
+  X.restore(); }
+// hoja del expediente (papel) con encabezado, titular y renglones
+function hoja(cx, cy, s, rot, k, t, opt = {}) { const PS = !!opt.fondo;
+  if (k <= 0) return; X.save(); X.translate(cx, cy + 80 * (1 - out3(k))); X.rotate(rot); X.scale(s, s); X.globalAlpha *= cl(k * 3);
+  X.shadowColor = 'rgba(0,0,0,.6)'; X.shadowBlur = 60; X.shadowOffsetY = 30; X.fillStyle = '#efe7d4'; X.fillRect(-330, -400, 660, 800); X.shadowColor = 'transparent';
+  const g = X.createLinearGradient(-330, -400, 330, 400); g.addColorStop(0, 'rgba(255,255,255,.25)'); g.addColorStop(1, 'rgba(120,90,40,.12)'); X.fillStyle = g; X.fillRect(-330, -400, 660, 800);
+  X.fillStyle = '#0d2142'; X.fillRect(-330, -400, 660, 92);
+  texto('AVISO OFICIAL · EE. UU.', -300, -354, `700 30px ${MONO}`, '#e2c68c', 'left', 1, { sombra: false, id: 'h1', pass: PS });
+  texto('MIÉRCOLES 02/12/2026', -300, -270, `600 26px ${MONO}`, '#5a4a2a', 'left', 1, { sombra: false, id: 'h2', pass: PS });
+  const L = ['La IA encontró fallas', 'en parte de la', 'criptografía en uso.'];
+  L.forEach((s, i) => texto(s, -300, -180 + i * 70, `800 56px ${TIT}`, '#14213a', 'left', 1, { sombra: false, id: 'hl' + i, pass: PS }));
+  if (opt.marca > 0) { X.save(); X.globalCompositeOperation = 'multiply'; X.fillStyle = 'rgba(226,198,140,.85)'; X.fillRect(-306, -40 + 18, 560 * out3(opt.marca), 52); X.restore(); }
+  for (let i = 0; i < 6; i++) { const w = [600, 560, 590, 420, 580, 340][i]; X.fillStyle = 'rgba(20,33,58,.22)'; X.fillRect(-300, 60 + i * 44, w, 16); }
+  X.fillStyle = 'rgba(20,33,58,.35)'; X.fillRect(-300, 340, 200, 3);
+  X.restore(); }
+// tarjeta de rumor (genérica: sin logo de red social ni personas reales)
+function rumor(cx, cy, k, t) {
+  if (k <= 0) return; X.save(); X.translate(cx, cy + 60 * (1 - out3(k))); X.rotate(.03 * Math.sin(t * .7)); X.globalAlpha *= cl(k * 3);
+  X.shadowColor = 'rgba(0,0,0,.6)'; X.shadowBlur = 50; X.shadowOffsetY = 24; rr(-345, -230, 690, 460, 28); X.fillStyle = '#101b2d'; X.fill(); X.shadowColor = 'transparent';
+  X.lineWidth = 2; X.strokeStyle = 'rgba(163,181,209,.3)'; X.stroke();
+  X.fillStyle = '#3a4a63'; X.beginPath(); X.arc(-270, -150, 44, 0, 7); X.fill(); texto('?', -270, -148, `900 50px ${TIT}`, '#a3b5d1', 'center', 1, { sombra: false, noLeer: true });
+  X.fillStyle = 'rgba(163,181,209,.55)'; X.fillRect(-205, -172, 220, 18); X.fillStyle = 'rgba(163,181,209,.3)'; X.fillRect(-205, -140, 150, 14);
+  texto('«Ya se puede abrir el', -300, -40, `800 50px ${SANS}`, C.txt, 'left', 1, { sombra: false, id: 'r1' });
+  texto('candado de Bitcoin»', -300, 26, `800 50px ${SANS}`, C.txt, 'left', 1, { sombra: false, id: 'r2' });
+  X.fillStyle = 'rgba(163,181,209,.35)'; for (let i = 0; i < 4; i++) { X.beginPath(); X.arc(-280 + i * 150, 165, 14, 0, 7); X.fill(); X.fillRect(-258 + i * 150, 159, 60, 12); }
+  X.restore(); }
+// sticker 🟢🟡🔴 (solo Instagram, desde el bloque 04): esquina superior derecha, dentro de la zona segura
+function sticker(t) {
+  const k = ramp(t, INI('04'), .4); if (V !== 'ig' || k <= 0 || t >= INI('07')) return;
+  X.save(); X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = cl(k * 2); X.translate(800, 300); X.scale(.8 + .2 * back(k), .8 + .2 * back(k)); X.rotate(.04 * Math.sin(t * 2));
+  rr(-62, -28, 124, 56, 28); X.fillStyle = 'rgba(3,8,15,.85)'; X.fill(); X.strokeStyle = hex(ORO, .6); X.lineWidth = 2; X.stroke();
+  X.font = '30px "Noto Color Emoji"'; X.textAlign = 'center'; X.textBaseline = 'middle'; ['🟢', '🟡', '🔴'].forEach((e, i) => X.fillText(e, -36 + i * 36, 2)); X.restore(); }
+const rojoVelo = (a = .22) => { const g = X.createRadialGradient(505, 800, 80, 505, 800, 900); g.addColorStop(0, hex(ROJO, a)); g.addColorStop(1, hex(ROJO, 0)); X.fillStyle = g; X.fillRect(0, 0, 1080, 1920); };
+const oroVelo = (a = .2, y = 820) => { const g = X.createRadialGradient(505, y, 60, 505, y, 620); g.addColorStop(0, hex(ORO, a)); g.addColorStop(1, hex(ORO, 0)); X.fillStyle = g; X.fillRect(0, 0, 1080, 1920); };
+const RIESGO = { txt: 'INVERTIR EN CRIPTO IMPLICA RIESGO DE PERDER CAPITAL', color: C.txt2, fs: 17 };
+
+const I_02 = hidx('2026-12-02 00:00'), I_03 = hidx('2026-12-03 00:00'), I_MIN = H.findIndex(v => v.l === MIN_V);
+const runMin = h => { let m = INI_V; for (let i = I_03; i <= Math.min(NH - 1, Math.floor(h)); i++) m = Math.min(m, H[i].l); return Math.max(MIN_V, m); };
+
+const P = [
+  // ── 01 · cuadro 0 (ya armado, sin fundido): Lean, −25 %, candado cerrado y la pregunta
+  plano(0, 'gancho', (t, k, q) => {
+    rojoVelo(.2); oroVelo(.16, 1010);
+    titulo([['¿QUIÉN ', C.txt], ['GANÓ?', ORO]], 395, 118, 1);
+    numero(`−${CAIDA} %`, ZC, 650, 300, ROJO, 1, { mezcla: false, ancho: 680 });
+    chip('BITCOIN · DEL 02/12 AL MÍNIMO', 175, 830, C.txt, 1, { izq: true, fs: 24 });
+    candado(690, 1075, 1.0 + .04 * q, { t });
+    X.save(); X.beginPath(); X.arc(300, 1080, 150, 0, 7); X.clip(); X.drawImage(IMG.lean, 150, 930, 300, 300); X.restore();
+    X.strokeStyle = ORO; X.lineWidth = 6; X.beginPath(); X.arc(300, 1080, 152, 0, 7); X.stroke();
+  }, { empuje: .6 }),
+  // gráfico horario real 02/12 → 05/12 con contador 58.868 → 41.825
+  plano(t01.casi, 'caida', (t, k, q) => {
+    rojoVelo(.12); const h = lerp(I_03, NH - 1, io(ramp(t, t01.casi, Math.max(1.2, t01.tres - t01.casi + .3))));
+    const G = grafico(H, { i0: I_02 - 2, i1: NH + 2, v0: 40000, v1: 61500 }, { caja: [160, 560, 700, 560], hasta: h,
+      fechas: [[hidx('2026-12-02 12:00'), '02/12'], [hidx('2026-12-03 12:00'), '03/12'], [hidx('2026-12-04 12:00'), '04/12']] });
+    nivel(G, INI_V, ORO, ramp(t, t01.casi, .4), null, { punteada: true, grosor: 3 });
+    chip(`02/12 · ${fmt(INI_V)}`, 175, G.y(INI_V) - 42, ORO, ramp(t, t01.casi + .1, .3), { izq: true, fs: 24 });
+    const v = runMin(h); numero(fmt(v), ZC, 445, 170, v < INI_V - 300 ? ROJO : C.txt, 1, { mezcla: false, noLeer: h < NH - 1.5, id: 'contador' });
+    const km = ramp(h, I_MIN, 1); punto(G.x(I_MIN), G.y(MIN_V), ROJO, km, 12);
+    chip(`MÍNIMO ${fmt(MIN_V)} · 04/12`, 845, G.y(MIN_V) + 50, ROJO, km, { der: true, fs: 24 });
+    chip('BTC-USD · VELAS DE 1 HORA', ZC, 1185, C.txt2, 1, { fs: 20, pass: true });
+  }),
+  // por miedo a la IA: el candado escaneado
+  plano(t01.miedo, 'escaneo', (t, k, q) => {
+    X.save(); X.globalAlpha = .35; for (let i = 0; i < 26; i++) { const y = 360 + i * 36, s = Array.from({ length: 18 }, (_, j) => '0123456789ABCDEF'[Math.floor(azar(i * 18 + j, Math.floor(t * 6)) * 16)]).join(' ');
+      texto(s, ZC, y, `500 22px ${MONO}`, i % 5 ? 'rgba(163,181,209,.6)' : hex(ROJO, .8), 'center', 1, { pass: true, noLeer: true, sombra: false }); } X.restore();
+    candado(ZC, 930, 1.15, { t });
+    const sy = 560 + ((k * 420) % 620); X.save(); X.shadowColor = ROJO; X.shadowBlur = 30; X.fillStyle = hex(ROJO, .85); X.fillRect(170, sy, 670, 5);
+    const g = X.createLinearGradient(0, sy - 120, 0, sy); g.addColorStop(0, hex(ROJO, 0)); g.addColorStop(1, hex(ROJO, .22)); X.fillStyle = g; X.fillRect(170, sy - 120, 670, 120); X.restore();
+    titulo([[['MIEDO A LA ', C.txt], ['IA', ROJO]]], 420, 110, ramp(t, t01.miedo, .3));
+    chip('IA CONTRA LA CRIPTOGRAFÍA', ZC, 1190, ROJO, ramp(t, t01.miedo + .2, .3), { fs: 26 });
+  }),
+  // el bucle abierto: ¿quién ganó? te lo digo al final
+  plano(t01.final, 'pregunta', (t, k, q) => {
+    oroVelo(.24, 830); const ang = 10 * (1 - Math.exp(-k * .9)) + .3 * Math.sin(k * 2);
+    moneda(ZC, 830 - 60 * Math.sin(Math.PI * cl(k / 1.8)), 230, ang, '₿', { dorso: '?' });
+    titulo([['¿QUIÉN GANÓ', C.txt], ['CON EL MIEDO?', ORO]], 420, 92, ramp(t, t01.final, .3), { ancho: 620 });
+    chip('TE LO DIGO AL FINAL', ZC, 1170, ORO, ramp(t, t01.final + .4, .3), { fs: 28 });
+  }, { giro: -2 }),
+
+  // ── 02 · miércoles: el aviso
+  plano(t02.ini, 'miercoles', (t, k, q) => {
+    oroVelo(.12, 840); calendario(ZC, 880, 1.18, 'MIÉRCOLES', '02', 'DICIEMBRE', ramp(t, t02.ini, .45), t);
+    titulo([[['EL ', C.txt], ['AVISO', ORO]]], 400, 120, ramp(t, t02.ini, .3));
+  }),
+  plano(t02.eeuu, 'hoja', (t, k, q) => {
+    hoja(ZC, 830, .98, -.03, ramp(t, t02.eeuu, .45), t, { marca: ramp(t, t02.parte, .6) });
+    chip('SIN NOMBRAR A BITCOIN', 845, 1170, ORO, ramp(t, t02.eeuu + .6, .3), { der: true, fs: 24 });
+  }),
+  // pero aclaró: la hoja de cerca, inclinada, y el sello verde
+  plano(t02.pero, 'sello-verde', (t, k, q) => {
+    X.save(); X.globalAlpha = .9; hoja(560, 1010, 1.3, .07, 1, t, { marca: 1, fondo: true }); X.restore();
+    X.fillStyle = 'rgba(3,8,15,.8)'; X.fillRect(0, 0, 1080, 1920);
+    sello(['NO ES AMENAZA', 'inmediata · según el aviso'], ZC, 880, VERDE, ramp(t, t02.pero + .5, .35), { fs: 90, rot: -7, ancho: 560 });
+    titulo([[['PERO ', C.txt], ['ACLARÓ…', VERDE]]], 400, 110, ramp(t, t02.pero, .3));
+  }, { empuje: 1.4 }),
+  // el rumor sin pruebas
+  plano(t02.rumor, 'rumor', (t, k, q) => {
+    rojoVelo(.14); rumor(ZC, 800, ramp(t, t02.rumor, .4), t);
+    chip('RUMOR', 175, 520, ROJO, ramp(t, t02.rumor + .1, .3), { izq: true, fs: 34 });
+    sello(['SIN PRUEBAS'], 505, 1080, ROJO, ramp(t, t02.sinp - .2, .35), { fs: 96, rot: -9 });
+    titulo([['CORRIÓ UN ', C.txt], ['RUMOR', ROJO]], 395, 104, ramp(t, t02.rumor, .3));
+  }),
+  // el candado que cuida tu Bitcoin
+  plano(t02.candado, 'candado-btc', (t, k, q) => {
+    oroVelo(.28, 860); candado(ZC, 960, lerp(1.15, 1.3, io(q)), { t, moneda: true });
+    titulo([['EL CANDADO DE', C.txt], ['TU BITCOIN', ORO]], 390, 80, ramp(t, t02.candado, .3));
+  }),
+
+  // ── 03 · jueves y viernes: el efecto dominó
+  plano(t03.ini, 'jue-vie', (t, k, q) => {
+    rojoVelo(.14); calendario(335, 830, .66, 'JUEVES', '03', 'DIC', ramp(t, t03.ini, .4), t); calendario(675, 860, .66, 'VIERNES', '04', 'DIC', ramp(t, t03.ini + .25, .4), t + 1);
+    titulo([[['EFECTO ', C.txt], ['DOMINÓ', ROJO]]], 420, 110, ramp(t, t03.ini + .1, .3));
+    for (let j = 0; j < 7; j++) ficha(200 + j * 92, 1200, 120, -Math.PI / 2.3 * out3(ramp(t, t03.domino + j * .12, .35)), ramp(t, t03.domino - .2, .3));
+  }),
+  // plata prestada: una parte tuya, el resto prestado
+  plano(t03.muchos, 'prestada', (t, k, q) => {
+    const kp = ramp(t, t03.compraron, Math.max(.6, t03.prestada - t03.compraron + .3));
+    titulo([['COMPRARON CON', C.txt], ['PLATA PRESTADA', ROJO]], 410, 86, ramp(t, t03.muchos, .3));
+    const x0 = 175, y1 = 1150, w = 200;
+    rr(x0, y1 - 150, w, 150, 12); X.fillStyle = hex(ORO, .85); X.fill(); texto('TU PLATA', x0 + w / 2, y1 + 40, `700 30px ${MONO}`, ORO, 'center', 1);
+    const hP = 600 * out3(kp); rr(x0 + 250, y1 - hP, w * 2.2, hP, 12); X.fillStyle = hex(ROJO, .3); X.fill(); X.strokeStyle = ROJO; X.lineWidth = 4; X.stroke();
+    for (let i = 1; i < 10; i++) { const y = y1 - hP * i / 10; X.strokeStyle = hex(ROJO, .5); X.lineWidth = 2; X.beginPath(); X.moveTo(x0 + 250, y); X.lineTo(x0 + 250 + w * 2.2, y); X.stroke(); }
+    texto('PRESTADA', x0 + 250 + w * 1.1, y1 + 40, `700 30px ${MONO}`, ROJO, 'center', cl(kp * 3), { id: 'prest' });
+    chip('EJEMPLO', 845, 560, C.txt2, 1, { der: true, fs: 20, pass: true });
+  }),
+  // el precio baja → los obligan a vender → la vela se hunde (fichas en cadena sobre el gráfico real)
+  plano(t03.precio, 'domino-grafico', (t, k, q) => {
+    rojoVelo(.1); const i0 = hidx('2026-12-03 00:00'), h = lerp(i0 + 2, NH - 1, io(ramp(t, t03.precio, Math.max(1.5, t03.hunden - t03.precio + .6))));
+    const G = grafico(H, { i0: i0 - 3, i1: NH + 2, v0: 40000, v1: 61000 }, { caja: [160, 600, 700, 560], hasta: h,
+      fechas: [[hidx('2026-12-03 12:00'), '03/12'], [hidx('2026-12-04 12:00'), '04/12']] });
+    const marcas = [6, 10, 13, 20, 30, 38, 43, 46, 47].map(d => i0 + d).filter(i => i < NH);
+    marcas.forEach((i, j) => { const x = G.x(i), y = G.y(H[i].h) - 14; const kk = ramp(h, i - 1.2, 1.2); ficha(x - 10, y, 70, Math.PI / 2.2 * out3(kk), cl(ramp(t, t03.precio + j * .05, .3))); });
+    chip('LIQUIDACIONES EN CADENA', ZC, 520, ROJO, ramp(t, t03.precio + .3, .3), { fs: 26 });
+    titulo([[['LOS OBLIGAN A ', C.txt], ['VENDER', ROJO]]], 410, 92, ramp(t, t03.precio, .3));
+  }),
+  // contador de liquidaciones (dato en pantalla, la voz no lo dice)
+  plano(t03.ventas, 'liquidaciones', (t, k, q) => {
+    rojoVelo(.24);
+    for (let j = 0; j < 9; j++) ficha(170 + j * 78, 1090, 100, Math.PI / 2.2 * out3(ramp(t, t03.ventas + j * .06, .3)), .55);
+    const kc = ramp(t, t03.ventas + .05, .6); numero('US$ ' + fmt(Math.round(3600 * out3(kc))) + ' M', ZC, 800, 170, ROJO, cl(kc * 4), { mezcla: false, noLeer: kc < 1, ancho: 620 });
+    chip('EN 24 H · TODO EL MERCADO CRIPTO · 04/12', ZC, 930, C.txt, ramp(t, t03.ventas + .1, .3), { fs: 22 });
+    titulo([['LIQUIDADOS', ROJO]], 410, 120, ramp(t, t03.ventas, .3));
+  }, { giro: 1.5 }),
+
+  // ── 04 · lo que te prometí
+  plano(t04.ini, 'promesa', (t, k, q) => {
+    oroVelo(.22, 900); candado(ZC, 930, 1.1, { t, moneda: true });
+    sello(['LO QUE TE PROMETÍ'], ZC, 520, ORO, ramp(t, t04.ini, .35), { fs: 76, rot: -5, ancho: 560 });
+  }),
+  plano(t04.prueba, 'cero', (t, k, q) => {
+    candado(700, 1000, .78, { t, moneda: true }); tilde(810, 690, 56, ramp(t, t04.prueba + .5, .4));
+    texto('PRUEBAS DE QUE', 175, 470, `900 62px ${TIT}`, C.txt, 'left', ramp(t, t04.prueba, .3), { id: 'pq1' });
+    texto('LO ABRIERON:', 175, 540, `900 62px ${TIT}`, C.txt, 'left', ramp(t, t04.prueba, .3), { id: 'pq2' });
+    numero('0', 320, 880, 400, ORO, ramp(t, t04.prueba + .1, .45), { mezcla: false });
+    chip('CANDADO INTACTO', 700, 1210, VERDE, ramp(t, t04.prueba + .5, .3), { fs: 24 });
+  }),
+  // el miedo le sirve a alguien: pantalla dividida, la misma moneda cambia de mano
+  plano(t04.miedo, 'dos-manos', (t, k, q) => {
+    X.fillStyle = hex(ROJO, .13); X.fillRect(0, 380, 505, 900); X.fillStyle = hex(VERDE, .11); X.fillRect(505, 380, 575, 900);
+    X.strokeStyle = hex(ORO, .5); X.lineWidth = 3; X.beginPath(); X.moveTo(505, 420); X.lineTo(505, 1220); X.stroke();
+    texto('VENDE', 318, 470, `900 50px ${TIT}`, ROJO, 'center', ramp(t, t04.miedo + .15, .3), { id: 'v1' }); texto('ASUSTADO', 318, 528, `900 50px ${TIT}`, ROJO, 'center', ramp(t, t04.miedo + .15, .3), { id: 'v2' });
+    texto('COMPRA EL', 694, 470, `900 44px ${TIT}`, VERDE, 'center', ramp(t, t04.miedo + .5, .3), { id: 'c1' }); texto('QUE ESPERA', 694, 528, `900 44px ${TIT}`, VERDE, 'center', ramp(t, t04.miedo + .5, .3), { id: 'c2' });
+    const kx = io(ramp(t, t04.vende + .2, Math.max(.8, t04.barato - t04.vende - .1))), mx = lerp(330, 700, kx), my = 860 - 170 * Math.sin(Math.PI * kx);
+    mano(270 - 30 * kx, 900, 1.0, 1, '#5a1c22', 1 - .6 * kx); mano(780 + 30 * (1 - kx), 900, 1.0, -1, '#14452f', .4 + .6 * kx);
+    moneda(mx, my, 104, 3 * kx + .3 * Math.sin(t * 2), '₿');
+    chip('MISMA MONEDA', ZC, 1180, ORO, ramp(t, t04.miedo + .6, .3), { fs: 24 });
+  }),
+  // de cerca: la moneda ya en la mano del que espera
+  plano(t04.barato, 'compra', (t, k, q) => {
+    oroVelo(.18, 860); mano(760, 930, 1.3, -1, '#14452f', .95); moneda(560, 900, 140, .25 * Math.sin(t * 1.5), '₿');
+    chip(`MÍNIMO ${fmt(MIN_V)}`, 175, 1150, ROJO, ramp(t, t04.barato + .2, .3), { izq: true, fs: 26 });
+    titulo([[['LE VENDE ', C.txt], ['BARATO', VERDE]]], 430, 100, ramp(t, t04.barato, .3));
+  }, { giro: -1.5 }),
+
+  // ── 05 · la historia: 18 caídas desde 2014
+  plano(t05.ini, 'historia', (t, k, q) => {
+    const G = grafico(SEM, { i0: -5, i1: NS + 8, v0: 150, v1: 200000 }, { caja: [160, 540, 700, 470], tipo: 'linea', log: true, area: true, hasta: lerp(0, NS - 1, cl(k / 1.3)),
+      niveles: [1000, 10000, 100000], fechas: anios });
+    const n = EPI.filter((e, j) => t >= t05.dieciocho - .3 + j * .09).length;
+    EPI.forEach((e, j) => punto(G.x(sidx(e.f)), G.y(e.precio), C.txt, ramp(t, t05.dieciocho - .3 + j * .09, .2), 9));
+    punto(G.x(NS - 1), G.y(ACT), ORO, ramp(t, t05.dieciocho + 1.5, .3), 12);
+    numero(String(n), 260, 1120, 150, C.txt, ramp(t, t05.dieciocho - .3, .3), { mezcla: false, noLeer: n < EPI.length, id: 'cuenta18' });
+    texto('CAÍDAS DE −15 %', 370, 1100, `800 32px ${TIT}`, C.txt, 'left', ramp(t, t05.ini + .3, .3), { id: 'c15a' });
+    texto('O MÁS EN 2 DÍAS', 370, 1142, `800 32px ${TIT}`, C.txt2, 'left', ramp(t, t05.ini + .3, .3), { id: 'c15b' });
+    titulo([[['DESDE ', C.txt], ['2014', ORO]]], 420, 110, ramp(t, t05.ini, .3));
+    chip('DATOS PASADOS · NO ES UNA PROMESA', ZC, 1215, C.txt2, 1, { fs: 20 });
+  }),
+  // seis meses después: 14 verdes y 4 rojos (r6 real de cada episodio)
+  plano(t05.seis, 'catorce', (t, k, q) => {
+    const G = grafico(SEM, { i0: -5, i1: NS + 8, v0: 150, v1: 200000 }, { caja: [160, 640, 700, 500], tipo: 'linea', log: true, area: true, niveles: [1000, 10000, 100000], fechas: anios });
+    let v = 0; EPI.forEach((e, j) => { const kk = ramp(t, t05.seis + .3 + j * .1, .25), up = e.r6 > 0; if (kk > .5 && up) v++;
+      punto(G.x(sidx(e.f)), G.y(e.precio), kk > 0 ? (up ? VERDE : ROJO) : C.txt, 1, 10); });
+    titulo([[['6 MESES ', C.txt], ['DESPUÉS', ORO]]], 410, 92, ramp(t, t05.seis, .3));
+    numero(`${v} de ${D.casos6}`, ZC, 540, 100, VERDE, ramp(t, t05.seis + .2, .3), { mezcla: false, noLeer: v < D.arriba6, id: 'de18' });
+    chip('MÁS ARRIBA', 175, 1185, VERDE, 1, { izq: true, fs: 22 }); chip('MÁS ABAJO', 845, 1185, ROJO, 1, { der: true, fs: 22 });
+  }, { empuje: 1.3 }),
+  // la comparación: después de una caída fuerte contra un semestre cualquiera
+  plano(t05.semestre, 'barras', (t, k, q) => {
+    titulo([[['¿Y UN SEMESTRE ', C.txt], ['CUALQUIERA?', ORO]]], 420, 86, ramp(t, t05.semestre, .3));
+    const filas = [['DESPUÉS DE UNA CAÍDA FUERTE', `${D.arriba6} de ${D.casos6}`, D.arriba6 / D.casos6, VERDE, t05.semestre + .2], ['UN SEMESTRE CUALQUIERA', '6 de cada 10', D.base6 / 100, ORO, Math.min(t05.seisde, t05.semestre + .7)]];
+    filas.forEach(([s, n, p, col, tt], j) => { const y = 650 + j * 290, kk = ramp(t, tt, .7);
+      texto(s, 175, y, `700 30px ${MONO}`, C.txt, 'left', ramp(t, tt - .1, .3), { id: 'bf' + j });
+      rr(175, y + 40, 660, 90, 14); X.fillStyle = 'rgba(163,181,209,.12)'; X.fill();
+      if (kk > 0) { rr(175, y + 40, 660 * p * out3(kk), 90, 14); X.fillStyle = hex(col, .85); X.fill(); }
+      texto(n, 175, y + 175, `900 64px ${TIT}`, col, 'left', cl(kk * 2), { id: 'bn' + j }); });
+    chip('DATOS PASADOS · NO ES UNA PROMESA', ZC, 1190, C.txt2, 1, { fs: 20 });
+  }),
+  // pero en 2017 perdió la mitad: el camino real de esos 6 meses
+  plano(t05.pero, 'en-2017', (t, k, q) => {
+    rojoVelo(.12); const a = sidx('2017-09-01'), b = sidx('2018-08-01'), e0 = sidx(E17.f), e1 = Math.min(NS - 1, e0 + 26);
+    const G = grafico(SEM, { i0: a, i1: b, v0: 2500, v1: 21000 }, { caja: [160, 540, 700, 540], tipo: 'linea', color: C.txt2, grosor: 4,
+      fechas: [[sidx('2017-12-01'), 'DIC 2017'], [sidx('2018-06-01'), 'JUN 2018']] });
+    const kr = ramp(t, t05.pero + .2, 1.4), hh = lerp(e0, e1, kr);
+    X.save(); X.beginPath(); for (let i = e0; i <= Math.floor(hh); i++) i === e0 ? X.moveTo(G.x(i), G.y(SEM[i][1])) : X.lineTo(G.x(i), G.y(SEM[i][1]));
+    X.strokeStyle = ROJO; X.lineWidth = 9; X.lineJoin = 'round'; X.shadowColor = hex(ROJO, .7); X.shadowBlur = 20; X.stroke(); X.restore();
+    punto(G.x(e0), G.y(SEM[e0][1]), ORO, ramp(t, t05.pero, .3), 11);
+    chip('09/12/2017', G.x(e0) + 24, G.y(SEM[e0][1]) - 10, ORO, ramp(t, t05.pero, .3), { izq: true, fs: 22 });
+    numero(pct(E17.r6), 660, 660, 140, ROJO, ramp(t, t05.pero + .6, .4), { mezcla: false, ancho: 340 });
+    chip('A 6 MESES', 660, 755, ROJO, ramp(t, t05.pero + .8, .3), { fs: 22 });
+    titulo([[['PERO EN ', C.txt], ['2017…', ROJO]]], 420, 110, ramp(t, t05.pero, .3));
+    chip('DATOS PASADOS · NO ES UNA PROMESA', ZC, 1190, C.txt2, 1, { fs: 20 });
+  }, { giro: 1 }),
+
+  // ── 06 · mi opinión: primero el recordatorio del 26/11
+  plano(t06.ini, 'nov26', (t, k, q) => {
+    const i0 = didx('2026-11-10'), i26 = didx('2026-11-26');
+    X.save(); X.globalAlpha = .55; const G = grafico(DI, { i0, i1: ND + 2, v0: 40000, v1: 76000 }, { caja: [160, 720, 700, 440], hasta: i26 + .99, fechas: [[i26, '26/11']] }); X.restore();
+    punto(G.x(i26), G.y(DI[i26].c), ORO, ramp(t, t06.ini + .3, .3), 12);
+    const kc = ramp(t, t06.ini, .45); X.save(); X.globalAlpha = cl(kc * 2); X.translate(ZC, 560 + 50 * (1 - out3(kc))); X.rotate(-.035);
+    X.shadowColor = 'rgba(0,0,0,.6)'; X.shadowBlur = 40; X.shadowOffsetY = 18; X.fillStyle = '#efe7d4'; X.fillRect(-340, -120, 680, 240); X.shadowColor = 'transparent';
+    X.fillStyle = '#0d2142'; X.fillRect(-340, -120, 680, 62);
+    texto('26/11 · LO QUE DIJE', -310, -89, `700 28px ${MONO}`, ORO, 'left', 1, { sombra: false, id: 'n26a' });
+    texto('EMPIEZO COMPRAS', -310, -6, `900 54px ${TIT}`, '#14213a', 'left', 1, { sombra: false, id: 'n26b' });
+    texto('A LARGO PLAZO', -310, 62, `900 54px ${TIT}`, '#8e7140', 'left', 1, { sombra: false, id: 'n26c' }); X.restore();
+  }),
+  // si rompe los 55.000 podía caer más
+  plano(t06.caer, 'linea55', (t, k, q) => {
+    const i0 = didx('2026-11-10');
+    const G = grafico(DI, { i0, i1: ND + 2, v0: 40000, v1: 76000 }, { caja: [160, 540, 700, 600], hasta: didx('2026-12-02') + .99,
+      fechas: [[didx('2026-11-15'), '15/11'], [didx('2026-11-26'), '26/11'], [didx('2026-12-03'), '03/12']] });
+    nivel(G, 55000, ROJO, ramp(t, t06.caer, .5), 'SI ROMPE 55.000…', { punteada: true, grosor: 5, izq: true, abajo: true });
+    titulo([[['PODÍA CAER ', C.txt], ['MÁS', ROJO]]], 420, 110, ramp(t, t06.caer, .3));
+  }),
+  // lo rompió: la línea se quiebra y baja hasta 41.825
+  plano(t06.rompio - .45, 'rompio', (t, k, q) => {
+    rojoVelo(.16 * ramp(t, t06.rompio, .3)); const i0 = didx('2026-11-20'), kr = ramp(t, t06.rompio, 1.1), h = lerp(didx('2026-12-02') + .99, ND - 1, out3(kr));
+    const G = grafico(DI, { i0, i1: ND + 1.5, v0: 38000, v1: 66000 }, { caja: [160, 560, 700, 580], hasta: h, fechas: [[didx('2026-11-26'), '26/11'], [didx('2026-12-04'), '04/12']] });
+    const y = G.y(55000), xq = G.x(didx('2026-12-03')), sep = 26 * out3(ramp(t, t06.rompio + .25, .4));
+    X.save(); X.strokeStyle = ROJO; X.lineWidth = 5; X.setLineDash([18, 12]); X.shadowColor = hex(ROJO, .6); X.shadowBlur = 12;
+    X.beginPath(); X.moveTo(160, y); X.lineTo(xq - 14, y + sep * .3); X.stroke(); X.beginPath(); X.moveTo(xq + 14, y + sep); X.lineTo(860, y + sep * 1.4); X.stroke(); X.restore();
+    const km = ramp(t, t06.rompio + .9, .4), i4 = didx('2026-12-04'); punto(G.x(i4), G.y(MIN_V), ROJO, km, 12);
+    numero(fmt(MIN_V), 400, 1060, 140, ROJO, km, { mezcla: false });
+    titulo([[['LO ', C.txt], ['ROMPIÓ', ROJO]]], 420, 120, ramp(t, t06.rompio - .45, .3));
+  }, { giro: -1 }),
+  // opinión de Lean (sin su cara)
+  plano(t06.sigo, 'opinion', (t, k, q) => {
+    oroVelo(.16, 800); const kc = ramp(t, t06.sigo, .4);
+    X.save(); X.globalAlpha = cl(kc * 2); X.translate(0, 40 * (1 - out3(kc))); rr(165, 520, 680, 560, 30); X.fillStyle = 'rgba(13,33,66,.94)'; X.fill(); X.lineWidth = 3; X.strokeStyle = ORO; X.stroke();
+    texto('OPINIÓN DE LEAN', 205, 590, `700 30px ${MONO}`, ORO, 'left', 1, { id: 'op1' }); texto('NO ES RECOMENDACIÓN', 205, 632, `600 24px ${MONO}`, C.txt2, 'left', 1, { id: 'op2' });
+    ['«SIGO PENSANDO', 'IGUAL: COMPRAS', 'A LARGO PLAZO»'].forEach((s, i) => texto(s, 205, 740 + i * 80, `900 60px ${TIT}`, i === 2 ? ORO : C.txt, 'left', 1, { id: 'opq' + i })); X.restore();
+    chip('EL RIESGO EXISTE', ZC, 1010, ORO, ramp(t, t06.riesgo, .3), { fs: 30 });
+  }),
+  // pero el peligro fue más chico que el miedo: el candado de cerca se refuerza
+  plano(t06.peligro, 'reforzado', (t, k, q) => {
+    oroVelo(.3, 900); chip('EL RIESGO EXISTE', ZC, 1215, ORO, 1, { fs: 30 }); candado(ZC, 950, lerp(1.2, 1.32, io(q)), { t, moneda: true, refuerzo: ramp(t, t06.peligro + .15, .6), rot: -.05 });
+    titulo([['EL PELIGRO FUE MÁS', C.txt], ['CHICO QUE EL MIEDO', ORO]], 440, 64, ramp(t, t06.peligro, .3));
+  }, { giro: 1.5 }),
+  plano(t06.opinion, 'sello-op', (t, k, q) => {
+    X.save(); X.globalAlpha = .35; candado(ZC, 920, 1.0, { t, moneda: true, refuerzo: 1 }); X.restore();
+    sello(['ES MI OPINIÓN', 'no una recomendación'], ZC, 760, ORO, ramp(t, t06.opinion - .1, .3), { fs: 90, rot: -5 });
+  }),
+];
+if (V === 'ig') P.push(
+  plano(t07.ini, 'ig-pregunta', (t, k, q) => {
+    titulo([['¿Y VOS,', C.txt], ['QUÉ HICISTE?', ORO]], 420, 96, ramp(t, t07.ini, .35));
+    tarjetaIG(640, ramp(t, t07.ini + .2, .45), t, t07.ini + 1.5);
+  }),
+  plano(t07.verde - .1, 'ig-emojis', (t, k, q) => {
+    titulo([['DEJALO CON UN ', C.txt], ['EMOJI', ORO]], 395, 84, 1);
+    [['🟢', 'AGUANTÉ', VERDE, t07.verde], ['🟡', 'ESTOY MIRANDO', ORO, t07.amarillo], ['🔴', 'VENDÍ', ROJO, t07.rojo]].forEach(([em, s, col, tt], j) => {
+      const y = 610 + j * 215, kk = ramp(t, tt - .05, .4); if (kk <= 0) return; X.save(); X.globalAlpha = cl(kk * 3); X.translate(ZC, y); X.scale(.85 + .15 * back(kk), .85 + .15 * back(kk));
+      rr(-345, -95, 690, 190, 30); X.fillStyle = 'rgba(3,8,15,.85)'; X.fill(); X.lineWidth = 4; X.strokeStyle = col; X.stroke();
+      X.font = '120px "Noto Color Emoji"'; X.textBaseline = 'middle'; X.textAlign = 'center'; X.fillText(em, -240, 8);
+      texto(s, -140, 0, `900 ${ajusta(s, 900, 88, 460)}px ${TIT}`, C.txt, 'left', 1, { id: 'enc' + j }); X.restore(); });
+    chip('@leanalvarez.ok', ZC, 1220, ORO, ramp(t, t07.verde, .3), { fs: 26 });
+  }));
+else P.push(
+  plano(t07.ini, 'yt-cierre', (t, k, q) => { titulo([['¿VENDISTE O ', C.txt], ['AGUANTASTE?', ORO]], 400, 80, ramp(t, t07.ini, .3)); tarjetaYT(820, ramp(t, t07.ini + .2, .45), t, t07.club); }));
+
+// tarjeta de Instagram con la foto real de Lean y los números del día
+function tarjetaIG(y, k, t, tboton) {
+  if (k <= 0) return; X.save(); X.globalAlpha = cl(k * 2); X.translate(0, 60 * (1 - out3(k)));
+  rr(150, y, 710, 560, 34); X.fillStyle = 'rgba(13,33,66,.94)'; X.fill(); X.lineWidth = 2.5; X.strokeStyle = hex(ORO, .55); X.stroke();
+  X.save(); X.beginPath(); X.arc(290, y + 150, 95, 0, 7); X.clip(); X.drawImage(IMG.avatar || IMG.lean, 195, y + 55, 190, 190); X.restore();
+  X.strokeStyle = ORO; X.lineWidth = 5; X.beginPath(); X.arc(290, y + 150, 97, 0, 7); X.stroke();
+  texto('leanalvarez.ok', 410, y + 125, `800 44px ${SANS}`, C.txt, 'left', 1); texto('Lean Alvarez | Trading & Finanzas', 410, y + 180, `500 25px ${SANS}`, C.txt2, 'left', 1);
+  [[IGN.pub, 'publicaciones', 270], [IGN.seg, 'seguidores', 505], [IGN.sig, 'seguidos', 740]].forEach(([n, s, x]) => {
+    texto(fmt(n), x, y + 300, `800 46px ${SANS}`, C.txt, 'center', 1, { id: 'n' + s }); texto(s, x, y + 348, `500 24px ${SANS}`, C.txt2, 'center', 1, { id: 'l' + s }); });
+  const kb = ramp(t, tboton, .3); rr(200, y + 410, 610, 100, 20); X.fillStyle = kb > .5 ? '#262a33' : '#0095f6'; X.fill();
+  texto(kb > .5 ? 'Siguiendo ✓' : 'Seguí esta cuenta', ZC, y + 461, `800 40px ${SANS}`, '#fff', 'center', 1, { id: 'boton' }); X.restore(); }
+function tarjetaYT(y, k, t, tboton) {
+  if (k <= 0) return; X.save(); X.globalAlpha = cl(k * 2); X.translate(0, 60 * (1 - out3(k)));
+  const L = IMG.logo, w = 460, h = L ? w * L.naturalHeight / L.naturalWidth : 200; if (L) X.drawImage(L, ZC - w / 2, y - h - 50, w, h);
+  rr(150, y, 710, 400, 34); X.fillStyle = 'rgba(13,33,66,.94)'; X.fill(); X.lineWidth = 2.5; X.strokeStyle = hex(ORO, .55); X.stroke();
+  texto('Real Investors Club', ZC, y + 95, `900 60px ${TIT}`, C.txt, 'center', 1); texto('@REALinvestorsc', ZC, y + 162, `500 30px ${SANS}`, C.txt2, 'center', 1);
+  const kb = ramp(t, tboton, .3); rr(200, y + 240, 610, 110, 22); X.fillStyle = kb > .5 ? '#262a33' : '#ff0033'; X.fill();
+  texto(kb > .5 ? 'Suscripto ✓' : 'Suscribite', ZC, y + 296, `800 44px ${SANS}`, '#fff', 'center', 1, { id: 'boton' }); X.restore(); }
+
+// sonidos propios (los cortes ya ponen whoosh o cinta)
+ev(t01.casi + .1, 'tics'); ev(t01.ia, 'tics'); ev(t01.gano, 'pop'); ev(t02.ini + .1, 'impacto'); ev(t02.amenaza - .1, 'sello'); ev(t02.sinp, 'sello'); ev(t02.candado + .1, 'clic');
+ev(t03.domino, 'impacto'); ev(t03.obligan, 'pop'); ev(t03.ventas + .1, 'tics'); ev(t04.ini, 'sello'); ev(t04.prueba + .1, 'impacto'); ev(t04.vende + .2, 'moneda'); ev(t04.espera, 'clic');
+ev(t05.dieciocho, 'tics'); ev(t05.seis + .3, 'tics'); ev(t05.seisde, 'clic'); ev(t05.mitad - .2, 'impacto'); ev(t06.rompio, 'impacto'); ev(t06.peligro, 'clic'); ev(t06.opinion - .1, 'sello');
+if (V === 'ig') { ev(t07.verde, 'pop'); ev(t07.amarillo, 'pop'); ev(t07.rojo, 'pop'); } else ev(t07.club, 'clic');
+
+// fondo vivo: la historia real de Bitcoin (semanal, escala log) enorme y tenue detrás de todo
+function fantasma(t) { X.save(); X.globalAlpha = .45;
+  grafico(SEM, { i0: -10 + t * .8, i1: NS * .75 + t * .8, v0: 120, v1: 400000 }, { caja: [-40, 260, 1160, 1640], tipo: 'linea', log: true, area: true, panel: false, ejes: false,
+    color: '#274a80', grosor: 3 }); X.restore(); }
+arrancar({
+  planos: P, fantasma, maxSub: 60,
+  fotos: { lean: 'fotos/lean.png', avatar: 'fotos/avatar.png', logo: '../../marca/logo-blanco.png' },
+  claves: ['59.000', '42.000', 'miedo', 'inteligencia', 'artificial', 'ganó', 'miércoles', 'fallas', 'criptografía', 'amenaza', 'inmediata', 'rumor', 'pruebas', 'candado',
+    'jueves', 'viernes', 'dominó', 'prestada', 'vender', 'hunden', 'prometí', 'prueba', 'barato', 'espera', '2014', '18', '14', '6', '10', '2017', 'mitad',
+    '26', 'noviembre', 'largo', 'plazo', '55.000', 'rompió', 'riesgo', 'peligro', 'opinión', 'recomendación', 'emoji', 'verde', 'amarillo', 'rojo', 'aguanté', 'vendí', 'Suscribite', 'Club'],
+  etiqueta: t => t >= INI('05') && t < INI('07') - .02 ? RIESGO : null,
+  pie: ['Contenido educativo. No constituye recomendación de inversión.', 'Voz generada con IA (clon de la voz de Lean)'],
+  creditos: t => 'Datos: Yahoo Finance (BTC-USD, al 05/12/2026)' + (t >= t03.ventas && t < INI('04') ? ' · Liquidaciones: estimaciones publicadas el 04/12' : ''),
+});
+// subtítulos: un trozo largo se parte donde empieza una idea («comprado / con plata prestada»), nunca dejando colgada una palabra de enlace
+(() => { const PEGA = new Set(['le', 'les', 'lo', 'ese', 'esa', 'tu', 'mis', 'muy', 'mucho']), INICIO = new Set(['le', 'con', 'que', 'y', 'pero', 'de', 'a', 'en', 'para', 'por', 'sin', 'si', 'el', 'la', 'los', 'las']), L = a => a.map(w => w[2]).join(' ').length;
+  const o = []; for (const c of SUBS) { if (L(c.p) <= 40 || c.p.length < 3) { o.push(c); continue; }
+    let mej = 1, pm = -1e9; for (let j = 1; j < c.p.length; j++) { const ant = norm(c.p[j - 1][2]), sig = norm(c.p[j][2]);
+      const p = -Math.abs(L(c.p.slice(0, j)) - L(c.p) / 2) / 4 + (INICIO.has(sig) ? 6 : 0) + (/,$/.test(c.p[j - 1][2]) ? 8 : 0) - ((ENLACE.has(ant) || PEGA.has(ant)) && !/,$/.test(c.p[j - 1][2]) ? 12 : 0) - (sig === 'artificial' ? 20 : 0);
+      if (p > pm) { pm = p; mej = j; } }
+    o.push({ p: c.p.slice(0, mej) }, { p: c.p.slice(mej) }); }
+  SUBS = o; SUBS.forEach(c => { c.a = c.p[0][0] - .04; c.fin = c.p[c.p.length - 1][1]; });
+  SUBS.forEach((c, i) => { c.b = i + 1 < SUBS.length ? Math.min(SUBS[i + 1].a, c.fin + 1.0) : c.fin + .8; });
+  window.SUBS = SUBS.map(c => ({ a: c.a, b: c.b, texto: c.p.map(s => s[2]).join(' ') })); })();
+// el sticker va encima de todo (sobre el hud)
+{ const c0 = window.cuadro; window.cuadro = t => { c0(t); sticker(+t); }; }
+</script>
+</body></html>
