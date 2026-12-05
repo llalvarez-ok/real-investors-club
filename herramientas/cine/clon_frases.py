@@ -150,7 +150,7 @@ def armar(textos, guion, d, out, v):
         audio = np.concatenate(partes)
         sf.write(f"{out}/voz/{b['id']}.wav", audio, SR)
         # el texto para la voz usa «Bítcoin», «miyones», «likid…»: en pantalla va la forma escrita
-        pant = {**g.get("pantalla", {}), **b.get("pantalla", {})}
+        pant = {VOZ_A_PANTALLA(a): z for a, z in {**g.get("pantalla", {}), **b.get("pantalla", {})}.items()}
         pal_p = [[x0, x1, VOZ_A_PANTALLA(wd)] for x0, x1, wd in pal]
         R["bloques"].append({"id": b["id"], "nombre": b["id"], "ini": round(t, 3), "dur": round(tb, 3), "etiqueta": b.get("etiqueta", ""),
                              "palabras": pal_p, "subs": agrupar(pal_p, pant)})
