@@ -15,7 +15,7 @@ Bitcoin cayó de casi 59.000 a menos de 42.000 en tres días. ¿Quién ganó con
 
 El miércoles, Estados Unidos avisó que la inteligencia artificial encontró fallas en parte de la criptografía y pidió pasar a sistemas más seguros. Aclaró que no es una amenaza inmediata. Después corrió un rumor, sin pruebas, de que esa criptografía ya se podía romper.
 
-El jueves cayó por miedo y el viernes por un rumor. Y acá viene lo raro: muchos de los que vendieron no eligieron vender. Habían comprado con plata prestada, los obligaron a vender y esas ventas lo hundieron más (unos 3.600 millones de dólares liquidados en un día en todo el mercado cripto).
+El jueves cayó por miedo y el viernes por ese rumor. Y acá viene lo raro: muchos de los que vendieron no eligieron vender. Habían comprado con plata prestada, los obligaron a vender y esas ventas lo hundieron más (unos 3.600 millones de dólares liquidados en un día en todo el mercado cripto).
 
 Hasta hoy no hay ni una prueba de que alguien haya roto la seguridad de Bitcoin. Y el miedo siempre le sirve a alguien: el que vende asustado le vende barato al que espera.
 
