@@ -259,10 +259,11 @@ const P = [
     flecha(482, 715, 538, 715, C.txt2, 1, 10);
     texto(fmt(MIN_V), 848, 715, `900 84px ${TIT}`, ROJO, 'right', 1, { id: 'g41' });
     chip('TU BITCOIN · EN 3 DÍAS', ZC, 805, C.txt, 1, { fs: 24 });
-    candado(690, 1045, .72 + .03 * q, { t, moneda: true, giro: .2 * Math.sin(t * 1.4) });
-    X.save(); X.beginPath(); X.arc(320, 1045, 115, 0, 7); X.clip(); X.drawImage(IMG.lean, 205, 930, 230, 230); X.restore();
-    X.strokeStyle = ORO; X.lineWidth = 6; X.beginPath(); X.arc(320, 1045, 117, 0, 7); X.stroke();
-  }, { empuje: .8 }),
+    const kf = io(ramp(t, .2, .6));
+    candado(lerp(690, ZC, kf), lerp(1045, 1065, kf), lerp(.72, .7, kf) + .03 * q, { t, moneda: true, giro: .2 * Math.sin(t * 1.4) + .5 * Math.sin(Math.PI * kf) });
+    if (kf < 1) { const fx = 320 - 420 * kf; X.save(); X.globalAlpha = 1 - kf; X.beginPath(); X.arc(fx, 1045, 115, 0, 7); X.clip(); X.drawImage(IMG.lean, fx - 115, 930, 230, 230); X.restore();
+      X.save(); X.globalAlpha = 1 - kf; X.strokeStyle = ORO; X.lineWidth = 6; X.beginPath(); X.arc(fx, 1045, 117, 0, 7); X.stroke(); X.restore(); }
+  }, { empuje: 1.6 }),
   // en tres días: el gráfico horario real 02/12 → 04/12 con el contador
   plano(t01.dolares - .1, 'caida', (t, k, q) => {
     rojoVelo(.12); const h = lerp(I_03, NH - 1, io(ramp(t, t01.tres, Math.max(1.2, t01.treinta - t01.tres - .3))));
@@ -391,13 +392,13 @@ const P = [
   // en un día se liquidaron unos 3.600 millones: el contador sube
   plano(t03.dia, 'liquidaciones', (t, k, q) => {
     rojoVelo(.24);
-    for (let j = 0; j < 9; j++) ficha(170 + j * 78, 1100, 100, Math.PI / 2.2 * out3(ramp(t, t03.dia + j * .12, .3)), .55);
-    const kc = ramp(t, t03.liquidaron, Math.max(.8, t03.millones - t03.liquidaron + .2)); numero('US$ ' + fmt(Math.round(3600 * out3(kc))) + ' M', ZC, 790, 170, ROJO, cl(kc * 4), { mezcla: false, noLeer: kc < 1, ancho: 620 });
+    for (let j = 0; j < 14; j++) { const fila = j % 2; ficha(180 + Math.floor(j / 2) * 110 + fila * 50, 1000 + fila * 150, 150, Math.PI / 2.2 * out3(ramp(t, t03.dia + j * .09, .3)), .75); }
+    const kc = ramp(t, t03.liquidaron, Math.max(.8, t03.millones - t03.liquidaron + .2)); numero('US$ ' + fmt(Math.round(3600 * out3(kc))) + ' M', ZC, 720, 220, ROJO, cl(kc * 4), { mezcla: false, noLeer: kc < 1, ancho: 700 });
     titulo([['LIQUIDADOS', ROJO], ['EN UN DÍA', C.txt]], 430, 100, 1);
   }, { giro: 1.5 }),
   plano(t03.millones, 'liq-zoom', (t, k, q) => {
-    rojoVelo(.3); numero('US$ 3.600 M', ZC, 780, 230, ROJO, 1, { mezcla: false, ancho: 620 });
-    for (let j = 0; j < 7; j++) ficha(200 + j * 92, 1080, 120, Math.PI / 2.2 * out3(ramp(t, t03.millones + .15 + j * .08, .3)), .7);
+    rojoVelo(.3); numero('US$ 3.600 M', ZC, 760, 290, ROJO, 1, { mezcla: false, ancho: 720 });
+    for (let j = 0; j < 6; j++) ficha(200 + j * 125, 1130, 190, Math.PI / 2.2 * out3(ramp(t, t03.millones + .15 + j * .08, .3)), .85);
     chip('24 H · TODO CRIPTO', ZC, 560, C.txt, ramp(t, t03.millones - .6, .3), { fs: 28 });
   }, { empuje: 1.8, giro: -1 }),
 
@@ -472,12 +473,12 @@ const P = [
   plano(t05.semestre, 'barras', (t, k, q) => {
     titulo([[['¿Y UN SEMESTRE ', C.txt], ['CUALQUIERA?', ORO]]], 420, 86, ramp(t, t05.semestre, .3));
     const filas = [['DESPUÉS DE UNA CAÍDA FUERTE', `${D.arriba6} de ${D.casos6}`, D.arriba6 / D.casos6, VERDE, t05.semestre + .2], ['UN SEMESTRE CUALQUIERA', '6 de cada 10', D.base6 / 100, ORO, Math.min(t05.seisde, t05.semestre + .7)]];
-    filas.forEach(([s, n, p, col, tt], j) => { const y = 620 + j * 270, kk = ramp(t, tt, .7);
-      texto(s, 175, y, `700 30px ${MONO}`, C.txt, 'left', ramp(t, tt - .1, .3), { id: 'bf' + j });
-      rr(175, y + 40, 660, 90, 14); X.fillStyle = 'rgba(163,181,209,.12)'; X.fill();
-      if (kk > 0) { rr(175, y + 40, 660 * p * out3(kk), 90, 14); X.fillStyle = hex(col, .85); X.fill(); }
-      texto(n, 175, y + 175, `900 64px ${TIT}`, col, 'left', cl(kk * 2), { id: 'bn' + j }); });
-    DATOS(1190);
+    filas.forEach(([s, n, p, col, tt], j) => { const y = 620 + j * 320, kk = ramp(t, tt, .7);
+      texto(s, 160, y, `700 32px ${MONO}`, C.txt, 'left', ramp(t, tt - .1, .3), { id: 'bf' + j });
+      rr(160, y + 36, 690, 150, 18); X.fillStyle = 'rgba(163,181,209,.12)'; X.fill();
+      if (kk > 0) { rr(160, y + 36, 690 * p * out3(kk), 150, 18); X.fillStyle = hex(col, .85); X.fill(); }
+      texto(n, 160, y + 258, `900 92px ${TIT}`, col, 'left', cl(kk * 2), { id: 'bn' + j }); });
+    DATOS(530);
   }),
   // pero en 2017 perdió la mitad: el camino real de esos 6 meses
   plano(t05.p17, 'en-2017', (t, k, q) => {
@@ -496,8 +497,8 @@ const P = [
   }, { giro: 1 }),
   // son pocos casos, no es una regla: los 18 puntos de cerca y el sello
   plano(t05.pocos, 'pocos', (t, k, q) => {
-    EPI.forEach((e, j) => { const x = 220 + (j % 6) * 114, y = 560 + Math.floor(j / 6) * 130; punto(x, y, e.r6 > 0 ? VERDE : ROJO, 1, 20); });
-    sello(['NO ES UNA REGLA', `${D.casos6} casos · pocos`], ZC, 1010, ORO, ramp(t, t05.pocos + .1, .35), { fs: 80, rot: -6, ancho: 560 });
+    EPI.forEach((e, j) => { const x = 200 + (j % 6) * 122, y = 580 + Math.floor(j / 6) * 150, kp = ramp(t, t05.pocos - .3 + j * .04, .3); punto(x, y, e.r6 > 0 ? VERDE : ROJO, kp, 40 * (.6 + .4 * out3(kp)) + 3 * Math.sin(t * 3 + j)); });
+    sello(['NO ES UNA REGLA', `${D.casos6} casos · pocos`], ZC, 1080, ORO, ramp(t, t05.pocos + .1, .35), { fs: 80, rot: -6, ancho: 560 });
     titulo([[['SON POCOS ', C.txt], ['CASOS', ORO]]], 410, 104, 1);
   }, { giro: -1.2 }),
 
@@ -539,15 +540,17 @@ const P = [
   }, { giro: -1 }),
   // el riesgo existe, pero el peligro fue más chico que el miedo: el candado se refuerza
   plano(t06.riesgo, 'reforzado', (t, k, q) => {
-    oroVelo(.3, 900); chip('EL RIESGO EXISTE', ZC, 1195, ORO, ramp(t, t06.riesgo, .3), { fs: 30 });
-    candado(ZC, 930, lerp(1.1, 1.3, io(q)), { t, moneda: true, refuerzo: ramp(t, t06.peligro + .15, .6), rot: -.05 });
+    oroVelo(.3, 900); chip('EL RIESGO EXISTE', ZC, 1170, ORO, ramp(t, t06.riesgo, .3), { fs: 30 });
+    candado(ZC, 820, lerp(.92, 1.04, io(q)), { t, moneda: true, refuerzo: ramp(t, t06.peligro + .15, .6), rot: -.05 });
     titulo([['MÁS CHICO', C.txt], ['QUE EL MIEDO', ORO]], 430, 96, ramp(t, t06.peligro - .5, .3), { ancho: 580 });
   }, { giro: 1.5 }),
   // [I9] ¿y quién ganó? — vuelve la moneda del principio y se da vuelta
   plano(t06.quien, 'quien', (t, k, q) => {
-    oroVelo(.28, 860); const kg = ramp(t, t06.sirve, .8), ang = Math.PI + 6 * (1 - Math.exp(-k * 1.2)) + Math.PI * io(kg);
-    moneda(ZC, 860, 250, ang, '₿', { dorso: '?' });
-    titulo([['¿QUIÉN', C.txt], ['GANÓ?', ORO]], 420, 110, 1);
+    oroVelo(.28, 860); const kg = ramp(t, t06.sirve, .8), kz = io(ramp(t, t06.sirve - .2, .7)), ang = Math.PI + 6 * (1 - Math.exp(-k * 1.2)) + Math.PI * io(kg);
+    if (kz > 0) { X.fillStyle = hex(ROJO, .16 * kz); X.fillRect(0, 560, 540, 680); X.fillStyle = hex(VERDE, .14 * kz); X.fillRect(540, 560, 540, 680);
+      X.strokeStyle = hex(ORO, .6 * kz); X.lineWidth = 4; X.beginPath(); X.moveTo(540, 580); X.lineTo(540, 1220); X.stroke(); }
+    moneda(ZC, lerp(860, 835, kz), lerp(250, 285, kz), ang + .35 * kz * Math.sin(t * 3), '₿', { dorso: '?' });
+    titulo([['¿QUIÉN', C.txt], ['GANÓ?', ORO]], 450, 100, 1);
     chip('LA MONEDA DEL PRINCIPIO', ZC, 1190, C.txt, ramp(t, t06.quien + .4, .3), { fs: 26 });
   }, { empuje: 1.4 }),
   // el que vende asustado le vende barato al que espera: pantalla dividida, la misma moneda cambia de mano
@@ -578,12 +581,12 @@ if (V === 'ig') P.push(
   plano(t07.contestame, 'ig-emojis', (t, k, q) => {
     titulo([['CONTESTAME CON', C.txt], ['UN EMOJI', ORO]], 400, 80, ramp(t, t07.contestame, .3));
     [['🟢', 'AGUANTÉ', VERDE, t07.verde], ['🟡', 'ESTOY MIRANDO', ORO, t07.amarillo], ['🔴', 'VENDÍ', ROJO, t07.rojo]].forEach(([em, s, col, tt], j) => {
-      const y = 590 + j * 160, kk = ramp(t, Math.min(tt - .1, t07.emoji + .3 + j * .35), .4); if (kk <= 0) return; X.save(); X.globalAlpha = cl(kk * 3); X.translate(ZC, y);
-      const hi = t >= tt - .05 ? 1 : .55, pz = kk < 1 ? .85 + .15 * back(kk) : 1; X.scale(pz, pz); if (hi === 1) { X.save(); X.globalAlpha *= pulso(t, tt - .05, .4); rr(-353, -76, 706, 152, 30); X.strokeStyle = col; X.lineWidth = 8; X.stroke(); X.restore(); }
+      const y = 575 + j * 165, kk = ramp(t, Math.min(tt - .1, t07.contestame + .2 + j * .25), .35); if (kk <= 0) return; X.save(); X.globalAlpha = cl(kk * 3); X.translate(ZC, y);
+      const hi = t >= tt - .05 ? 1 : .55, pz = 1.08 * (kk < 1 ? .85 + .15 * back(kk) : 1); X.scale(pz, pz); if (hi === 1) { X.save(); X.globalAlpha *= pulso(t, tt - .05, .4); rr(-353, -76, 706, 152, 30); X.strokeStyle = col; X.lineWidth = 8; X.stroke(); X.restore(); }
       rr(-345, -68, 690, 136, 26); X.fillStyle = 'rgba(3,8,15,.9)'; X.fill(); X.lineWidth = 4; X.strokeStyle = hex(col, hi); X.stroke();
       X.font = '92px "Noto Color Emoji"'; X.textBaseline = 'middle'; X.textAlign = 'center'; X.fillText(em, -255, 6);
       texto(s, -170, 0, `900 ${ajusta(s, 900, 72, 480)}px ${TIT}`, hi < 1 ? C.txt2 : C.txt, 'left', 1, { id: 'enc' + j }); X.restore(); });
-    tarjetaIGmini(1040, ramp(t, t07.contestame + .4, .45), t, t07.rojo + .3);
+    tarjetaIGmini(1075, ramp(t, t07.contestame + .4, .45), t, t07.rojo + .3);
   }));
 else P.push(
   plano(t07.ini, 'yt-carpeta', (t, k, q) => {
