@@ -39,7 +39,7 @@ const anios = (() => { const o = []; for (let i = 0; i < NS; i++) if (SEM[i][0].
 
 // ───────────── tiempos (palabras de la voz v3, en forma de pantalla: «Bitcoin», «millones», «liquidaron») ─────────────
 const t01 = { valia: W('01', 'valía', 0, false, .05), dolares: W('01', 'dólares', 0, false, .15), tres: W('01', 'En tres días', 0, false, .2), treinta: W('01', 'treinta', 0, false, .33),
-  quedo: W('01', 'Quedó', 0, false, .42), menos: W('01', 'menos de', 0, false, .45), miedo: W('01', 'por miedo', 0, false, .55), ia: W('01', 'inteligencia', 0, false, .6),
+  quedo: W('01', 'Bajó', 0, false, .42), menos: W('01', 'menos de', 0, false, .45), miedo: W('01', 'por miedo', 0, false, .55), ia: W('01', 'inteligencia', 0, false, .6),
   alguien: W('01', 'Y alguien', 0, false, .72), gano: W('01', 'ganó', 0, false, .76), final: W('01', 'Al final', 0, false, .86), quien: W('01', 'quién', 0, false, .95) };
 const t02 = { ini: INI('02'), aviso: W('02', 'lanzó un aviso', 0, false, .1), ia: W('02', 'La inteligencia', 0, false, .18), fallas: W('02', 'fallas', 0, false, .26), parte: W('02', 'parte de la', 0, false, .32),
   tu: W('02', 'Y tu Bitcoin', 0, false, .45), cuida: W('02', 'se cuida', 0, false, .52), pero: W('02', 'Pero el aviso', 0, false, .63), amenaza: W('02', 'amenaza', 0, false, .73),
@@ -273,14 +273,14 @@ const P = [
     const v = runMin(h); numero(fmt(v), ZC, 440, 160, v < INI_V - 300 ? ROJO : C.txt, 1, { mezcla: false, noLeer: h < NH - 1.5, id: 'contador' });
     chip(`−${CAIDA} % EN 3 DÍAS`, 845, 1185, ROJO, ramp(t, t01.tres, .3), { der: true, fs: 28 });
   }),
-  // quedó en menos de 42.000: de cerca, el mínimo del 04/12
-  plano(t01.quedo - .15, 'minimo', (t, k, q) => {
+  // bajó a menos de 42.000: de cerca, el mínimo del 04/12
+  plano(t01.quedo - .35, 'minimo', (t, k, q) => {
     rojoVelo(.18); const i0 = hidx('2026-12-04 00:00');
     const G = grafico(H, { i0: i0 - 6, i1: NH + 1, v0: 40500, v1: 52500 }, { caja: [160, 590, 700, 560], hasta: lerp(i0, NH - 1, io(cl(k / 1.2))),
       fechas: [[hidx('2026-12-04 06:00'), '04/12 06 H'], [hidx('2026-12-04 18:00'), '18 H']] });
     nivel(G, 42000, ROJO, ramp(t, t01.menos, .5), null, { punteada: true, grosor: 4 });
     const km = ramp(t, t01.quedo + .9, .4); punto(G.x(I_MIN), G.y(MIN_V), ROJO, km, 13);
-    chip(`MÍN. ${fmt(MIN_V)}`, 845, G.y(MIN_V) + 52, ROJO, ramp(t, t01.quedo - .3, .3), { der: true, fs: 26 });
+    chip(`MÍN. ${fmt(MIN_V)}`, 845, G.y(MIN_V) + 52, ROJO, ramp(t, t01.quedo - .45, .25), { der: true, fs: 26 });
     titulo([['MENOS DE', C.txt], ['42.000', ROJO]], 430, 100, 1);
   }, { giro: -1.2 }),
   // por miedo a la IA: el candado escaneado

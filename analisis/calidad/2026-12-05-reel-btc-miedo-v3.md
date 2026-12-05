@@ -104,3 +104,99 @@ la vio arrancar decide seguir.
 - Cuadros 0, 1, 3, 7, 15 y los de la transición de la carpeta.
 - Si con todo esto «Quedó» o «Cae» siguen sin salir limpios en 6 semillas: reescribir esas dos frases para que no
   arranquen con consonante sorda («Y quedó en menos…», «Si cae el precio, los obligan a vender…»).
+
+---
+
+# Segunda pasada · v3b · 05/12/2026
+
+Renders: IG 114,3 s y YT 112,2 s (`RIC-reel-btc-miedo-v3b-ig.mp4` / `-yt.mp4`, fuera de git), −14,0 LUFS. Voz
+`textos-voz-v3b.json`.
+
+Evidencia propia:
+- Whisper `small` con tiempos por palabra sobre las dos mezclas (audio sacado del MP4, no del WAV del equipo).
+- El arranque de 01-3 transcripto aislado dos veces: desde el MP4 y desde `v3b/mix16.wav`.
+- Envolvente de energía cada 50 ms en 6,2–7,4 s, 44,9–45,6 s y YT 107,9–108,8 s.
+- 38 cuadros: 0 · 1 · 3 · 7 · 15 · 31,5 · 32,5 · 34 · 36 · 37,3 · 39,8 · 42,6 · 44,9 · 47,8 · 52,6 · 53,5 · 54,2 · 55 ·
+  55,6 · 56,3 · 57,4 · 77,2 · 77,7 · 78,0 · 78,3 · 78,7 · 79,5 · 105 · 106,5 · 107,6 · 107,8 · 108,2 · 108,4 · 108,7 ·
+  109,0 · 109,3 · 109,6 · 109,8 s.
+
+## Veredicto: **RECHAZADO**, por una sola frase. Todo lo demás está aprobado.
+
+Lo único que no pasa es la palabra «Quedó» del gancho (01-3). Cambiada y verificada esa frase, la pieza está aprobada
+sin otra revisión completa. Alcanza con traer la mezcla nueva y los cuadros 6–8 s.
+
+### Qué quedó resuelto
+- **B · «Cae el precio» (45,1 s):** whisper escribe «Cae el precio, los obligan a vender y cae más». Resuelto.
+- **C · aire después del gancho:** 14,34 → 15,00 s, o sea 0,66 s (antes 1,0 s). Resuelto.
+- **D · ritmo:** 2,66 palabras/s. Pasa la vara (2,6–3,3).
+  - Los huecos más largos entre palabras que marca whisper son 0,86 s (54,7 → 55,6 s, antes de «¿Vos qué hiciste…?»),
+    0,84 s y 0,82 s (61–65 s, alrededor de «Desde dos mil catorce, fueron dieciocho»).
+  - Están entre bloques o antes de una pregunta: aceptados.
+- **E, F, G:** la voz dice el texto v3b completo y en orden, y «no es una regla» sale bien.
+  - El cuadro «PRUEBAS DE QUE LO ROMPIERON: 0 · INTACTO» quedó sobre «un rumor sin pruebas de que ya se podía romper»
+    (36 s), y el aviso de Laura se sigue viendo.
+  - Ya no se repite el candado de 61–63 s.
+- **H · carpeta (52,6–57,4 s):** hay una sola tarjeta, sin copia superpuesta, y la carpeta entra debajo de la tarjeta
+  sin tocar el subtítulo. Resuelto.
+- **J · «SON POCOS CASOS» (78–80 s):** 18 puntos con 4 rojos, «14 más arriba · 4 más abajo» y el sello «NO ES REGLA ·
+  18 casos · pocos». Ahora sí se entiende.
+- **Lo que pidió mirar Renata:**
+  - *Subtítulos en gris antes de la voz (03):*
+    - 37,3 s: «Y ACÁ VIENE LO RARO» entra 0,4 s antes de la voz (37,68 s).
+    - 39,8 s: «MUCHOS DE LOS QUE VENDIERON» entra 0,3 s antes.
+    - 42,6 s y 44,9 s: 0,25–0,4 s antes.
+    - Así funciona el karaoke y no molesta. No encontré ninguno de 1,2 s en los cuadros que saqué: si alguno pasa de
+      0,6 s, se baja a 0,4 s, pero no bloquea.
+  - *Corte de ~78 s con fundido claro:* el fondo se aclara unos 0,2 s cuando golpea el sello «NO ES REGLA», y en
+    78,0 s el sello entra con escala, toca el borde izquierdo y sale de la zona segura. En 78,3 s ya está adentro. Como
+    dura 0,2 s y es una transición, no bloquea. Mejor si el destello baja a la mitad y el sello entra con menos escala.
+  - *Emojis (~108 s):* «CONTESTAME CON UN EMOJI» está solo en 108,2 s. En 108,4 s ya está «AGUANTÉ», en 108,7 s
+    «ESTOY MIRANDO» con la tarjeta, en 109,0 s «VENDÍ», y en 109,6 s se resalta «AGUANTÉ» justo cuando la voz dice
+    «Verde, aguanté». Entran mientras la voz dice «Contestame con un emoji». Bien.
+- **YT «Contalo» (108,2 s):** en la mezcla, whisper vuelve a escribir «Contadlo» y «suscríbete». Acepto la toma por la
+  evidencia del equipo (la toma limpia sin pista da «Contalo») y porque «suscribite» tiene el golpe en «bi». En la
+  mezcla pesa el sesgo de whisper hacia la forma peninsular. No bloquea; se anota.
+- **Menor, no bloquea:** en 105,0 s el sello «ES MI OPINIÓN» sigue en pantalla unos 0,5 s después de que la voz ya
+  dijo «Ahora sí».
+
+### Lo que no pasa
+- **A · «Quedó» (IG 6,8 s, también en YT): sigue saliendo mal en la mezcla.**
+  - La energía es la misma que en la v3: entre 6,80 y 7,05 s queda en −27 a −30 dB, y desde 7,10 s el resto de la frase
+    está en −13 dB.
+  - Whisper sin pista sobre la mezcla escribe «**Y doen** menos de 42.000». Sobre el tramo aislado del MP4 escribe
+    «**te doy en** menos de 40». Sobre `v3b/mix16.wav`, «**te doen** menos de 40».
+  - Tres lecturas sin pista coinciden: en la mezcla final la /k/ no se oye. Puede ser que la toma limpia suene bien y
+    la cadena de EQ o compresión la apague, como pasó con «no es una regla».
+  - Es el segundo 7 del gancho. **C8 = 6.**
+
+## Notas v3b
+
+| # | Criterio | Nota | Cambio contra v3 |
+|---|---|---|---|
+| C1 | Cuadro 0 | 8 | = |
+| C2 | Primera frase | 9 | = |
+| C3 | Número antes del 5 s | 10 | = |
+| C4 | Persona | 8 | = |
+| C5 | Ocupación | 8 | = |
+| C6 | Cambio visual | 9 | sin los tres candados iguales; calendarios, rumor y expediente nuevos |
+| C7 | Progresión | 8 | intriga cada 4–11 s; la promesa se paga a los 97,5–102 s (antes 105–112 s) |
+| C8 | Audio | **6** | «Cae» resuelto; **«Quedó» sigue sin la /k/ en la mezcla** |
+| C9 | Subtítulos | 8 | entrada en gris de 0,25 a 0,4 s antes de la voz, aceptada |
+| C10 | Ritmo | 8 | 2,66 palabras/s (antes 2,5) |
+| C11 | Cierre | 8 | = |
+| C12 | Reglas | 9 | aviso de «sin pruebas» y «0 · INTACTO» se mantienen; «NO ES REGLA · 18 casos» suma |
+
+Comparación a ciegas: el cuadro 0 es el mismo. **Ganada.**
+
+## Único cambio para aprobar
+1. **01-3 (IG 6,5–10,8 s, también en YT):** que la palabra se entienda en la **mezcla final**, no solo en la toma limpia.
+   - Opción preferida: cambiar el comienzo a **«Bajó a menos de cuarenta y dos mil, por miedo a la inteligencia
+     artificial.»** La «b» es sonora y no se pierde como la /k/. En pantalla, «BAJÓ A MENOS DE 42.000».
+   - Si se quiere conservar «Quedó»: levantar +8 a +10 dB los primeros 0,3 s de la frase antes de la cadena de EQ, o
+     probar «Y quedó en menos…».
+   - Verificación: whisper sin pista sobre el audio sacado del MP4 final (frase completa y tramo 5,8–8,2 s aislado)
+     tiene que escribir la palabra bien las dos veces. La envolvente del arranque no puede estar más de 8 dB por debajo
+     del cuerpo de la frase.
+   - Reajustar los tiempos de la escena si cambia la duración y volver a correr `lectura.js` sobre IG y YT.
+
+Con eso: **APROBADO** y pasa a Lean.
