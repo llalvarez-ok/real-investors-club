@@ -73,3 +73,13 @@ bloqueado desde la nube; se juzga contra su patrón: objeto o persona en conflic
 El nuestro no es el que se saltea: es el único con un objeto en conflicto (el haz pegando en el candado) y una pregunta
 de intriga; pierde contra «Dije 62.000» (cara) y empata con los expedientes. **Ganada.** El rechazo es solo por los dos
 arreglos de imagen.
+
+## Segunda pasada (06/12/2026, después del rerender): **APROBADO**
+
+- Subtítulo del gancho en dos renglones («HAY UNOS» / «US$ 48.000 MILLONES»). En el barrido a 4 cuadros por segundo de la
+  franja de subtítulos (y 1310–1460) no hay texto fuera de x 125–885 en ningún cuadro, ni en IG ni en YT.
+- Avisos: con la franja oscura, en la zona y 1420–1500 la mediana de brillo no pasa de 78 en ningún cuadro de IG ni de YT. En
+  los cuadros de 1, 3 y 4,5 s se leen «Contenido educativo…» y «Voz generada con IA (clon de la voz de Lean)», y el
+  subtítulo se lee sobre el cofre.
+- La voz no cambió: siguen valiendo las notas de audio de arriba.
+- Notas nuevas: C9 9 y C12 9. Todos los criterios quedan en 8 o más, y la comparación a ciegas sigue ganada.
