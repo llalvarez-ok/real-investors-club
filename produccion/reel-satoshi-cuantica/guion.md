@@ -18,7 +18,7 @@ Autor: Gonzalo (guionista). Insumos: brief de Inés (`analisis/2026-12-06-brief-
 |---|---|---|---|
 | 0–6 | Hay unos cuarenta y ocho mil miyones de dólares en Bítcoin, casi intactos desde dos mil diez. | Cuadro 0: cofre 3D con monedas cubiertas de polvo, sello «CASI INTACTO · DESDE 2010», haz frío que empieza a cortar el candado. «≈ US$ 48.000 M · ¿QUIÉN ABRE PRIMERO?» grande; debajo, chico, «≈ 1.100.000 BTC · ESTIMADO · a US$ 43.651 (06/12)». Lean chico abajo a la izquierda (si graba la toma). | número al ~0,5 s |
 | 6–9 | Se estima que son de Satóshi, su creador. | Rótulo «ESTIMADO · patrón Patoshi (Lerner)»; la estatua de Budapest con cara de espejo, 2 s (solo con licencia; si no, vector) | |
-| 9–11 | No son tuyos, pero te afectan. | Una billetera de celular (la del que mira) al lado del cofre; dentro de la billetera, 2 s del gráfico real BTC-USD 02-05/12 (58.868 → 40.876, Yahoo Finance) con rótulo chico «Cayó tras el aviso oficial sobre criptografía del 02/12 · “No es una amenaza inmediata” (NSA-CISA-ONCD)». Sin volver a contar la caída en la voz. | **[I0]** ¿cómo me afectan? → P a ~45 s |
+| 9–11 | No son tuyos, pero te afectan. | Una billetera de celular (la del que mira) al lado del cofre; dentro de la billetera, 2 s del gráfico real BTC-USD 02-05/12 (58.868 → 40.876, Yahoo Finance) con rótulo chico «Cayó tras el aviso oficial sobre criptografía del 02/12 · “No es una amenaza inmediata y generalizada” (NSA-CISA-ONCD)». Sin volver a contar la caída en la voz. | **[I0]** ¿cómo me afectan? → P a ~45 s |
 | 12–15 | Y Satóshi dejó un plan por si fallaba una pieza clave. | Hoja de foro 2010 que vuela al expediente, cerrada | **[I1]** el plan → P a ~16–24 s |
 
 ## 02 · El puente (sin voz desde la v1b de Valeria)

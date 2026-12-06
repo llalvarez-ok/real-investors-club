@@ -102,3 +102,20 @@ estimado de las monedas, sin condición, igual que en pantalla) y el rótulo de 
 | YT, opinión B | 232 | ~83 s | 80–89 s |
 
 Contra la v1 (IG 260 palabras, ~103 s a ritmo real) son ~15 s menos, sin perder intrigas ni matices.
+
+## Laura · v1b
+
+**APROBADO con un cambio mínimo (aplicado).**
+
+1. **Gancho en dólares, sin condicional:** OK. «unos» + «casi intactos» + «Se estima que son de Satóshi» deja claro que es
+   una estimación (patrón Patoshi, 0,9–1,17 M BTC; Paula) y que la atribución a Satoshi no está probada. En pantalla el
+   chico lleva «ESTIMADO» y el precio con fecha; el «≈» del grande alcanza. Vigencia: si BTC se aleja más de ±10 % de
+   43.651, se recalcula (ya anotado por Valeria). «¿QUIÉN ABRE PRIMERO?» es pregunta, no afirmación, y se paga en el 05-06
+   con condicional («serían», «podría», «Nadie sabe si habrá una capaz, ni cuándo»): no afirma un ataque en curso. Condición
+   para Renata: el haz que «empieza a cortar el candado» no puede llegar a abrirlo en el cuadro 0 ni mostrar monedas
+   saliendo (eso sí lo daría por hecho).
+2. **Rótulo de la caída:** OK en causa: «tras» es temporal y no atribuye la caída al aviso. **Cambio:** la cita estaba
+   recortada («No es una amenaza inmediata»); el texto oficial dice «no es una amenaza inmediata y generalizada», y el
+   recorte la hacía sonar más tranquilizadora de lo que es. Ahora: «Cayó tras el aviso oficial sobre criptografía del
+   02/12 · “No es una amenaza inmediata y generalizada” (NSA-CISA-ONCD)» en `guion.md` y `guion.json`. El rótulo es chico y
+   dura 2 s: no se pide que se lea entero, pero si Renata lo acorta, que acorte la primera parte, nunca la cita.
