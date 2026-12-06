@@ -1,127 +1,95 @@
 {
- "titulo": "El tesoro de Satoshi y la cuántica",
+ "titulo": "Bitcoin cayó por miedo, no por un robo",
+ "version": "v4b (06/12/2026): guion de Federico con los cambios del panel de novatos, Laura y Carolina (tabla de arriba de guion.md). La v2 (tesoro de Satoshi) queda en guion-v2.json.",
  "opinion": {
-  "A": "Para mí, si esas monedas se mueven algún día, van a mover el precio más que cualquier rumor.",
-  "B": "Para mí, el riesgo es real, pero avanza más lento que el miedo.",
   "vigente": "B",
-  "nota": "06/12/2026: Lean pidió la más viral; elegida la B (frase citable, más corta, sigue el Reel del 05/12)."
+  "B": "Para mí, el riesgo es real, pero avanza más lento que el miedo.",
+  "rotulo": "Opinión de Lean · no es recomendación"
  },
  "pantalla": {
   "Bítcoin": "Bitcoin",
-  "Satóshi": "Satoshi",
-  "miyones": "millones",
-  "dos mil diez": "2010",
-  "unos cuarenta y ocho mil miyones de dólares": "unos US$ 48.000 millones"
+  "dos mil diez": "2010"
  },
  "numeros": {
-  "btc_satoshi": "~1,1 M BTC (estimación, patrón Patoshi; rango 0,9-1,17 M)",
-  "precio": "BTC-USD 43.651 (Yahoo Finance, 06/12/2026 02:00 UTC)",
-  "valor": "~US$ 48.000 M (rango US$ 39.000-51.000 M)",
-  "post": "BitcoinTalk, topic 191, 14/06/2010 20:39:50",
-  "caida": "58.868 (cierre 02/12) a 40.876 (mínimo 05/12 13:00 UTC), Yahoo Finance",
-  "expuestos": "entre 2 y 7 M BTC según cómo se cuente (Glassnode, Chaincode, Project Eleven)",
-  "propuesta": "BIP-361 (Lopp y otros), Status: Draft, asignado 11/02/2026; BIP-360 (P2MR) Draft; nada activado"
+  "saldo": "US$ 100 → US$ 74 (ejemplo): BTC-USD 58.868 (cierre del miércoles 02/12) a 43.651 (06/12/2026 02:00 UTC) = −25,8 %, Yahoo Finance",
+  "caida": "58.868 (cierre 02/12) a 40.876 (mínimo 05/12 13:00 UTC), Yahoo Finance (btc.json)",
+  "robos": "Ningún caso conocido: nueve desarrolladores de Bitcoin, 03/12/2026; el rumor de robo no tuvo pruebas",
+  "aviso": "NSA, CISA y la Oficina del Director Nacional de Ciberseguridad de la Casa Blanca (ONCD), 02/12/2026: «no es una amenaza inmediata y generalizada»",
+  "post": "Satoshi Nakamoto, BitcoinTalk, topic 191, 14/06/2010 (sobre el hash, no sobre las firmas)",
+  "propuesta": "BIP-360 (P2MR) y BIP-361: borradores (Draft), sin fecha de activación"
  },
  "avisos_fijos": [
   "Contenido educativo. No constituye recomendación de inversión.",
   "Invertir en cripto implica riesgo de perder capital.",
   "Voz generada con IA (clon de la voz de Lean)"
  ],
+ "cuadro0": {
+  "app": "app genérica sin marca, saldo «US$ 100 → US$ 74» en rojo (ejemplo)",
+  "notificacion": "Bitcoin se desploma: miedo a una computadora que podría robarlo (recreación, sin medio)",
+  "sello": "TU SALDO: −26 %",
+  "al_lado": "computadora en vector con un haz que raja un candado",
+  "sin_pedir": "Sin pedirte que compres ni vendas (renglón propio, 1,6× los avisos, encima del bloque de avisos)"
+ },
  "bloques": [
   {
    "id": "01",
-   "etiqueta": "EL TESORO",
+   "etiqueta": "EL GANCHO",
    "pantalla": [
-    "Cuadro 0: cofre 3D con monedas cubiertas de polvo, sello «CASI INTACTO · DESDE 2010», haz frío que roza el candado sin abrirlo. Grande «≈ US$ 48.000 M · ¿QUIÉN ABRE PRIMERO?»; chico «≈ 1.100.000 BTC · ESTIMADO · a US$ 43.651 (06/12)».",
-    "«SE ESTIMA · de Satoshi, el creador de Bitcoin» (vector; estatua solo con licencia).",
-    "Billetera de celular del que mira al lado del cofre: «No son tuyos. Si se mueven, te pueden afectar.» Dentro, 2 s del gráfico real BTC-USD 02-05/12 con el rótulo chico «Cayó tras el aviso oficial sobre criptografía del 02/12 · “No es una amenaza inmediata y generalizada” (NSA-CISA-ONCD)»."
+    "Cuadro 0: celular con la app genérica «US$ 100 → US$ 74», sello «TU SALDO: −26 %», computadora rajando un candado al lado, notificación «recreación».",
+    "Cerca del saldo: «UN CUARTO MENOS».",
+    "La cámara entra a la notificación: «¿EL MOTIVO?».",
+    "La computadora y el candado crecen: «MIEDO A…» y «PODRÍA» subrayado."
+   ]
+  },
+  {
+   "id": "02",
+   "etiqueta": "FUE MIEDO",
+   "pantalla": [
+    "La app: «Tus Bitcoin: los mismos» (misma cantidad, solo cambia el valor).",
+    "Sellos «MIEDO ✓» y «ROBO ✗».",
+    "Contador «Robos así: 0» · «Ningún caso conocido · desarrolladores de Bitcoin, 03/12».",
+    "Gráfico real BTC-USD 02-05/12 con la cita «No es una amenaza inmediata y generalizada» · «Aviso de NSA, CISA y la Casa Blanca · 02/12»."
    ]
   },
   {
    "id": "03",
-   "etiqueta": "LA CAJA FUERTE",
+   "etiqueta": "LA SALIDA",
    "pantalla": [
-    "Caja fuerte 3D con una moneda de Bitcoin adentro: «1 BITCOIN = 1 CAJA FUERTE».",
-    "Teclado de la caja con «CLAVE SECRETA · solo la tiene el dueño». Sin palabras técnicas.",
-    "Corte a OTRA escena, separada de la caja: hoja de foro 2010 (recreada, sin logo) con «2010 · Satoshi: si OTRA PIEZA se rompe del todo, hay que cambiarla». La caja fuera de cuadro: la hoja no toca la clave.",
-    "La hoja se tacha sobre un ícono de clave: «DE ESTAS CLAVES · NO HABLÓ»."
+    "El candado rajado vuelve al centro: «SI UN DÍA PASA…».",
+    "Papel viejo «Satoshi Nakamoto · creador de Bitcoin · 14/06/2010» (recreado), rótulo de una línea hasta «Y hoy»: «La escribió para otra pieza de Bitcoin · la regla es la misma». Nunca con la computadora.",
+    "Pieza con grietas que sale y otra más gruesa que entra: «SE CAMBIA A TIEMPO».",
+    "Candado rajado → candado más grueso; sello «EN DISCUSIÓN · BORRADOR · SIN FECHA»; chico «Programadores de Bitcoin · propuesta en borrador».",
+    "El celular con el inicio de sesión intacto y un tilde: «No es tu contraseña de la app»."
    ]
   },
   {
    "id": "04",
-   "etiqueta": "LA COMPUTADORA NUEVA",
+   "etiqueta": "MI OPINIÓN",
    "pantalla": [
-    "Computadora cuántica dorada en vector (sin logos): «COMPUTADORA CUÁNTICA».",
-    "El haz apunta a la caja: «EN TEORÍA · una muy potente podría descubrir algunas claves».",
-    "Sello «NADIE SABE SI VA A EXISTIR · NI CUÁNDO». Ningún año en pantalla.",
-    "Pila de cajas, una tiembla: «¿QUÉ CAJAS SE ABRIRÍAN PRIMERO?»"
+    "Balanza: «RIESGO» (tortuga) contra «MIEDO» (gráfico rojo). Rótulo «Opinión de Lean · no es recomendación».",
+    "Mismo rótulo, más grande."
    ]
   },
   {
    "id": "05",
-   "etiqueta": "LAS PRIMERAS",
-   "pantalla": [
-    "Las cajas viejas (2009-2010) al frente, con un papelito de la clave asomando: «LAS MÁS VIEJAS · dejan una pista de su clave a la vista». Chico: «Entre 2 y 7 M BTC en cajas así, según cómo se cuente (estimaciones)».",
-    "Billetera del que mira con el precio que tiembla: «EL PRECIO de tu Bitcoin podría sentirlo».",
-    "Hoja «PROPUESTA» partiéndose en dos: «UNA IDEA QUE DIVIDE A LA COMUNIDAD».",
-    "🧊 / 🔓 chiquitos que asoman: «Al final: ¿qué harías vos?»"
-   ]
-  },
-  {
-   "id": "06",
-   "etiqueta": "EL DILEMA",
-   "pantalla": [
-    "Monedas que pasan de cajas viejas a cajas nuevas; cronómetro; las que no pasan se cubren de hielo: «MUDAR A CAJAS NUEVAS · CONGELAR LAS QUE NO SE MUDEN».",
-    "El cofre de Satoshi se congela: «NADIE LAS PODRÍA USAR · NI SATOSHI».",
-    "Balanza, platillo 🧊: «PARA MUCHOS se rompe la regla de oro: SOLO EL DUEÑO DECIDE SOBRE SUS MONEDAS».",
-    "Platillo 🔓: «SI NO SE CONGELAN · el primero con esa computadora podría quedarse con el tesoro» y vuelve «≈ US$ 48.000 M».",
-    "«SOLO UNA PROPUESTA · NADA ESTÁ DECIDIDO»."
-   ]
-  },
-  {
-   "id": "07",
-   "etiqueta": "MI OPINIÓN",
-   "pantalla": [
-    "Rótulo fijo «Opinión de Lean · no es recomendación»; la frase en pantalla tal cual se dice (A o B).",
-    "«Es mi opinión, no una recomendación.»"
-   ]
-  },
-  {
-   "id": "08",
-   "wav": "08ig",
-   "etiqueta": "VOTÁ",
+   "wav": "05ig",
    "solo": "ig",
+   "etiqueta": "CIERRE",
    "pantalla": [
-    "Vuelve al cofre del cuadro 0 con las dos salidas: «¿Qué harías con las de Satoshi?»",
-    "«🧊 las congelo»",
-    "«🔓 las dejo» · tarjeta de Instagram."
+    "El celular del cuadro 0 con dos botones: «😱 me asusté» · «😌 tranquilo».",
+    "Los emojis laten; tarjeta de Instagram con la foto de Lean (única aparición de su cara)."
    ]
   },
   {
-   "id": "08",
-   "wav": "08yt",
-   "etiqueta": "CIERRE",
+   "id": "05",
+   "wav": "05yt",
    "solo": "yt",
+   "etiqueta": "CIERRE",
    "pantalla": [
-    "«¿Congelarías las de Satoshi?»",
-    "«Dejalo en los comentarios» · tarjeta del canal con el logo oficial."
+    "Igual que IG.",
+    "Tarjeta del canal con el logo oficial y el botón de suscripción."
    ]
   }
  ],
- "avisos_descripcion": [
-  "Contenido educativo. No constituye recomendación de inversión.",
-  "Invertir en cripto implica riesgo de perder capital.",
-  "Voz generada con IA (clon de la voz de Lean). Contenido sintético marcado en la plataforma."
- ],
- "cumplimiento": "Laura 06/12/2026: APTO CON CAMBIOS (aplicados). Ver guion.md, sección Cumplimiento.",
- "valeria": "06/12/2026: v1b APROBADO CON CAMBIOS; v2 (lenguaje simple) APROBADO CON CAMBIOS (aplicados). Ver analisis/calidad/2026-12-06-reel-satoshi-guion.md, «Valeria · v2».",
- "cuadro0": {
-  "grande": "≈ US$ 48.000 M · ¿QUIÉN ABRE PRIMERO?",
-  "chico": "≈ 1.100.000 BTC · ESTIMADO · a US$ 43.651 (06/12)",
-  "sello": "CASI INTACTO · DESDE 2010",
-  "haz": "El haz roza el candado: no lo abre ni salen monedas (Laura)."
- },
- "puente": "Sin voz desde la v1b (Valeria): el gráfico 02-05/12 con el rótulo «Cayó tras el aviso oficial sobre criptografía del 02/12 · “No es una amenaza inmediata y generalizada”» va 2 s dentro de la billetera en «No son tuyos, pero te afectan.»",
- "v2": "06/12/2026: Lean dijo que el guion tenía un idioma que la gente no entiende. v2 en lenguaje simple: caja fuerte y clave secreta (sin hash, cadena, bloques, firma ni llave pública). v1b en textos-voz-v1b.json.",
- "largo_v2": "IG A 259 palabras ≈ 92,5 s a 2,8 (B 254 ≈ 90,7 s); YT A 259 ≈ 92,5 s (B 254 ≈ 90,7 s)."
+ "descripcion_extra": "La idea de Satoshi (BitcoinTalk, 14/06/2010) era sobre otra pieza del sistema (el hash), no sobre los candados: no fue un plan contra esta computadora. Lo que hoy se discute son borradores sin fecha (BIP-360 y BIP-361)."
 }

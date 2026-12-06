@@ -1,7 +1,8 @@
 """Tiempos PROVISORIOS (Renata, 06/12/2026) mientras se genera la voz frase por frase: mismo formato que clon_frases.py
 (window.T con bloques[].palabras y subs en forma de pantalla), a 2,8 palabras/s dentro de cada frase, 0,32 s entre frases
 (0,25 tras coma final, 0,45 tras pregunta, como pausa_tras) y 0,42 entre bloques. Se reemplazan con los reales sin tocar la escena.
-uso: python3 tiempos_prov.py   (escribe tiempos-ig.js y tiempos-yt.js)"""
+uso: ../../venv-qwen/bin/python tiempos_prov.py   (escribe tiempos-ig.js y tiempos-yt.js; necesita soundfile y edge_tts por los imports)
+v4b (06/12/2026): mismo script, nuevo guion.json (bloques 01 a 04 y 05 con wav 05ig o 05yt)."""
 import json, re, sys
 from pathlib import Path
 AQUI = Path(__file__).parent
