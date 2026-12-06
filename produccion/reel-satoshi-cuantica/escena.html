@@ -50,6 +50,11 @@ const t06 = { ini: INI('06'), mudar: W('06', 'mudar', 0, false, .03), seguras: W
   tesoro: W('06', 'el tesoro', 0, false, .78), ahora: W('06', 'Por ahora', 0, false, .83), nada: W('06', 'nada está', 0, false, .92) };
 const t07 = { ini: INI('07'), riesgo: W('07', 'el riesgo', 0, false, .1), real: W('07', 'es real', 0, false, .25), pero: W('07', 'pero avanza', 0, false, .35),
   lento: W('07', 'más lento', 0, false, .5), miedo: W('07', 'el miedo', 0, false, .6), opinion: W('07', 'Es mi opinión', 0, false, .72), recom: W('07', 'recomendación', 0, false, .9) };
+const SIG = (palabra, previo, lectura) => Math.max(palabra, previo + lectura);
+const c06 = {}; c06.mudar = t06.ini - .1; c06.congelar = SIG(t06.congelar - .6, c06.mudar, 2.76); c06.ni = SIG(t06.nadie - .1, c06.congelar, 3.14);
+c06.hielo = SIG(t06.siCong - .1, c06.ni, 2.13); c06.regla = SIG(W('06', 'la regla', 0, false, .42) - .25, c06.hielo, 2.40); c06.sino = SIG(t06.sino - 1.0, c06.regla, 2.66);
+c06.tesoro = SIG(t06.compu - 1.6, c06.sino, 2.0);
+const c07 = {}; c07.lento = t07.pero - .6; c07.sello = SIG(t07.opinion - .5, c07.lento, 2.8);
 const t08 = V === 'ig'
   ? { ini: INI('08'), satoshi: W('08', 'Satóshi', 0, false, .3), hielo: W('08', 'Hielo', 0, false, .45), congelo: W('08', 'las congelo', 0, false, .6),
       candado: W('08', 'Y candado', 0, false, .72), dejo: W('08', 'las dejo', 0, false, .9) }
@@ -390,7 +395,7 @@ const P = [
     CHICO0(590);
   }, { empuje: .6 }),
   // casi nadie lo toca desde 2010: de cerca, el polvo y la telaraña; «2010» enorme
-  plano(t01.casi - .1, 'polvo', (t, k, q) => {
+  plano(Math.max(W('01', 'en Bitcoin', 0, false, .18) - .1, 2.76), 'polvo', (t, k, q) => {
     boveda(t, 1500, 380, ORO, .8);
     cofre(470, 1170, 1.75, { t });
     X.save(); X.globalAlpha = .6; for (let i = 0; i < 26; i++) { const y = ((azar(i, 1) * 900 + t * (20 + azar(i, 2) * 30)) % 900) + 600; X.fillStyle = 'rgba(215,205,185,.8)'; X.fillRect(150 + azar(i, 3) * 720, y, 3, 3); } X.restore();
@@ -481,7 +486,7 @@ const P = [
     chip('RECREACIÓN', 845, 1215, GR, 1, { der: true, fs: 22, pass: true });
   }, { giro: 1.2 }),
   // la idea de 2010, de cerca: «si otra pieza se rompe del todo, hay que cambiarla»
-  plano(t03.escribio + .05, 'cita', (t, k, q) => {
+  plano(t03.escribio - .15, 'cita', (t, k, q) => {
     velo(ORO, .3, 505, 800);
     X.save(); X.globalAlpha = .35; hojaForo(530, 900, 1.45, .03, 1, t, { marca: 1 }); X.restore();
     X.fillStyle = 'rgba(3,8,15,.72)'; X.fillRect(-200, -200, 1480, 2320);
@@ -491,7 +496,7 @@ const P = [
     chip('RECREACIÓN · idea resumida', ZC, 1080, GR, 1, { fs: 22, pass: true });
   }, { empuje: 1.4 }),
   // pero no habló de estas claves: la hoja a un costado, la llave al frente y la hoja tachada
-  plano(t03.pero - .1, 'no-hablo', (t, k, q) => {
+  plano(t03.pero - .22, 'no-hablo', (t, k, q) => {
     velo(ORO, .22, 505, 860);
     const kt = ramp(t, t03.pero + .25, .45);
     X.save(); X.globalAlpha = .9; hojaForo(330, 860, .5, -.08, 1, t, { marca: 1 }); X.restore();
@@ -499,7 +504,7 @@ const P = [
       X.beginPath(); X.moveTo(-160, -200); X.lineTo(lerp(-160, 160, out3(kt)), lerp(-200, 200, out3(kt))); X.stroke();
       if (kt > .5) { const k2 = cl((kt - .5) * 2); X.beginPath(); X.moveTo(160, -200); X.lineTo(lerp(160, -160, out3(k2)), lerp(-200, 200, out3(k2))); X.stroke(); } X.restore(); }
     llave(700, 840, .62 + .02 * Math.sin(t * 2), -1.15, {});
-    sello(['NO HABLÓ', 'de estas claves'], ZC, 1150, ORO, ramp(t, t03.pero + .15, .3), { fs: 96, rot: -5, ancho: 500 });
+    sello(['NO HABLÓ', 'de estas claves'], ZC, 1150, ORO, ramp(t, t03.pero - .22, .3), { fs: 96, rot: -5, ancho: 500 });
     titulo([[['DE ESTAS ', BL], ['CLAVES…', ORO]]], 400, 100, 1);
   }, { giro: -1 }),
 
@@ -593,7 +598,7 @@ const P = [
   }, { empuje: 1.1 }),
 
   // ── 06 · el dilema: mudar las monedas a cajas nuevas
-  plano(t06.ini, 'mudar', (t, k, q) => {
+  plano(c06.mudar, 'mudar', (t, k, q) => {
     boveda(t, 1180, 505, ORO, .8);
     cajaFuerte(285, 950, .8, { t, oxido: .85, puerta: 1, anio: '2009' }); cajaFuerte(735, 950, .8, { t: t + 1, nueva: true, puerta: 1, moneda: false });
     for (let i = 0; i < 6; i++) { const u = cl((t - t06.mudar - i * .22) / .9); if (u <= 0 || u >= 1) continue;
@@ -603,7 +608,7 @@ const P = [
     chip('MÁS SEGURAS', 735, 1185, ORO, 1, { fs: 28 });
   }),
   // y congelar las que nadie mude a tiempo: el cronómetro llega a cero y la caja vieja se congela
-  plano(t06.congelar - .4, 'congelar', (t, k, q) => {
+  plano(c06.congelar, 'congelar', (t, k, q) => {
     boveda(t, 1220, 505, ORO, .6);
     const fr = 1 - ramp(t, t06.congelar - .1, Math.max(.8, t06.tiempo - t06.congelar + .6)), kh = ramp(t, t06.tiempo + .1, .9);
     cajaFuerte(640, 1000, .78, { t, oxido: .85, anio: '2010', hielo: kh });
@@ -611,22 +616,22 @@ const P = [
     titulo([['CONGELAR LAS', BL], ['QUE NO SE MUDEN', ORO]], 430, 84, 1);
   }, { giro: -1 }),
   // nadie las podría usar, ni Satoshi: el cofre del cuadro 0 se congela
-  plano(t06.nadie - .35, 'ni-satoshi', (t, k, q) => {
+  plano(c06.ni, 'ni-satoshi', (t, k, q) => {
     boveda(t, 1200, 505, ORO, .7);
     cofre(ZC, 950, .92, { t, hielo: ramp(t, t06.nadie, 1.4) });
     reflejo(1200, 360, .2);
     titulo([[['NI ', BL], ['SATOSHI', ORO]]], 395, 110, 1);
   }, { empuje: 1.2 }),
   // si las congelan, para muchos se rompe la regla de oro: la balanza baja del lado del hielo
-  plano(t06.siCong - .1, 'balanza-hielo', (t, k, q) => {
+  plano(c06.hielo, 'balanza-hielo', (t, k, q) => {
     velo(ORO, .2, 505, 900);
     const a = -.22 * io(ramp(t, t06.siCong, .9));
     balanza(ZC, 930, .95, a, (x, y) => cuboHielo(x, y - 90, .62, t), (x, y) => candado(x, y - 90, .3, { t, abierto: 1 }), t);
     titulo([[['SI SE ', BL], ['CONGELAN…', ORO]]], 395, 92, 1);
-    chip('PARA MUCHOS', ZC, 1215, BL, ramp(t, t06.muchos - .2, .3), { fs: 30 });
+    chip('PARA MUCHOS', ZC, 1215, BL, 1, { fs: 30 });
   }, { giro: 1 }),
   // la regla de oro: solo el dueño decide sobre sus monedas (la placa se raja)
-  plano(t06.solo - .15, 'regla', (t, k, q) => {
+  plano(c06.regla, 'regla', (t, k, q) => {
     velo(ORO, .26, 505, 860);
     const kr = ramp(t, t06.solo + .6, .5); X.save(); X.translate(ZC, 860); X.rotate(-.02);
     X.shadowColor = 'rgba(0,0,0,.7)'; X.shadowBlur = 60; X.shadowOffsetY = 30; const g = X.createLinearGradient(0, -260, 0, 260); g.addColorStop(0, '#f6e2a6'); g.addColorStop(.5, '#c9a253'); g.addColorStop(1, '#8a672a');
@@ -639,14 +644,14 @@ const P = [
     titulo([[['PARA MUCHOS ', BL], ['SE ROMPE', ORO]]], 395, 80, 1);
   }, { empuje: 1.3 }),
   // si no: la balanza al revés, el candado abierto pesa
-  plano(t06.sino - .35, 'balanza-candado', (t, k, q) => {
+  plano(c06.sino, 'balanza-candado', (t, k, q) => {
     velo(ORO, .2, 505, 900);
     const a = lerp(-.22, .22, io(ramp(t, t06.sino, .9)));
     balanza(ZC, 930, .95, a, (x, y) => cuboHielo(x, y - 90, .62, t), (x, y) => candado(x, y - 90, .3, { t, abierto: 1 }), t);
     titulo([[['¿Y SI ', BL], ['NO?', ORO]]], 395, 110, 1);
   }, { giro: -1 }),
   // el primero con esa computadora podría quedarse con el tesoro: vuelve el contador sobre el cofre, con el candelabro arriba
-  plano(t06.compu - .1, 'tesoro', (t, k, q) => {
+  plano(c06.tesoro, 'tesoro', (t, k, q) => {
     boveda(t, 1230, 505, ORO, .9);
     X.save(); X.globalAlpha = .9; cuantica(930, 300, .4, t); X.restore();
     cofre(ZC, 1000, .92, { t, calor: .5 + .5 * Math.sin(t * 9) });
@@ -656,7 +661,7 @@ const P = [
     titulo([['EL PRIMERO', BL], ['PODRÍA QUEDÁRSELO', ORO]], 430, 70, 1, { ancho: 560, x: 470 });
   }, { empuje: 1.1 }),
   // por ahora es solo una propuesta: nada está decidido (la hoja vuelve a juntarse y el sello)
-  plano(t06.ahora - .1, 'propuesta-sello', (t, k, q) => {
+  plano(t06.ahora - .04, 'propuesta-sello', (t, k, q) => {
     velo(ORO, .22, 505, 860);
     propuesta(ZC, 880, .82, 1 - io(ramp(t, t06.ahora, .6)), t);
     sello(['SOLO UNA PROPUESTA'], ZC, 760, ORO, ramp(t, t06.ahora + .2, .3), { fs: 70, rot: -5, ancho: 540 });
@@ -669,20 +674,20 @@ const P = [
     relojArena(ZC, 900, .9 + .03 * q, ramp(t, t07.ini, 8) * .5, t);
     titulo([[['EL RIESGO ', BL], ['ES REAL', ORO]]], 455, 92, 1);
   }, { empuje: 1 }),
-  plano(t07.pero - .25, 'lento', (t, k, q) => {
+  plano(c07.lento, 'lento', (t, k, q) => {
     velo(ORO, .2, 505, 880);
     titulo([[['EL RIESGO ', BL], ['ES REAL', ORO]]], 455, 92, 1);
     relojArena(745, 930, .66, .5 + ramp(t, t07.pero, 10) * .1, t);
     titulo([['MÁS LENTO', BL], ['QUE EL MIEDO', ORO]], 900, 84, 1, { ancho: 380, x: 380, izq: true, lh: 1.1 });
   }, { giro: -1 }),
-  plano(t07.opinion - .1, 'sello-op', (t, k, q) => {
+  plano(c07.sello, 'sello-op', (t, k, q) => {
     X.save(); X.globalAlpha = .3; relojArena(ZC, 900, .9, .6, t); X.restore();
-    sello(['ES MI OPINIÓN', 'no una recomendación'], ZC, 820, ORO, ramp(t, t07.opinion - .1, .3), { fs: 90, rot: -5 });
+    sello(['ES MI OPINIÓN', 'no una recomendación'], ZC, 820, ORO, ramp(t, c07.sello - .2, .25), { fs: 90, rot: -5 });
   }, { empuje: 1.4 }),
 ];
 // ── 08 · cierre: vuelve el cofre del cuadro 0 (sin haz) con las dos salidas
 if (V === 'ig') P.push(
-  plano(t08.ini, 'ig-pregunta', (t, k, q) => {
+  plano(t08.ini + .3, 'ig-pregunta', (t, k, q) => {
     boveda(t, 1210, 505, ORO, 1);
     cofre(ZC, 930, 1.0, { t });
     reflejo(1230, 360, .2);
@@ -697,7 +702,7 @@ if (V === 'ig') P.push(
     tarjetaIGmini(1050, ramp(t, t08.hielo + .5, .45), t, t08.dejo + .3);
   }));
 else P.push(
-  plano(t08.ini, 'yt-pregunta', (t, k, q) => {
+  plano(t08.ini + .3, 'yt-pregunta', (t, k, q) => {
     boveda(t, 1210, 505, ORO, 1);
     cofre(ZC, 980, .8, { t, hielo: .35 + .1 * Math.sin(t * 2) });
     reflejo(1210, 360, .2);
@@ -758,10 +763,10 @@ const armaSubs = () => { const PEGA = new Set(['le', 'les', 'lo', 'ese', 'esa', 
   const parte = (f, tsig) => { if (cabe(f) || f.length < 4) return [f];
     for (let j = 1; j < f.length; j++) if (fijo(f, j)) { const A = f.slice(0, j), B = f.slice(j); A.bl = B.bl = f.bl; return parte(A, f[j][0]).concat(parte(B, tsig)); }
     const dur = (x, ts) => ts - x[0][0];
-    let mej = 2, pm = -1e9; for (let j = 2; j < f.length - 1; j++) { const ant = f[j - 1][2], sig = norm(f[j][2]);
+    let mej = 2, pm = -1e9; for (let j = 2; j < f.length - 1; j++) { const ant = f[j - 1][2], sig = norm(f[j][2]); if (norm(f[0][2]) === 'si' && j === 2 && norm(ant) === 'no') continue;
       const p = -Math.abs(L(f.slice(0, j)) - L(f) / 2) / 3 + (/[,:]$/.test(ant) ? 14 : 0) + (INICIO.has(sig) ? 8 : 0) - ((ENLACE.has(norm(ant)) || PEGA.has(norm(ant))) && !/[,:]$/.test(ant) ? 30 : 0)
         - (sig === 'de' || sig === 'la' ? 10 : 0) - (!cabe(f.slice(0, j)) || !cabe(f.slice(j)) ? 40 : 0)
-        - (dur(f.slice(0, j), f[j][0]) < 1.8 ? 25 : 0) - (cabe(f.slice(j)) && dur(f.slice(j), tsig) < 1.8 ? 25 : 0);
+        - (dur(f.slice(0, j), f[j][0]) < 1.8 ? 45 : 0) - (cabe(f.slice(j)) && dur(f.slice(j), tsig) < 1.8 ? 25 : 0);
       if (p > pm) { pm = p; mej = j; } }
     const A = f.slice(0, mej), B = f.slice(mej); A.bl = B.bl = f.bl; return parte(A, f[mej][0]).concat(parte(B, tsig)); };
   let o = []; fr.forEach((f, n) => { const tsig = fr[n + 1] ? fr[n + 1][0][0] : f[f.length - 1][1] + .8; for (const p of parte(f, tsig)) o.push({ p, bl: f.bl }); });
