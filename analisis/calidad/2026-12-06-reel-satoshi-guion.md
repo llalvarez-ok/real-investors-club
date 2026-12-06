@@ -530,3 +530,29 @@ Frases revisadas:
 - «No se conoce ni un caso de una cuenta abierta así.»: OK. Se apoya en los nueve desarrolladores del 03/12 (no conocen ataques concretos; certeza media-alta) y en que nadie mostró pruebas del rumor. Rótulo «Ningún caso conocido · desarrolladores de Bitcoin, 03/12» bien.
 - «El aviso oficial… decía: no es una amenaza inmediata.» → **«…no es una amenaza inmediata y generalizada.»** Con «decía:» y comillas en pantalla es una cita, y cortarla la suaviza («y generalizada» deja abierto que haya riesgos puntuales). Pantalla con la cita completa y quién la firmó (NSA, CISA y la Casa Blanca). Voz: verificar con whisper sin pista y después de la EQ que no salga «no hay».
 - Idea de 2010 («Si una parte se debilita de a poco, se cambia a tiempo por una más fuerte.» / «La pensó para otra parte, no para las claves de las cuentas.» / «Pero hoy se discute justo eso…»): OK. Fiel a la cita (hash, transición gradual), dice que no era para las claves y el sello «EN DISCUSIÓN · BORRADOR · SIN FECHA» evita que suene a plan aprobado. Sigue la regla del render: la hoja de 2010 sin la computadora en el mismo cuadro.
+
+## Laura · v4b
+
+**APROBADO con 2 cambios de voz** (ya aplicados en `textos-voz.json` y en la tabla v4b de `guion.md`; +2 palabras, ≈ +0,7 s).
+
+| # | Punto | Veredicto |
+|---|---|---|
+| 1 | Recomendación / promesa | **Cambio** en «Y si un día pasa, hay una salida.» (ver abajo). Opinión rotulada y «Es mi opinión, no una recomendación.»: OK. |
+| 2 | «Señales» | OK, no aparece. |
+| 3 | Aviso legal | OK: los tres avisos fijos de la v4 siguen en pantalla; el completo va en la descripción. |
+| 4 | Sintético | OK (clon marcado en pantalla y en la subida). |
+| 5 | Brókers | OK: app genérica sin marca. |
+| 6 | Licencias | OK con las condiciones de la v4: gráfico de Yahoo con crédito, notificación sin medio y con «recreación», post de 2010 recreado sin logo. |
+| 7 | Otra cuenta | OK. |
+| 8 | Repo | OK. |
+
+Puntos de Federico:
+- «¿El motivo? Miedo a una computadora que podría robar Bítcoin.»: OK. Con «miedo a» y «podría» es el temor del titular, no una afirmación nuestra; es técnicamente posible para monedas con la clave a la vista. Notificación «…podría robarlo»: OK con «recreación».
+- «No se conoce ni un robo así.»: OK. Mismo respaldo que «ni un caso» (nueve desarrolladores, 03/12: no conocen ataques concretos; rumor sin pruebas).
+- «Y si un día pasa, hay una salida.» → **«Y si un día pasa, ya se estudia una salida.»** «Hay una salida» afirma en presente que la solución existe; lo que existe son borradores sin fecha (BIP-360 cubre solo la exposición larga, BIP-361 está discutido y las monedas no migradas quedarían trabadas). Dicho así es una tranquilidad que no podemos dar. «Ya se estudia» es fiel y sigue contestando el «¿y ahora?».
+- «Y hoy los que cuidan Bítcoin discuten…» → **«Y hoy los que programan Bítcoin discuten…»**. «Los que cuidan» sugiere un custodio que protege tus monedas; son desarrolladores que firmaron a título personal. El rótulo «Desarrolladores de Bitcoin, propuestas BIP-360 y BIP-361» y el sello «BORRADOR · SIN FECHA» quedan.
+- «Sería un cambio de Bítcoin, no de tu contraseña de la app.»: OK. Es cierto (cambia cómo se firman las transacciones) y saca la confusión que vio el panel. Pantalla «Tu contraseña de la app: no es esto»: OK; que no se agregue «no tenés que hacer nada» (con la migración, alguien tiene que mover las monedas: la app o el que las tiene en su billetera).
+- «gobierno de Estados Unidos»: OK. NSA, CISA y ONCD son organismos federales y se nombran en pantalla bajo la cita, que sigue completa («inmediata y generalizada»).
+- Satoshi solo en pantalla: OK, **con condiciones para el render**: la aclaración «La escribió sobre otra pieza del sistema, no sobre los candados · No fue un plan contra esta computadora» legible todo el tramo (24,2–39,5 s; pasar `lectura.js` y zona segura), sin la computadora en el cuadro de la hoja, y la descripción de `subir.md` con la fuente (BitcoinTalk, 14/06/2010, hablaba del hash). La voz no dice que Satoshi pensó en los candados: dice un principio general fiel a la cita.
+- Sigue la vigencia de la v4: «un cuarto menos que el miércoles» y el −26 % valen esta semana con Bitcoin a ±5 % de 43.651; si sale el lunes o después, «que hace una semana» y recalcular.
+- Voz (para Matías): verificar con whisper sin pista y después de la EQ «ya se estudia» y «programan».

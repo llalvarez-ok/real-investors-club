@@ -24,7 +24,7 @@ ya se discute cambiarle los candados.»
 - Avisos fijos de Laura, opinión rotulada y «Es mi opinión, no una recomendación.»: sin cambios.
 - Cierre IG: «asustada o tranquila» (va con «carita», no con quien mira).
 
-Palabras: IG 143, YT 147. Frases de 6 a 15 palabras. Ninguna arranca con /k/ (Tu, ¿El, Lo, No, El, Y, El, Si, Y, Sería,
+Palabras: IG 145, YT 149 (con los 2 cambios de Laura · v4b). Frases de 6 a 15 palabras. Ninguna arranca con /k/ (Tu, ¿El, Lo, No, El, Y, El, Si, Y, Sería,
 Para, Es, ¿Te, Respondé, Te). Único voseo agudo: «Respondé», al inicio. Segundos estimados a 3 palabras/s + pausas de
 `clon_frases.py` (0,25 coma o dos puntos, 0,32 punto, 0,45 pregunta, 0,42 entre bloques, 0,12 de aire).
 
@@ -35,10 +35,10 @@ Para, Es, ¿Te, Respondé, Te). Único voseo agudo: «Respondé», al inicio. Se
 | 7,6 | 02 · fue miedo | Lo que viste en tu app fue miedo, no un robo. | El saldo vuelve: dentro de la app, «Tus Bitcoin: los mismos» (misma cantidad, solo cambia el valor). Dos sellos: «MIEDO ✓» «ROBO ✗». |
 | 12,0 | 02 | No se conoce ni un robo así. | Contador «Robos así: 0» · chico: «Ningún caso conocido · desarrolladores de Bitcoin, 03/12». |
 | 14,8 | 02 | El aviso del gobierno de Estados Unidos decía: no es una amenaza inmediata y generalizada. | Gráfico real BTC-USD 02-05/12 (Yahoo Finance) cayendo; encima, la cita en texto grande y legible sin sonido: «“No es una amenaza inmediata y generalizada”» · debajo, en dos líneas: «Aviso de NSA, CISA y la Casa Blanca · 02/12». |
-| 20,9 | 03 · la salida | Y si un día pasa, hay una salida. | El gráfico se aleja; el candado rajado del cuadro 0 vuelve al centro. Rótulo «SI UN DÍA PASA…». |
+| 20,9 | 03 · la salida | Y si un día pasa, ya se estudia una salida. | El gráfico se aleja; el candado rajado del cuadro 0 vuelve al centro. Rótulo «SI UN DÍA PASA…». |
 | 24,2 | 03 | El creador de Bítcoin dejó escrita una idea en dos mil diez. | Papel viejo: «Satoshi Nakamoto · creador de Bitcoin · 14/06/2010» (post recreado, sin logo del foro). **Aclaración fija desde acá hasta el 39,5, dos líneas, zona segura:** «La escribió sobre otra pieza del sistema, no sobre los candados» · «No fue un plan contra esta computadora». Sin la computadora en el mismo cuadro que la hoja. |
 | 28,7 | 03 | Si algo se debilita de a poco, se cambia a tiempo por algo más fuerte. | Animación: una pieza con grietas sale y entra otra igual, más gruesa, en dorado: «SE CAMBIA A TIEMPO». Sigue la aclaración. |
-| 34,4 | 03 | Y hoy los que cuidan Bítcoin discuten cambiar los candados por otros más fuertes. | Candado rajado → candado nuevo más grueso; sello «EN DISCUSIÓN · BORRADOR · SIN FECHA». Chico: «Desarrolladores de Bitcoin, propuestas BIP-360 y BIP-361». |
+| 34,4 | 03 | Y hoy los que programan Bítcoin discuten cambiar los candados por otros más fuertes. | Candado rajado → candado nuevo más grueso; sello «EN DISCUSIÓN · BORRADOR · SIN FECHA». Chico: «Desarrolladores de Bitcoin, propuestas BIP-360 y BIP-361». |
 | 39,5 | 03 | Sería un cambio de Bítcoin, no de tu contraseña de la app. | El celular del cuadro 0 con la pantalla de inicio de sesión intacta y un tilde: «Tu contraseña de la app: no es esto». |
 | 44,6 | 04 · opinión | Para mí, el riesgo es real, pero avanza más lento que el miedo. | Balanza: «RIESGO» (lento, una tortuga) contra «MIEDO» (rápido, el gráfico rojo). Rótulo «Opinión de Lean · no es recomendación». |
 | 49,9 | 04 | Es mi opinión, no una recomendación. | Mismo rótulo, más grande. |
