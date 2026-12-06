@@ -83,3 +83,42 @@ arreglos de imagen.
   subtítulo se lee sobre el cofre.
 - La voz no cambió: siguen valiendo las notas de audio de arriba.
 - Notas nuevas: C9 9 y C12 9. Todos los criterios quedan en 8 o más, y la comparación a ciegas sigue ganada.
+
+---
+
+# Carolina · video v4b (06/12/2026)
+
+**Pieza:** `RIC-reel-satoshi-v4b-ig.mp4` y `-yt.mp4` (54,5 s los dos), guion v4b que aprobé después del panel.
+**Contexto:** Lean dijo «sigue sin gustarme pero producilo y probemos para saber si yo soy el equivocado». Se publica como prueba.
+
+## Veredicto: **APROBADO para la prueba**, con tres arreglos chicos de pantalla antes de subir (no tocan la voz) y una condición: Lean escucha los primeros 10 s antes de subir; si no reconoce su voz, no se sube.
+
+**En una frase, lo que se lleva el que mira:** «Mi Bitcoin bajó por miedo a una computadora, no por un robo, y si un día pasa ya se estudia cómo cambiar los candados.» Le importa hoy porque abre con su saldo (−26 % desde el miércoles).
+
+**¿Se parece más a un acierto o a un rechazo?** A un acierto: hecho de hoy, su plata en el cuadro 0, una idea, opinión de Lean rotulada. El riesgo que queda es el mismo de los rechazos anteriores: el clon. No lo puedo oír; por eso la condición.
+
+## Qué miré
+
+**Cuadros 0, 1 y 3 sin sonido (IG y YT):** celular «Mi billetera · US$ 100 → US$ 74», sello «TU SALDO: −26 %», notificación «Bitcoin se desploma: miedo a una computadora que podría robarlo» (recreación), candado rajado, «Sin pedirte que compres ni vendas» y los tres avisos legibles. Se entiende sin audio. Pasa.
+
+**Cuadros sueltos (0 a 53 s):** una cosa por cuadro, nada técnico en pantalla, cita del aviso con quién la firmó, contador «Robos así: 0», gráfico real, rótulo de Satoshi corregido como pidió el panel («La escribió para otra pieza de Bitcoin · la regla es la misma»), chip «Programadores de Bitcoin · propuesta en borrador», «No es tu contraseña de la app», balanza tortuga/miedo, «Opinión de Lean · no es recomendación». El cambio de los 32,2 s es un barrido y no es un error.
+
+**Voz (mezcla final y frases elegidas):**
+- Whisper sin pista sobre el final de YT: «… y suscribite a Real Investors Club», con acento de vos y no de tú. Sobre el tramo de 10,8 a 14,2 s: «no se conoce ni un robo así». Bien.
+- Las /s/ finales. En «fuertes» hay una /s/ clara (36,39 a 36,55 s, más energía arriba de 4 kHz que abajo). En «candados» y «asustaste» la /s/ sale aspirada, como la dice un porteño, y whisper las entiende: no lo arreglo. «Miércoles» tiene una /s/ corta, de unos 60 ms, pero está.
+- Altura por frase (pyin): la mediana va de 96 a 119 Hz, salvo «¿Te asustaste esta semana?» (135 Hz, unos 4 semitonos arriba). Es una pregunta y se tolera. En «No se conoce ni un robo así» pyin da 207 Hz, pero la autocorrelación no distingue esa frase de las demás y el registro de elección daba 103 Hz. Lo más probable es un error de octava de pyin. **Lean o quien la escuche: confirmar que esa frase no suena más aguda.** Si suena distinta, se regenera la 02_01 con la semilla 23 (109,5 Hz).
+- Pausas: el silencio más largo es de 1,02 s (lo midió Matías). Adentro del gancho hay un hueco de unos 0,4 s entre «Tu Bitcoin» y «vale» (1,15 a 1,55 s, de −35 a −40 dB). Se oye como un énfasis y no lo arreglo, pero si a Lean le suena cortado, es lo primero que hay que cerrar.
+- El final de IG no se corta: la voz termina a los 53,5 s y el video a los 54,5 s.
+
+## Arreglos chicos antes de subir (solo pantalla, sin regenerar voz)
+
+1. **Entre 34,6 y 37 s:** el sello «EN DISCUSIÓN» tapa la línea «BORRADOR · SIN FECHA», que no se lee. Hay que mover la línea abajo del sello o achicar el sello.
+2. **Cierre de IG (51 a 54 s):** los botones del celular dicen «me asusté / tranquilo», y la voz y los emojis dicen «asustada / tranquila». Hay que dejar una sola versión en las dos partes: los botones pasan a «😱 asustada» y «😌 tranquila», igual que la voz.
+3. **Cierre de IG:** la tarjeta de @leanalvarez.ok queda pegada al subtítulo «RESPONDÉ CON UNA CARITA». Hay que subir la tarjeta unos 30 px.
+
+Después del rerender hay que volver a correr `lectura.js` y mirar solo esos tres tramos. No hace falta otra pasada mía.
+
+## Para la prueba
+- **Los números valen con BTC cerca de 43.600** (−26 % desde el miércoles). Si sale otro día y el precio se aleja más de un 5 %, hay que regenerar la 01_00 y cambiar el saldo del celular.
+- Contenido sintético marcado en YouTube y en Instagram, con el aviso de voz con IA en pantalla.
+- Qué se mide para saber «si Lean es el equivocado»: el porcentaje que se va a los 3 s en Instagram contra Bitcoin zonas (35,8 %) y Corea (37,3 %), y las vistas a 48 h contra los Reels de Bitcoin del 13 y el 14/11. Si se va más del 50 %, gana Lean.

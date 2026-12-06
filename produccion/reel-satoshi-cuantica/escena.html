@@ -310,7 +310,7 @@ function appBotones(w, h, t, opt = {}) {
     rr(-w / 2 + 22, -74, w - 44, 148, 30); X.fillStyle = on > .5 ? 'rgba(226,198,140,.22)' : 'rgba(39,74,128,.4)'; X.fill(); X.lineWidth = on > .5 ? 5 : 2.5; X.strokeStyle = on > .5 ? ORO : hex(C.borde, 1); X.stroke();
     X.font = `80px "Noto Color Emoji"`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(emo, -w / 2 + 92, 4);
     texto(txt, -w / 2 + 150, 0, `800 36px ${SANS}`, BL, 'left', 1, { sombra: false, id }); X.restore(); };
-  bot(340, '😱', 'me asusté', opt.on1 || 0, 'b1'); bot(510, '😌', 'tranquilo', opt.on2 || 0, 'b2'); }
+  bot(340, '😱', 'asustada', opt.on1 || 0, 'b1'); bot(510, '😌', 'tranquila', opt.on2 || 0, 'b2'); }
 function appLogin(w, h, t, k) {
   const ps = { pass: true, sombra: false }; barraEstado(w);
   const gi = X.createLinearGradient(w / 2 - 60, 90, w / 2 + 60, 210); gi.addColorStop(0, '#f3dc9a'); gi.addColorStop(1, '#8e7140'); rr(w / 2 - 60, 90, 120, 120, 28); X.fillStyle = gi; X.fill();
@@ -539,6 +539,7 @@ const P = [
     X.fillStyle = '#0d2142'; X.fillRect(-210, -300, 420, 70); texto('PROPUESTA', -180, -265, `700 30px ${MONO}`, ORO, 'left', 1, { pass: true, sombra: false });
     for (let i = 0; i < 10; i++) { X.fillStyle = 'rgba(20,33,58,.22)'; X.fillRect(-180, -190 + i * 46, [340, 300, 330, 220, 340, 310, 260, 340, 200, 300][i], 14); } X.restore();
     candado(700, 880, .95, { t, fuerte: 1 }); refuerzo(700, 880, .95);
+    { const kb = ramp(t, c3.borrador - .15, .2); if (kb > 0) { X.save(); X.globalAlpha *= cl(kb * 2) * .86; X.translate(ZC, 700); X.rotate(-7 * Math.PI / 180); X.fillStyle = 'rgb(3,8,15)'; X.fillRect(-322, -86, 644, 172); X.restore(); } }
     sello(['EN DISCUSIÓN', 'BORRADOR · SIN FECHA'], ZC, 700, ORO, ramp(t, c3.borrador - .15, .2), { fs: 84, rot: -7, ancho: 560 });
     chip('Programadores de Bitcoin · propuesta en borrador', ZC, 1128, BL, 1, { fs: 22, relleno: 'rgba(3,8,15,.95)', tc: BL });
   }, { giro: 1 }),
@@ -598,7 +599,7 @@ if (V === 'ig') P.push(
       X.font = `150px "Noto Color Emoji"`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(emo, 0, 0); X.restore();
       texto(txt, 700, y + 112, `800 32px ${SANS}`, on > .3 ? ORO : GR, 'center', 1, { pass: true }); }
     titulo([['¿TE ASUSTASTE', BL], ['ESTA SEMANA?', ORO]], 430, 88, 1);
-    tarjetaIGmini(1060, ramp(t, c5.cierre + .4, .45), t, t5.tranq + .5);
+    tarjetaIGmini(1030, ramp(t, c5.cierre + .4, .45), t, t5.tranq + .5);
   }));
 else P.push(
   plano(c5.cierre, 'yt-cierre', (t, k, q) => {
