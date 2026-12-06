@@ -389,10 +389,10 @@ const c1 = {}; c1.saldo = SIG(t1.mier - .55, 0, 2.3); c1.notif = SIG(t1.motivo -
 const c2 = {}; c2.mismos = t2.ini; c2.sellos = SIG(t2.fue - .15, c2.mismos, 1.7); c2.cero = SIG(t2.conoce - .1, c2.sellos, 2.0); c2.graf = SIG(t2.aviso - .1, c2.cero, 2.9); c2.cita = SIG(t2.noes - .2, c2.graf, 2.0);
 const c3 = {}; c3.pasa = t3.ini; c3.hoja = SIG(t3.creador - .1, c3.pasa, 2.6); c3.cerca = SIG(t3.idea - .1, c3.hoja, 1.9); c3.grieta = SIG(t3.algo - .1, c3.cerca, 1.9);
 c3.cambio = SIG(t3.cambia - .15, c3.grieta, 2.3); c3.candados = SIG(t3.hoy - .1, c3.cambio, 2.6); c3.borrador = SIG(t3.cambiar - .1, c3.candados, 1.9);
-c3.btc = SIG(t3.seria - .15, c3.borrador, 2.3); c3.app = SIG(t3.notu - .45, c3.btc, 1.4);
-const c4 = {}; c4.balanza = t4.ini; c4.carrera = SIG(t4.pero - .1, c4.balanza, 1.9); c4.op = SIG(t4.es - .25, c4.carrera, 2.8);
+c3.btc = SIG(t3.seria - .15, c3.borrador, 2.3); c3.app = SIG(t3.notu - .85, c3.btc, 1.2);
+const c4 = {}; c4.balanza = t4.ini; c4.carrera = SIG(t4.pero - .5, c4.balanza, 1.9); c4.op = SIG(t4.es - .3, c4.carrera, 2.1);
 const c5 = {}; c5.preg = t5.ini; c5.cierre = SIG((V === 'ig' ? t5.resp : t5.leo) - .1, c5.preg, V === 'ig' ? 1.6 : 2.2);
-const RS = t => t >= c3.hoja && t < c3.candados;   // rótulo de Satoshi: de «El creador» hasta «Y hoy»
+const RS = t => t >= c3.hoja && t < Math.min(c3.candados, t3.hoy - .05);   // rótulo de Satoshi: de «El creador» hasta «Y hoy»
 const OPIN = t => t >= INI('04') - .02 && t < INI('05') - .02;
 
 // franja oscura detrás de los subtítulos y los avisos cuando el objeto llega hasta abajo
@@ -497,7 +497,7 @@ const P = [
     const kc = back(ramp(t, c3.pasa + .1, .6));
     candado(ZC, 910, lerp(.9, 1.35, kc), { t }); rajadura(ZC, 910, lerp(.9, 1.35, kc), 1, t);
     titulo([['SI UN DÍA PASA…', BL]], 385, 92, 1);
-    titulo([['UNA SALIDA', ORO]], 490, 64, ramp(t, t3.salida - .2, .25), { a: 1 });
+    titulo([['UNA SALIDA', ORO]], 490, 64, ramp(t, Math.min(t3.salida - .2, c3.pasa + .4), .25), { a: 1 });
   }, { empuje: 1.2 }),
   // 2010: la hoja recreada; la computadora no aparece en el mismo cuadro
   plano(c3.hoja, 'hoja', (t, k, q) => {
@@ -507,7 +507,7 @@ const P = [
   plano(c3.cerca, 'hoja-cerca', (t, k, q) => {
     velo(ORO, .2, 505, 760);
     hojaSatoshi(ZC, 900, 1.28, -.02, 1, t, { marca: ramp(t, c3.cerca + .2, 1.0) });
-    sello(['2010'], 660, 1010, ORO, ramp(t, c3.cerca + .1, .3), { fs: 96, rot: -9, ancho: 260 });
+    sello(['2010'], 660, 1010, ORO, ramp(t, c3.cerca - .25, .3), { fs: 96, rot: -9, ancho: 260 });
   }, { giro: 1 }),
   // la regla: una pieza que se debilita se cambia a tiempo por una más fuerte
   plano(c3.grieta, 'grieta', (t, k, q) => {
@@ -523,7 +523,7 @@ const P = [
     engranaje(260, 640, 150, 12, -r0 * 1.7 + .2, { t }); engranaje(760, 1080, 150, 12, -r0 * 1.7 + .1, { t });
     if (sale < 1) engranaje(ZC - 900 * sale, 860 + 120 * sale, 280, 20, r0 + .05 - sale * 2, { t, grietas: 1, a: 1 - sale * .6 });
     if (entra > 0) engranaje(ZC + 900 * (1 - entra), 860, 290, 20, r0 + .05, { t, tipo: 'oro', grueso: 1.8 });
-    titulo([['SE CAMBIA A TIEMPO', ORO]], 385, 84, ramp(t, t3.cambia - .05, .35));
+    titulo([['SE CAMBIA A TIEMPO', ORO]], 385, 84, ramp(t, c3.cambio - .3, .2));
   }, { giro: -1 }),
   // hoy: los que programan Bitcoin discuten cambiar los candados (borrador, sin fecha)
   plano(c3.candados, 'candados', (t, k, q) => {
@@ -539,7 +539,7 @@ const P = [
     X.fillStyle = '#0d2142'; X.fillRect(-210, -300, 420, 70); texto('PROPUESTA', -180, -265, `700 30px ${MONO}`, ORO, 'left', 1, { pass: true, sombra: false });
     for (let i = 0; i < 10; i++) { X.fillStyle = 'rgba(20,33,58,.22)'; X.fillRect(-180, -190 + i * 46, [340, 300, 330, 220, 340, 310, 260, 340, 200, 300][i], 14); } X.restore();
     candado(700, 880, .95, { t, fuerte: 1 }); refuerzo(700, 880, .95);
-    sello(['EN DISCUSIÓN', 'BORRADOR · SIN FECHA'], ZC, 700, ORO, ramp(t, c3.borrador + .15, .3), { fs: 84, rot: -7, ancho: 560 });
+    sello(['EN DISCUSIÓN', 'BORRADOR · SIN FECHA'], ZC, 700, ORO, ramp(t, c3.borrador - .15, .2), { fs: 84, rot: -7, ancho: 560 });
     chip('Programadores de Bitcoin · propuesta en borrador', ZC, 1128, BL, 1, { fs: 22, relleno: 'rgba(3,8,15,.95)', tc: BL });
   }, { giro: 1 }),
   // sería un cambio de Bitcoin: el candado nuevo sobre la moneda
@@ -569,7 +569,7 @@ const P = [
     for (let i = 0; i < 6; i++) { X.strokeStyle = hex(ROJO, .35); X.lineWidth = 5; const x = lerp(330, 700, out3(kr)) - 200 - i * 40 - (t * 300 % 40); X.beginPath(); X.moveTo(x, 700 + i * 22); X.lineTo(x - 90, 700 + i * 22); X.stroke(); }
     tortuga(lerp(300, 360, kr), 1035, .62, t, { paso: 4 });
     chip('MIEDO', 200, 615, ROJO, 1, { fs: 30, izq: true }); chip('RIESGO', 200, 895, ORO, 1, { fs: 30, izq: true });
-    titulo([['MÁS LENTO', BL], ['QUE EL MIEDO', ORO]], 430, 80, 1);
+    titulo([[['MÁS ', BL], ['LENTO', ORO]]], 400, 100, 1);
   }, { giro: 1 }),
   plano(c4.op, 'opinion', (t, k, q) => {
     velo(ORO, .2, 505, 820);
