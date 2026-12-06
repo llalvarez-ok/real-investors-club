@@ -13,54 +13,51 @@ Autor: Gonzalo (guionista). Insumos: brief de Inés (`analisis/2026-12-06-brief-
 - Avisos fijos todo el video (abajo, zona segura): «Contenido educativo. No constituye recomendación de inversión.» ·
   «Invertir en cripto implica riesgo de perder capital.» · «Voz generada con IA (clon de la voz de Lean)».
 
-## 01 · El tesoro (0–14 s)
+## 01 · El tesoro (0–15 s)
 | s | Voz | Pantalla | Intriga |
 |---|---|---|---|
-| 0–4 | Hay cerca de un millón cien mil Bítcoin casi intactos desde dos mil diez. | Cuadro 0: cofre 3D con monedas cubiertas de polvo, sello «INTACTO DESDE 2010», haz frío que empieza a cortar el candado. «≈ 1.100.000 BTC · ¿QUIÉN ABRE PRIMERO?» (el «≈» se ve; «ESTIMADO» chico debajo). Lean chico abajo a la izquierda (si graba la toma). | número al ~0,5 s |
-| 4–7 | Se estima que son de Satóshi, su creador. | Rótulo «ESTIMADO · patrón Patoshi (Lerner)»; la estatua de Budapest con cara de espejo, 2 s (solo con licencia; si no, vector) | |
-| 7–9 | No son tuyos, pero te afectan. | Una billetera de celular (la del que mira) al lado del cofre | **[I0]** ¿cómo me afectan? → P a ~45 s |
-| 9–14 | Y Satóshi dejó un plan por si fallaba una pieza clave. | Hoja de foro 2010 que vuela al expediente, cerrada | **[I1]** el plan → P a ~18–26 s |
+| 0–6 | Hay unos cuarenta y ocho mil miyones de dólares en Bítcoin, casi intactos desde dos mil diez. | Cuadro 0: cofre 3D con monedas cubiertas de polvo, sello «CASI INTACTO · DESDE 2010», haz frío que empieza a cortar el candado. «≈ US$ 48.000 M · ¿QUIÉN ABRE PRIMERO?» grande; debajo, chico, «≈ 1.100.000 BTC · ESTIMADO · a US$ 43.651 (06/12)». Lean chico abajo a la izquierda (si graba la toma). | número al ~0,5 s |
+| 6–9 | Se estima que son de Satóshi, su creador. | Rótulo «ESTIMADO · patrón Patoshi (Lerner)»; la estatua de Budapest con cara de espejo, 2 s (solo con licencia; si no, vector) | |
+| 9–11 | No son tuyos, pero te afectan. | Una billetera de celular (la del que mira) al lado del cofre; dentro de la billetera, 2 s del gráfico real BTC-USD 02-05/12 (58.868 → 40.876, Yahoo Finance) con rótulo chico «Cayó tras el aviso oficial sobre criptografía del 02/12 · “No es una amenaza inmediata” (NSA-CISA-ONCD)». Sin volver a contar la caída en la voz. | **[I0]** ¿cómo me afectan? → P a ~45 s |
+| 12–15 | Y Satóshi dejó un plan por si fallaba una pieza clave. | Hoja de foro 2010 que vuela al expediente, cerrada | **[I1]** el plan → P a ~16–24 s |
 
-## 02 · El puente (14–17 s)
-| s | Voz | Pantalla | Intriga |
-|---|---|---|---|
-| 14–17 | El dos de diciembre, Bítcoin cayó tras un aviso oficial sobre criptografía. | 4 s del gráfico real BTC-USD 02-05/12 (58.868 → 40.876, Yahoo Finance). Rótulo chico del aviso: «“No es una amenaza inmediata” · NSA-CISA-ONCD, 02/12». Sin volver a contar la caída. | |
+## 02 · El puente (sin voz desde la v1b de Valeria)
+La frase del puente se sacó para bajar el largo (el brief pedía cortar este bloque primero). Su imagen va debajo de «No son tuyos, pero te afectan.»: ver bloque 01.
 
-## 03 · El plan de 2010 (17–30 s)
+## 03 · El plan de 2010 (16–28 s)
 | s | Voz | Pantalla | Intriga |
 |---|---|---|---|
-| 17–20 | En dos mil diez, lo escribió en un foro. | Post recreado: BitcoinTalk, «Dealing with SHA-256 Collisions», 14/06/2010 | **[P1]** empieza |
-| 20–26 | Si se rompía del todo su sello, el jash: fijar la cadena honesta, y seguir con otro. | Cita en inglés subrayada («…what the honest block chain was before the trouble started, lock that in and continue from there with a new hash function») y debajo la traducción fiel: «creo que podríamos ponernos de acuerdo en cuál era la cadena honesta antes del problema, fijarla y seguir con una función hash nueva». Sello de lacre = HASH. | **[P1]** |
-| 26–30 | Pero la cuántica apunta a otra pieza: la firma. | 0,3 s de silencio antes; aparece el «candelabro» cuántico dorado; el sello queda atrás, entra la LLAVE | **[I2]** ¿qué es la firma y por qué importa? |
+| 16–19 | Habla del sello que encadena los bloques: el jash. | Post recreado: BitcoinTalk, «Dealing with SHA-256 Collisions», 14/06/2010; encima, la cadena de bloques 3D con un sello de lacre «HASH» en cada unión | **[P1]** |
+| 20–24 | Si se rompía del todo, fijar la cadena honesta, y seguir con uno nuevo. | Cita en inglés subrayada («…what the honest block chain was before the trouble started, lock that in and continue from there with a new hash function») y debajo la traducción fiel: «creo que podríamos ponernos de acuerdo en cuál era la cadena honesta antes del problema, fijarla y seguir con una función hash nueva». Sello de lacre = HASH. | **[P1]** |
+| 25–28 | Pero una computadora cuántica apunta a otra pieza: la firma. | 0,3 s de silencio antes; aparece el «candelabro» cuántico dorado; el sello queda atrás, entra la LLAVE | **[I2]** ¿qué es la firma y por qué importa? |
 
-## 04 · La llave (30–41 s)
+## 04 · La llave (29–41 s)
 | s | Voz | Pantalla | Intriga |
 |---|---|---|---|
-| 30–32 | La llave que prueba que son tuyas. | Llave 3D con sombra: «FIRMA = la llave que prueba que tus monedas son tuyas» | **[P2]** |
-| 32–36 | En teoría, una computadora cuántica podría sacarla, si la ve. | El haz copia la llave que está a la vista; rótulo «EN TEORÍA» y, chico, «a la vista = clave pública expuesta» (la clave privada nunca se ve) | |
-| 36–39 | Nadie sabe si habrá una capaz, ni cuándo. | «SIN FECHA» en sello; ningún año en pantalla | |
+| 29–32 | La llave que prueba que tus monedas son tuyas. | Llave 3D con sombra: «FIRMA = la llave que prueba que tus monedas son tuyas» | **[P2]** |
+| 32–35 | En teoría, esa máquina podría copiarla, si está a la vista. | El haz copia la llave que está a la vista; rótulo «EN TEORÍA» y, chico, «a la vista = clave pública expuesta» (la clave privada nunca se ve) | |
+| 36–38 | Nadie sabe si habrá una capaz, ni cuándo. | «SIN FECHA» en sello; ningún año en pantalla | |
 | 39–41 | ¿Y qué llaves están a la vista? | Corte a la pila de monedas, llaves asomando | **[I3]** |
 
-## 05 · Las primeras (41–54 s)
+## 05 · Las primeras (42–55 s)
 | s | Voz | Pantalla | Intriga |
 |---|---|---|---|
-| 41–44 | Las más viejas, como las de Satóshi. | Cofre de 2009-2010 con la llave a la vista | **[P3]** |
-| 44–45 | Serían de las primeras. | «SERÍAN DE LAS PRIMERAS» (paga el «¿QUIÉN ABRE PRIMERO?» del cuadro 0) | |
-| 45–48 | Y si se mueven, podría sentirlo tu Bítcoin. | Billetera del que mira que tiembla | **[P0]** |
+| 42–46 | Las más viejas, como las de Satóshi: serían de las primeras. | Cofre de 2009-2010 con la llave a la vista → «SERÍAN DE LAS PRIMERAS» (paga el «¿QUIÉN ABRE PRIMERO?» del cuadro 0) | **[P3]** |
+| 46–49 | Y si se mueven, podría sentirlo tu Bítcoin. | Billetera del que mira que tiembla | **[P0]** |
 | — | (solo pantalla) | «Con la llave a la vista: entre 2 y 7 M BTC según cómo se cuente (estimaciones)» · Glassnode, Chaincode, Project Eleven | |
-| 48–51 | Para protegerlas, hay una propuesta que divide a la comunidad. | Documento «PROPUESTA · BORRADOR» partiéndose en dos | **[I4]** |
-| 51–54 | Al final, te voy a preguntar qué harías vos. | 🧊 / 🔓 chiquitos que asoman (siembra del voto, ~61 % del texto) | **[I-voto]** → P al cierre |
+| 49–53 | Para protegerlas, hay una propuesta que divide a la comunidad. | Documento «PROPUESTA · BORRADOR» partiéndose en dos | **[I4]** |
+| 53–55 | Al final, te pregunto qué harías vos. | 🧊 / 🔓 chiquitos que asoman (siembra del voto, ~57 % del texto) | **[I-voto]** → P al cierre |
 
-## 06 · El dilema (54–73 s)
+## 06 · El dilema (56–75 s)
 | s | Voz | Pantalla | Intriga |
 |---|---|---|---|
-| 54–59 | Pasar a firmas nuevas, y congelar las que no se muden a tiempo. | Cronómetro de plazo; las monedas que no se mudan se cubren de hielo | **[P4]** |
-| 59–60 | Incluidas las de Satóshi. | El cofre se congela (crujido de hielo) | |
-| 60–65 | Si las congelan, para muchos se rompe la regla de oro: nadie toca tus monedas. | Balanza: platillo HIELO con «NADIE TOCA TUS MONEDAS» tachado | |
-| 65–71 | Si no, y un día existe esa máquina, podrían quedar unos cuarenta y ocho mil miyones de dólares para el primero que llegue. | Platillo CANDADO ABIERTO; contador «~US$ 48.000 M · estimado a US$ 43.651 (06/12, Yahoo)» | |
-| 71–73 | Es un borrador, nada está decidido. | «BORRADOR · sin fecha de activación» (BIP-361, en pantalla chico) | |
+| 56–61 | Pasar a llaves nuevas, y congelar las monedas que no se muden a tiempo. | Cronómetro de plazo; las monedas que no se mudan se cubren de hielo | **[P4]** |
+| 61–63 | Incluidas las de Satóshi. | El cofre se congela (crujido de hielo) | |
+| 63–68 | Si las congelan, para muchos se rompe la regla de oro: nadie toca tus monedas. | Balanza: platillo HIELO con «NADIE TOCA TUS MONEDAS» tachado | |
+| 68–73 | Si no, ese tesoro podría quedar para el primero que tenga esa máquina. | Platillo CANDADO ABIERTO; vuelve el contador del cuadro 0 «≈ US$ 48.000 M · estimado a US$ 43.651 (06/12, Yahoo)» | |
+| 73–75 | Es un borrador, nada está decidido. | «BORRADOR · sin fecha de activación» (BIP-361, en pantalla chico) | |
 
-## 07 · Opinión de Lean (73–81 s)
+## 07 · Opinión de Lean (76–84 s)
 Rótulo fijo: «Opinión de Lean · no es recomendación». Cara de Lean si graba la toma.
 
 | Opción | Voz |
@@ -70,7 +67,7 @@ Rótulo fijo: «Opinión de Lean · no es recomendación». Cara de Lean si grab
 
 Ninguna de las dos la dijo Lean: elige él.
 
-## 08 · Cierre (81–88 s)
+## 08 · Cierre (85–93 s)
 Vuelve al cuadro 0 (el cofre), ahora con las dos salidas.
 
 | Versión | Voz | Pantalla |
@@ -123,3 +120,22 @@ lleva «del todo» («completely broken»); «divide a todos» → «a la comuni
 mira tiene que hacer algo con sus monedas) → «te voy a preguntar qué harías vos»; «se rompe la regla de oro» → «para
 muchos se rompe» (es la postura de una parte del debate); los US$ 48.000 M ahora dicen «de dólares» y quedan
 condicionados a que la máquina exista.
+
+## Puerta del guion (Valeria, 06/12/2026) · APROBADO CON CAMBIOS (aplicados en los cuatro archivos)
+
+Veredicto completo: `analisis/calidad/2026-12-06-reel-satoshi-guion.md`. Los tiempos de las tablas de arriba son de esta
+versión (v1b), estimados a 3 palabras/s dentro de cada frase con las pausas de `clon_frases.py`. Largo v1b: IG 241
+palabras (B 237), YT 236 (B 232): **IG ≈ 83–93 s (≈ 86 s a 2,8), YT ≈ 81–91 s (≈ 84 s)** según el ritmo final (objetivo de la mezcla: 2,75–2,9 palabras/s). Cambios:
+1. **Gancho con la plata:** «Hay unos cuarenta y ocho mil miyones de dólares en Bítcoin, casi intactos desde dos mil diez.»
+   (la cifra que entiende cualquiera, en el segundo 0,3; el «≈ 1.100.000 BTC · ESTIMADO» queda en pantalla). El «de dólares»
+   y el «unos» de Laura se mantienen; el condicional de la máquina sigue en el bloque 06 («ese tesoro podría quedar…»).
+2. **Puente fuera de la voz** (el brief pedía cortar el bloque 2 primero si se pasaba de largo): el gráfico de la caída
+   va 2 s dentro de la billetera en «No son tuyos, pero te afectan», con el rótulo «Cayó tras el aviso…» (el «tras» de
+   Laura queda en pantalla). También sale «Lo escribió en un foro, en dos mil diez» (el post se ve en pantalla).
+   «Si no, ese tesoro podría quedar para el primero que tenga esa máquina.» mantiene el condicional de Laura.
+3. **Hash explicado:** «Habla del sello que encadena los bloques: el jash.» + «Si se rompía del todo, fijar la cadena
+   honesta, y seguir con uno nuevo.» («del todo» se mantiene).
+4. **Una sola metáfora para la firma:** firma = llave en todo el texto («computadora cuántica» dicha completa la primera
+   vez; «tus monedas son tuyas»; «pasar a llaves nuevas»; «congelar las monedas que…»).
+5. Fusiones y recortes chicos: «…como las de Satóshi: serían de las primeras.»; «Al final, te pregunto qué harías vos.»
+6. Pantalla: el sello del cuadro 0 decía «INTACTO DESDE 2010» sin el «casi» de Paula → «CASI INTACTO · DESDE 2010».

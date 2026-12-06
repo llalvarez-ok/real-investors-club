@@ -1,0 +1,104 @@
+# Puerta del guion · Reel/Short «El tesoro de Satoshi y la cuántica» · 06/12/2026
+
+Revisa: Valeria. Pieza: `produccion/reel-satoshi-cuantica/` (guion v1 de Gonzalo con los cambios de Laura, APTO CON CAMBIOS).
+Insumos leídos: brief de Inés (`analisis/2026-12-06-brief-satoshi.md`), datos de Paula
+(`analisis/2026-12-06-satoshi-cuantica-datos.md`), vara (`diseno/estandar-excelencia.md`), rúbrica (`diseno/rubrica-guion.md`)
+y mis veredictos del v3/v3b de «Bitcoin: ¿quién ganó con el miedo?» (`analisis/calidad/2026-12-05-reel-btc-miedo-v3.md`).
+
+Es puerta de **guion**: no hay video, así que C1, C5, C6, C8, C9 y C10 se juzgan como plan y se vuelven a medir con el
+MP4 (cuadros 0, 1 y 3, hoja de contacto, whisper sin pista sobre la mezcla). La comparación a ciegas de verdad se hace
+con el cuadro 0 renderizado.
+
+## Veredicto: **APROBADO CON CAMBIOS** (los cambios ya están aplicados: versión v1b)
+
+La v1 tenía lo más difícil resuelto: el giro propio («el plan de Satoshi era para el hash; la cuántica apunta a la
+firma»), el dilema con las dos caras y todos los matices de Laura. Fallaba en tres cosas que con un Reel de 96 s se pagan
+caro: la plata llegaba a los 67 s, la explicación del hash no se entendía sin saber criptografía, y la «firma» cambiaba de
+nombre (firma, llave, «firmas nuevas»). Más el largo: a ritmo real daba ~103 s.
+
+## Notas (v1 → v1b)
+
+| # | Criterio | v1 | v1b | Por qué |
+|---|---|---|---|---|
+| C1 | Cuadro 0 sin sonido (plan) | 7 | 8 | Cofre + haz que corta el candado + «¿QUIÉN ABRE PRIMERO?» se entiende sin sonido. Pero «≈ 1.100.000 BTC» pide saber cuánto vale un Bitcoin; «≈ US$ 48.000 M» no. El número grande pasa a ser la plata; los BTC quedan chicos con «ESTIMADO». **Techo:** sin la toma de Lean en el cuadro 0, sigue siendo «capaz» contra las ref. 7 y 10 (lo dijo Inés). Se decide con el render. |
+| C2 | Primera frase | 7 | 9 | v1: «Hay cerca de un millón cien mil Bítcoin casi intactos…»: cifra en una unidad que el principiante no traduce, y dos atenuantes («cerca de», «casi») en 14 palabras. v1b: «Hay unos cuarenta y ocho mil miyones de dólares en Bítcoin, casi intactos desde dos mil diez.»: plata entendible para cualquiera, en conflicto («casi intactos» = alguien los va a tocar). «No son tuyos, pero te afectan» mete al que mira a los ~9 s. |
+| C3 | Número antes del 5 | 9 | 10 | «cuarenta y ocho mil miyones» a los ~0,3 s. |
+| C4 | Persona | 7 | 7 | Satoshi es persona y tiene algo en juego, Lean opina con su voz clonada. Sin toma a cámara no pasa de 7: no bloquea el guion, sí el techo del video (ver condiciones). |
+| C7 | Progresión e intrigas | 8 | 8 | Aperturas a los 0 · 9 · 12 · 25 · 32 (amenaza) · 39 · 49 · 53 s; pagos a los 16, 29, 42, 46, 56 s y al cierre. Ningún hueco de más de 13 s. «¿QUIÉN ABRE PRIMERO?» se paga con «serían de las primeras» (~45 s). Punto flojo heredado: 32–41 s (dos frases de «en teoría / nadie sabe»); lo sostiene la imagen (haz copiando la llave, «SIN FECHA»). |
+| — | Claridad (alguien con Bitcoin que no sabe criptografía) | 6 | 8 | v1: «Si se rompía del todo su sello, el jash: fijar la cadena honesta, y seguir con otro.» → no dice qué hace el sello y «otro» puede ser otro Bitcoin. v1b: «Habla del sello que encadena los bloques: el jash.» + «…fijar la cadena honesta, y seguir con uno nuevo.». Firma = llave en todo el texto: «La llave que prueba que tus monedas son tuyas», «esa máquina podría copiarla», «Pasar a llaves nuevas» (antes «firmas nuevas»: tercer nombre para lo mismo). «Computadora cuántica» se dice completa la primera vez. Se entiende: sello = cadena, llave = tus monedas; la cuántica amenaza la llave. |
+| C11 | Cierre y voto | 8 | 8 | Pregunta sobre uno mismo con dos emojis, sin predicción; sembrada a ~53 s de ~93 (57 %, antes del 60 %). YT: pregunta + suscripción. |
+| Rúbrica 6 | Largo | 6 | 8 | v1 a ritmo real (3 palabras/s dentro de la frase + pausas de `clon_frases.py`): ~103 s IG. La rúbrica dice 35–60 s; Lean habilitó más largo por las pausas (v3b, 114 s) y el brief fijó 78–84 s. v1b: IG 241 palabras ≈ 86 s a 2,8 palabras/s (83–93 s según el ritmo de la mezcla). Por encima del brief en ~6 s: lo pagan la explicación del hash y los matices de Laura, que no se tocan. |
+| Reglas de voz | Voseo, «Bítcoin», «Satóshi», «jash», /k/, frases habladas | 8 | 8 | Ninguna frase arranca con /k/ (revisado por script en la v1b: Hay, Se, No, Y, Habla, Si, Pero, La, En, Nadie, ¿Y, Las, Para, Al, Pasar, Incluidas, Es, Guardalo, ¿Vos, Hielo, Dejalo). Sin siglas ni dígitos. Riesgo: «Guardalo» y «Dejalo» (en la serpiente el clon dijo «Guárdalo»; en el v3 «Contalo» salió «Contadlo»): condición 2. |
+| C12 | Cumplimiento | 8 | 8 | Todos los matices de Laura siguen (lista abajo). Sin recomendación, opinión rotulada y dicha, borrador, sin fechas de máquina, «se estima». |
+
+## Comparación con las referencias (guion, no a ciegas)
+
+Las tres más parecidas del brief: ref. 7 (robo de 6.300 millones, cifra antes del segundo 5), ref. 10 (Bitcoin se
+desploma, plata en el 0) y la propia «Bitcoin llegó a 62.000». En la v1 la nuestra abría con BTC y la plata en dólares
+aparecía a los 67 s: con las cuatro seguidas en el feed, era la que pedía hacer una cuenta. En la v1b abre igual que la 7
+(cifra en dólares en el segundo 0, contada como algo que alguien puede abrir) y suma lo que la 7 no tiene: «no son tuyos,
+pero te afectan». **En guion, empata con la 7 y gana a la 10; se juzga de verdad con el cuadro 0 renderizado.**
+
+## Cambios aplicados (v1 → v1b)
+
+En `textos-voz.json`, `textos-voz-opinion-b.json`, `guion.json` y `guion.md` (v1 de Gonzalo, copia en el historial de git).
+
+1. **01-1, gancho con la plata.** «Hay cerca de un millón cien mil Bítcoin casi intactos desde dos mil diez.» →
+   «Hay unos cuarenta y ocho mil miyones de dólares en Bítcoin, casi intactos desde dos mil diez.»
+   **Toca datos:** la cifra en dólares (1,1 M × 43.651 al 06/12, Paula) pasa del bloque 06 al gancho. Se mantiene «unos»
+   (estimación), «de dólares» y «casi intactos» (Laura y Paula). Pantalla: «≈ US$ 48.000 M» grande y «≈ 1.100.000 BTC ·
+   ESTIMADO · a US$ 43.651 (06/12)» chico. **Vigencia:** vale para un precio cercano a 43.651; si sale con BTC lejos de
+   ese precio (más de ±10 %), se recalcula y se regenera 01-1.
+2. **Bloque 02 (puente) fuera de la voz.** El brief pedía cortar ese bloque primero si se pasaba de largo, y era la frase
+   más plana (información sin intriga en el segundo 14, donde más se van). Su imagen se muda a «No son tuyos, pero te
+   afectan»: 2 s del gráfico real 02-05/12 dentro de la billetera, con el rótulo «Cayó tras el aviso oficial sobre
+   criptografía del 02/12 · “No es una amenaza inmediata”». **El «tras» de Laura se mantiene en pantalla.** Sale también
+   «En dos mil diez, lo escribió en un foro.» (el post se ve en pantalla y quedaba colgado del aviso).
+3. **03, el hash explicado.** «Si se rompía del todo su sello, el jash: fijar la cadena honesta, y seguir con otro.» →
+   «Habla del sello que encadena los bloques: el jash.» + «Si se rompía del todo, fijar la cadena honesta, y seguir con
+   uno nuevo.» («del todo» se mantiene; la traducción fiel sigue en pantalla).
+4. **Una metáfora para la firma.** «Pero la cuántica…» → «Pero una computadora cuántica apunta a otra pieza: la firma.»;
+   «La llave que prueba que son tuyas.» → «…que tus monedas son tuyas.»; «En teoría, una computadora cuántica podría
+   sacarla, si la ve.» → «En teoría, esa máquina podría copiarla, si está a la vista.»; «Pasar a firmas nuevas, y congelar
+   las que no…» → «Pasar a llaves nuevas, y congelar las monedas que no…».
+5. **06-4.** «Si no, y un día existe esa máquina, podrían quedar unos cuarenta y ocho mil miyones de dólares para el primero
+   que llegue.» → «Si no, ese tesoro podría quedar para el primero que tenga esa máquina.» (el condicional de Laura sigue;
+   en pantalla vuelve el contador del cuadro 0).
+6. **Fusiones.** «Las más viejas, como las de Satóshi: serían de las primeras.» (una frase, una pausa menos); «Al final, te
+   pregunto qué harías vos.».
+7. **Pantalla del cuadro 0.** El sello decía «INTACTO DESDE 2010» sin el «casi» de Paula → «CASI INTACTO · DESDE 2010».
+
+Matices de Laura que siguen, uno por uno: «unos» y «se estima» (1,1 M y US$ 48.000 M), «casi intactos», «tras» (ahora en
+pantalla), «del todo», «en teoría», «Nadie sabe si habrá una capaz, ni cuándo», «divide a la comunidad», «te pregunto qué
+harías vos», «para muchos se rompe», condicional de la máquina, «Es un borrador, nada está decidido», opinión A con «si…
+algún día», «Es mi opinión, no una recomendación», los tres avisos fijos y la estatua solo con licencia. **Laura tiene que
+mirar solo dos cosas nuevas:** la cifra en dólares en el gancho (antes iba condicionada en el 06; ahora es el valor
+estimado de las monedas, sin condición, igual que en pantalla) y el rótulo de la caída dentro de la billetera.
+
+## Condiciones antes de producir y para la puerta del video
+
+1. **Lean elige la opinión** (A o B). Nota mía, no decisión: B («el riesgo es real, pero avanza más lento que el miedo»)
+   es más corta (−4 palabras, ~1,5 s), se entiende sola y retoma el Reel del 05/12; A conecta con «te afectan» pero pide
+   entender qué «pesa» sobre qué.
+2. **Voz frase por frase** con `clon_frases.py`, 3 a 6 semillas, whisper **sin pista y después de la EQ**, aire de 0,12 s
+   antes de cada arranque, pausas 0,25 coma / 0,32 punto / 0,45 pregunta / 0,42 entre bloques. «Guardalo», «Dejalo» y
+   «suscribite» con 3 semillas como mínimo y análisis de acento (sílaba fuerte en «da» / «ja» / «bi»); si «Guardalo» sale
+   «Guárdalo» en las 6: «Para el próximo susto, este vidéo te sirve.». «jash» y «Satóshi» verificados en el aislado.
+   Mezcla final: **2,75–2,9 palabras/s, IG ≤ 93 s**.
+3. **Cuadro 0:** con la toma de Lean (3–5 s, la frase del gancho) es el que se presenta; sin ella, va marcado «techo bajo»
+   y la comparación a ciegas contra las ref. 7, 10 y 13 decide.
+4. **Renata:** el gráfico de la caída dentro de la billetera (2 s, no más); el «≈ US$ 48.000 M» que vuelve en la balanza
+   del 06; cadena de bloques con el sello en cada unión en el 03; nada de logos de Google/IBM en el «candelabro».
+5. Al video: hoja de contacto, cuadros 0, 1 y 3, transcripción de whisper de las dos mezclas, palabras/s, `lectura.js`,
+   `movimiento.py` y el medidor.
+
+## Duración estimada (v1b)
+
+| Versión | Palabras | A 2,8 pal/s | Rango (2,6–2,9) |
+|---|---|---|---|
+| IG, opinión A | 241 | ~86 s | 83–93 s |
+| IG, opinión B | 237 | ~85 s | 82–91 s |
+| YT, opinión A | 236 | ~84 s | 81–91 s |
+| YT, opinión B | 232 | ~83 s | 80–89 s |
+
+Contra la v1 (IG 260 palabras, ~103 s a ritmo real) son ~15 s menos, sin perder intrigas ni matices.

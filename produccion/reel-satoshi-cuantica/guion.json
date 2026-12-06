@@ -12,9 +12,8 @@
   "jash": "hash",
   "miyones": "millones",
   "dos mil diez": "2010",
-  "dos de diciembre": "2 de diciembre",
-  "cerca de un millón cien mil": "≈ 1.100.000",
-  "unos cuarenta y ocho mil miyones de dólares": "unos US$ 48.000 millones"
+  "unos cuarenta y ocho mil miyones de dólares": "unos US$ 48.000 millones",
+  "sello que encadena los bloques": "sello (hash) que encadena los bloques"
  },
  "numeros": {
   "btc_satoshi": "~1,1 M BTC (estimación, patrón Patoshi; rango 0,9-1,17 M)",
@@ -34,10 +33,6 @@
   {
    "id": "01",
    "etiqueta": "EL TESORO"
-  },
-  {
-   "id": "02",
-   "etiqueta": "2 DE DICIEMBRE"
   },
   {
    "id": "03",
@@ -77,5 +72,12 @@
   "Invertir en cripto implica riesgo de perder capital.",
   "Voz generada con IA (clon de la voz de Lean). Contenido sintético marcado en la plataforma."
  ],
- "cumplimiento": "Laura 06/12/2026: APTO CON CAMBIOS (aplicados). Ver guion.md, sección Cumplimiento."
+ "cumplimiento": "Laura 06/12/2026: APTO CON CAMBIOS (aplicados). Ver guion.md, sección Cumplimiento.",
+ "valeria": "06/12/2026: APROBADO CON CAMBIOS (v1b, aplicados). Ver analisis/calidad/2026-12-06-reel-satoshi-guion.md.",
+ "cuadro0": {
+  "grande": "≈ US$ 48.000 M · ¿QUIÉN ABRE PRIMERO?",
+  "chico": "≈ 1.100.000 BTC · ESTIMADO · a US$ 43.651 (06/12)",
+  "sello": "CASI INTACTO · DESDE 2010"
+ },
+ "puente": "Sin voz desde la v1b (Valeria): el gráfico 02-05/12 con el rótulo «Cayó tras el aviso oficial sobre criptografía del 02/12 · “No es una amenaza inmediata”» va 2 s dentro de la billetera en «No son tuyos, pero te afectan.»"
 }
