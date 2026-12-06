@@ -1,0 +1,81 @@
+{
+ "titulo": "El tesoro de Satoshi y la cuántica",
+ "opinion": {
+  "A": "Para mí, si esas monedas se mueven algún día, eso va a pesar más que cualquier rumor.",
+  "B": "Para mí, el riesgo es real, pero avanza más lento que el miedo.",
+  "vigente": "A",
+  "nota": "Lean elige; ninguna de las dos la dijo él todavía."
+ },
+ "pantalla": {
+  "Bítcoin": "Bitcoin",
+  "Satóshi": "Satoshi",
+  "jash": "hash",
+  "miyones": "millones",
+  "dos mil diez": "2010",
+  "dos de diciembre": "2 de diciembre",
+  "cerca de un millón cien mil": "≈ 1.100.000",
+  "unos cuarenta y ocho mil miyones de dólares": "unos US$ 48.000 millones"
+ },
+ "numeros": {
+  "btc_satoshi": "~1,1 M BTC (estimación, patrón Patoshi; rango 0,9-1,17 M)",
+  "precio": "BTC-USD 43.651 (Yahoo Finance, 06/12/2026 02:00 UTC)",
+  "valor": "~US$ 48.000 M (rango US$ 39.000-51.000 M)",
+  "post": "BitcoinTalk, topic 191, 14/06/2010 20:39:50",
+  "caida": "58.868 (cierre 02/12) a 40.876 (mínimo 05/12 13:00 UTC), Yahoo Finance",
+  "expuestos": "entre 2 y 7 M BTC según cómo se cuente (Glassnode, Chaincode, Project Eleven)",
+  "propuesta": "BIP-361 (Lopp y otros), Status: Draft, asignado 11/02/2026; BIP-360 (P2MR) Draft; nada activado"
+ },
+ "avisos_fijos": [
+  "Contenido educativo. No constituye recomendación de inversión.",
+  "Invertir en cripto implica riesgo de perder capital.",
+  "Voz generada con IA (clon de la voz de Lean)"
+ ],
+ "bloques": [
+  {
+   "id": "01",
+   "etiqueta": "EL TESORO"
+  },
+  {
+   "id": "02",
+   "etiqueta": "2 DE DICIEMBRE"
+  },
+  {
+   "id": "03",
+   "etiqueta": "EL PLAN DE 2010"
+  },
+  {
+   "id": "04",
+   "etiqueta": "LA LLAVE"
+  },
+  {
+   "id": "05",
+   "etiqueta": "LAS PRIMERAS"
+  },
+  {
+   "id": "06",
+   "etiqueta": "EL DILEMA"
+  },
+  {
+   "id": "07",
+   "etiqueta": "MI OPINIÓN"
+  },
+  {
+   "id": "08",
+   "wav": "08ig",
+   "etiqueta": "VOTÁ",
+   "solo": "ig"
+  },
+  {
+   "id": "08",
+   "wav": "08yt",
+   "etiqueta": "CIERRE",
+   "solo": "yt"
+  }
+ ],
+ "avisos_descripcion": [
+  "Contenido educativo. No constituye recomendación de inversión.",
+  "Invertir en cripto implica riesgo de perder capital.",
+  "Voz generada con IA (clon de la voz de Lean). Contenido sintético marcado en la plataforma."
+ ],
+ "cumplimiento": "Laura 06/12/2026: APTO CON CAMBIOS (aplicados). Ver guion.md, sección Cumplimiento."
+}
