@@ -1,34 +1,30 @@
 {
  "01": [
-  "Algunas billeteras de Bítcoin se podrían abrir descubriendo su clave secreta.",
-  "¿Y la tuya?"
+  "Tu Bítcoin vale un cuarto menos que el miércoles.",
+  "¿El motivo? Suena a película: miedo a una computadora que podría abrir cuentas de Bítcoin."
  ],
  "02": [
-  "En teoría, lo haría una computadora cuántica: mucho más potente que las de hoy."
+  "Lo que viste en tu app fue miedo, no un robo.",
+  "No se conoce ni un caso de una cuenta abierta así.",
+  "El aviso oficial que asustó al mercado decía: no es una amenaza inmediata y generalizada."
  ],
  "03": [
-  "Se abrirían primero las que tienen a la vista una pista de su clave.",
-  "Las más viejas, como las que se atribuyen a Satóshi, el creador de Bítcoin."
+  "Y hay algo que pocos saben.",
+  "El creador de Bítcoin dejó escrita una idea en dos mil diez.",
+  "Si una parte se debilita de a poco, se cambia a tiempo por una más fuerte.",
+  "La pensó para otra parte, no para las claves de las cuentas.",
+  "Pero hoy se discute justo eso: pasar a claves nuevas, más fuertes."
  ],
- "05": [
-  "Hoy esa máquina todavía no existe: nadie puede abrir la tuya así.",
-  "Nadie sabe si va a existir, ni cuándo."
- ],
- "06": [
-  "Pero Satóshi dejó una idea en dos mil diez.",
-  "Si una parte del sistema se rompe de a poco, se cambia a tiempo por una más fuerte.",
-  "No la pensó para las claves.",
-  "Y es lo que hoy se discute: pasar a claves nuevas, más fuertes, antes de que exista esa máquina."
- ],
- "07": [
+ "04": [
   "Para mí, el riesgo es real, pero avanza más lento que el miedo.",
   "Es mi opinión, no una recomendación."
  ],
- "08ig": [
-  "Dejame un candado si te preocupa, o una tortuga si para vos hay tiempo."
+ "05ig": [
+  "¿Te asustaste esta semana?",
+  "Respondé con una carita: de susto, o tranquila."
  ],
- "08yt": [
-  "¿A vos te preocupa?",
-  "Dejalo en los comentarios, y suscribite a Real Investors Club."
+ "05yt": [
+  "¿Te asustaste esta semana?",
+  "Te leo en los comentarios. Y suscribite a Real Investors Club."
  ]
 }

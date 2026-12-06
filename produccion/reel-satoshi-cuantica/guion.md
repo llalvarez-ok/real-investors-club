@@ -1,3 +1,62 @@
+# Reel/Short «Bitcoin cayó por miedo, no por un robo» · guion v4 (06/12/2026)
+
+## v4 · Federico (gancho 1 del panel de novatos, con sus cambios)
+
+**Por qué hay una v4.** Lean rechazó todo lo anterior: «no es un video que a mí me atrapa. Los que miran son novatos que
+tienen Bitcoin y apenas saben dónde están. La frase del inicio tampoco me atrapa.» Cambia el ángulo: el video ya no es
+«el tesoro de Satoshi», es **lo que el novato vio en su app esta semana**. Satoshi entra como respuesta, sin nombre en la
+voz (el panel no sabe quién es). Ganchos y panel: `ganchos-v4.md` y `analisis/calidad/2026-12-06-reel-satoshi-panel.md`
+(gancho 1, 5 de 6). v3c en `textos-voz-v3c.json`.
+
+**Idea única (como la contaría Laura por WhatsApp):** «Bitcoin bajó por miedo a una computadora que todavía no le abrió
+la cuenta a nadie; el creador ya había dicho que lo que se debilita se cambia a tiempo, y eso se está discutiendo.»
+
+Palabras: IG 146, YT 149. Sin «billetera», «clave pública», «hash», «cuántica» (no se dice: no hace falta), siglas ni
+dígitos. Segundos estimados a 3 palabras/s dentro de la frase + pausas de `clon_frases.py` (0,25 coma o dos puntos,
+0,32 punto, 0,45 pregunta, 0,42 entre bloques, 0,12 de aire por recorte).
+
+| Seg. | Bloque | Voz (texto para el clon) | Pantalla |
+|---|---|---|---|
+| 0,0 | 01 · gancho | Tu Bítcoin vale un cuarto menos que el miércoles. | **Cuadro 0:** celular con una app genérica (sin marca), saldo «US$ 100 → US$ 74» cayendo en rojo; notificación arriba: «Bitcoin se desploma: miedo a una computadora que podría abrir cuentas» (genérica, sin nombre de medio, con «recreación» chico); sello grande «TU SALDO: −26 %». Chico y legible abajo: «Sin pedirte que compres ni vendas». Avisos fijos todo el video (Laura v4, zona segura): «Contenido educativo. No constituye recomendación de inversión.» · «Invertir en cripto implica riesgo de perder capital.» · «Voz generada con IA (clon de la voz de Lean)». |
+| 3,4 | 01 | ¿El motivo? Suena a película: miedo a una computadora que podría abrir cuentas de Bítcoin. | Cámara entra a la notificación; una computadora en vector (volumen, sin logos) proyecta un haz hacia un candado de «cuenta». Rótulo «PODRÍA» subrayado. Chico (Laura v4): «cuenta = dirección donde está guardado el Bitcoin, no tu usuario de la app». |
+| 9,5 | 02 · fue miedo | Lo que viste en tu app fue miedo, no un robo. | El saldo vuelve: dentro de la app, «Tus Bitcoin: los mismos» (cantidad igual, solo cambia el valor). Dos sellos: «MIEDO ✓» «ROBO ✗». |
+| 13,8 | 02 | No se conoce ni un caso de una cuenta abierta así. | Contador «Cuentas abiertas así: 0» · chico: «Ningún caso conocido · desarrolladores de Bitcoin, 03/12». |
+| 17,9 | 02 | El aviso oficial que asustó al mercado decía: no es una amenaza inmediata y generalizada. | Gráfico real BTC-USD 02-05/12 (Yahoo Finance) cayendo; sobre él, la cita (texto, no captura): «“No es una amenaza inmediata y generalizada” · aviso de NSA, CISA y la Casa Blanca, 02/12». |
+| 23,4 | 03 · la idea de 2010 | Y hay algo que pocos saben. | El gráfico se aleja; entra un papel viejo fechado «2010». |
+| 25,8 | 03 | El creador de Bítcoin dejó escrita una idea en dos mil diez. | Papel: «Satoshi Nakamoto · creador de Bitcoin · 14/06/2010» (post recreado, sin logo del foro). |
+| 30,2 | 03 | Si una parte se debilita de a poco, se cambia a tiempo por una más fuerte. | Animación: una pieza con grietas sale y entra otra igual, más gruesa, en dorado: «SE CAMBIA A TIEMPO». |
+| 36,3 | 03 | La pensó para otra parte, no para las claves de las cuentas. | Rótulo honesto: «La pensó para otra parte del sistema · no para las claves». |
+| 41,0 | 03 | Pero hoy se discute justo eso: pasar a claves nuevas, más fuertes. | Candado viejo → candado nuevo más grueso; sello «EN DISCUSIÓN · BORRADOR · SIN FECHA». |
+| 46,3 | 04 · opinión | Para mí, el riesgo es real, pero avanza más lento que el miedo. | Balanza: «RIESGO» (lento, una tortuga) contra «MIEDO» (rápido, el gráfico rojo). Rótulo «Opinión de Lean · no es recomendación». |
+| 51,6 | 04 | Es mi opinión, no una recomendación. | Mismo rótulo, más grande. |
+| 54,7 | 05ig · cierre | ¿Te asustaste esta semana? | Vuelve el celular del cuadro 0, ahora con dos botones: «😱 me asusté» · «😌 tranquilo». |
+| 56,6 | 05ig | Respondé con una carita: de susto, o tranquila. | Los dos emojis laten; tarjeta de Instagram (foto de Lean, cara solo acá y en el cuadro 0 si hiciera falta). Fin ≈ 60,2 s. |
+| 54,7 | 05yt · cierre | ¿Te asustaste esta semana? | Igual que IG. |
+| 56,6 | 05yt | Te leo en los comentarios. Y suscribite a Real Investors Club. | Tarjeta del canal con el logo oficial. Fin ≈ 61,1 s. |
+
+**Duración estimada:** IG ≈ 60 s y YT ≈ 61 s a 3,0 palabras/s; 57-58 s a 3,2 y 64-65 s a 2,8. Si la mezcla sale lenta
+(la v3b quedó en 2,66), lo primero que se corta es «Y hay algo que pocos saben.» (−2,4 s).
+
+**Fuentes (descripción y cierre):** Yahoo Finance BTC-USD (cierre 02/12 58.868; hoy 43.651, −25,8 %); declaración
+NSA-CISA-ONCD del 02/12/2026 («no es una amenaza inmediata y generalizada»); declaración de nueve desarrolladores de
+Bitcoin del 03/12 (no conocen ataques concretos; borradores sin fecha de activación); Satoshi Nakamoto, BitcoinTalk,
+14/06/2010 (sobre el hash: «si se rompiera de a poco, podríamos pasar a uno nuevo en orden»); BIP-360 y BIP-361 (Draft).
+
+**Lo que la v4 no dice (a propósito):** «tu Bitcoin está seguro» (no hay dato por app), «la máquina no existe», años,
+«no vendas», 48.000 millones, el nombre «Satoshi» en la voz, «cuántica».
+
+**Puntos para cumplimiento y voz:**
+- «Un cuarto menos que el miércoles»: vale si sale esta semana y con Bitcoin cerca de 43.651. Si sale el lunes o después,
+  «que hace una semana» (panel) y recalcular el −26 %.
+- «Cuentas de Bítcoin»: en la cita de la computadora es la palabra del novato; técnicamente lo expuesto son direcciones
+  con la clave a la vista. Es el encuadre del titular («podría»), no una afirmación nuestra.
+- «Ni un caso»: se apoya en «no conocen ataques concretos» (nueve desarrolladores, certeza media-alta).
+- Voz: ninguna frase arranca con /k/ (Tu, ¿El, Lo, No, El, Y, El, Si, La, Pero, Para, Es, ¿Te, Respondé, Te). Único
+  verbo de voseo agudo: «Respondé», al inicio de la frase. «Suscribite» como en las versiones aprobadas. Verificar con
+  whisper sin pista y después de la EQ que «no es una amenaza» no salga «no hay una amenaza» (pasó en el Reel del miedo).
+
+---
+
 # Reel/Short «El tesoro de Satoshi y la cuántica» · guion v3c (06/12/2026)
 
 **v3c (pedido de Lean sobre la v3b: «no dice nada sobre la solución que planteó Satoshi para cuando esta amenaza

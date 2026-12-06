@@ -505,3 +505,28 @@ vuelve en el 06 y conviene que el principiante sepa quién es); después «del s
 - Rótulo «2010 · Satoshi · para OTRA parte · no para las claves» con el chico «hablaba del hash, no de las firmas»: OK.
 - Sigue valiendo para el render: la hoja de 2010 sin la computadora cuántica en el mismo cuadro y nada que diga «el plan
   de Satoshi».
+
+## Laura · v4
+
+**APROBADO con 2 cambios de voz y 3 de pantalla** (ya aplicados en `textos-voz.json` y en la tabla v4 de `guion.md`).
+IG y YT suman 4 palabras (≈ +1,3 s).
+
+| # | Punto | Veredicto |
+|---|---|---|
+| 1 | Recomendación / promesa | OK. «Para mí, el riesgo es real, pero avanza más lento que el miedo.» + «Es mi opinión, no una recomendación.» con rótulo. «Sin pedirte que compres ni vendas» (cuadro 0) es veraz: la pieza no pide operar; habla de la acción sobre Bitcoin, no de que RIC no venda cursos. |
+| 2 | «Señales» | OK, no aparece. |
+| 3 | Aviso legal | **Cambio.** El aviso fijo de la v4 era «Contenido educativo · Voz generada con IA»: le faltaba «No constituye recomendación de inversión.». Vuelven los tres avisos fijos de la v3 (y el aviso completo va en la descripción de `subir.md`). |
+| 4 | Sintético | OK (clon de voz marcado en pantalla y en la subida). |
+| 5 | Brókers | OK: app genérica sin marca. |
+| 6 | Licencias | OK si el gráfico sale de Yahoo con crédito y el post de 2010 es recreado sin logo del foro. **Cambio:** la notificación del cuadro 0 es un titular inventado; va sin nombre de medio y con «recreación» chico, para que no pase por una noticia real. |
+| 7 | Otra cuenta | OK: ángulo y texto propios. |
+| 8 | Repo | OK. |
+
+Frases revisadas:
+- «Tu Bítcoin vale un cuarto menos que el miércoles.»: OK (58.868 del cierre del miércoles 02/12 → 43.651, −25,8 %, Yahoo). Vigencia: solo esta semana y con Bitcoin a ±5 % de 43.651; si sale el lunes o después, «que hace una semana» y recalcular el sello.
+- «¿El motivo? Suena a película: una computadora que podría abrir cuentas…» → **«…miedo a una computadora que podría abrir cuentas de Bítcoin.»** La caída tuvo varias causas (aviso del 02/12 sobre hallazgos de IA, rumor sin pruebas, liquidaciones, salidas de ETF); dicho así, «el motivo» era la computadora misma. Con «miedo a» queda como lo que fue y prepara «fue miedo». La descripción tiene que nombrar el rumor y las liquidaciones, como en el Reel del 05/12, para no contradecirlo.
+- «cuentas de Bítcoin»: se acepta en la voz (es la palabra del novato), pero quien tiene BTC en una app entiende «cuenta» como su usuario y puede creer que le roban la contraseña. **Chico en pantalla:** «cuenta = dirección donde está guardado el Bitcoin, no tu usuario de la app».
+- «Lo que viste en tu app fue miedo, no un robo.»: OK. Precio, no saldo en monedas; no afirma «tu Bitcoin está seguro».
+- «No se conoce ni un caso de una cuenta abierta así.»: OK. Se apoya en los nueve desarrolladores del 03/12 (no conocen ataques concretos; certeza media-alta) y en que nadie mostró pruebas del rumor. Rótulo «Ningún caso conocido · desarrolladores de Bitcoin, 03/12» bien.
+- «El aviso oficial… decía: no es una amenaza inmediata.» → **«…no es una amenaza inmediata y generalizada.»** Con «decía:» y comillas en pantalla es una cita, y cortarla la suaviza («y generalizada» deja abierto que haya riesgos puntuales). Pantalla con la cita completa y quién la firmó (NSA, CISA y la Casa Blanca). Voz: verificar con whisper sin pista y después de la EQ que no salga «no hay».
+- Idea de 2010 («Si una parte se debilita de a poco, se cambia a tiempo por una más fuerte.» / «La pensó para otra parte, no para las claves de las cuentas.» / «Pero hoy se discute justo eso…»): OK. Fiel a la cita (hash, transición gradual), dice que no era para las claves y el sello «EN DISCUSIÓN · BORRADOR · SIN FECHA» evita que suene a plan aprobado. Sigue la regla del render: la hoja de 2010 sin la computadora en el mismo cuadro.
