@@ -34,7 +34,7 @@ congelar, el dilema y los 48.000 M. Satoshi queda en una sola frase, como intrig
 
 | s | Bloque | Voz (texto para el clon) | Pantalla |
 |---|---|---|---|
-| 0–3,9 | 01 | Algunas billeteras de Bítcoin se podrían abrir descubriendo su clave secreta. | **Cuadro 0 (Valeria v3b): el celular del que mira**, en mano, con una app de Bitcoin genérica (sin marca) y un candado sobre el saldo; un haz frío lo roza sin abrirlo. Grande, dorado: «¿TU BITCOIN SE PUEDE ABRIR?». Chico: «en teoría · algunas billeteras». Nada de futuro ni de computadora en el cuadro 0. |
+| 0–3,9 | 01 | Algunas billeteras de Bítcoin se podrían abrir descubriendo su clave secreta. | **Cuadro 0 (Valeria v3b): el celular del que mira**, en mano, con una app de Bitcoin genérica (sin marca) y un candado sobre el saldo; un haz frío lo roza sin abrirlo. Grande, dorado: «¿TU BITCOIN SE PODRÍA ABRIR?». Chico: «en teoría · algunas billeteras». Nada de futuro ni de computadora en el cuadro 0. |
 | 4,4–5,5 | 01 | ¿Y la tuya? | Zoom al candado del celular: «¿Y LA TUYA?» en dorado, grande. |
 | 5,9–11,4 | 02 | En teoría, lo haría una computadora cuántica: muchísimo más potente que las de hoy. | Sello «EN TEORÍA». La computadora cuántica dorada en vector (sin logos) baja al cuadro; al lado, una laptop común que se achica. «COMPUTADORA CUÁNTICA = muchísimo más potente que las de hoy». Los números del candado se iluminan uno por uno. |
 | 11,8–16,8 | 03 | Se abrirían primero las que tienen a la vista una pista de su clave. | Fila de billeteras; la primera tiene un papelito «PISTA» asomando (no media clave). «SE ABRIRÍAN PRIMERO · LAS QUE TIENEN UNA PISTA A LA VISTA». |

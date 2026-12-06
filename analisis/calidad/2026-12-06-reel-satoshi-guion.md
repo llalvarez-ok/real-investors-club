@@ -363,3 +363,18 @@ Bítcoin» de la voz y dejarlo en pantalla. Nunca un matiz de Laura ni las pausa
   final), «Satóshi» y «Bítcoin» con acento en la primera, «descubriendo» entero y la /s/ final de «clave secreta»
   después de la EQ. Whisper sin pista y después de la cadena. Referencia nueva de Lean (el clon sonaba raro).
 - **`subir.md`** sigue con los textos de la v2 (48.000 M): rehacerlo para la v3b antes de mostrar nada.
+
+## Laura · v3b
+
+**APROBADO con un cambio de pantalla** (hecho en `guion.md`).
+
+- **01 voz** «Algunas billeteras de Bítcoin se podrían abrir descubriendo su clave secreta. ¿Y la tuya?»: OK. «Algunas» y
+  «se podrían» evitan el «todas» y el «ya pasa».
+- **02** «En teoría, lo haría una computadora cuántica: muchísimo más potente que las de hoy.»: OK. «En teoría» y el
+  condicional alcanzan; que no existe se dice en el 05.
+- **03** «Se abrirían primero las que tienen a la vista una pista de su clave…»: OK (condicional; «primero» es lo que dicen
+  Glassnode y Chaincode sobre las de exposición larga). «Las que se atribuyen a Satóshi» sigue bien.
+- **Cuadro 0** «¿TU BITCOIN SE **PUEDE** ABRIR?» → «¿TU BITCOIN SE **PODRÍA** ABRIR?». Quien se va a los 2 s solo ve el
+  rótulo: en presente se lee como un riesgo de hoy, y hoy esa máquina no existe. En condicional dice lo mismo que la voz.
+  Debajo, «en teoría · algunas billeteras»: OK.
+- Salió el 06 («nada está decidido»): no deja nada falso.
