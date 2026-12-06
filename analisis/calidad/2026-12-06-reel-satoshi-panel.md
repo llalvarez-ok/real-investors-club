@@ -144,3 +144,106 @@ Por qué, en boca de ellos:
 **Ojo con el día:** «que el miércoles» solo sirve si sale esta semana. Si sale el lunes o después, Diego lo nota: «¿Qué miércoles?». Cambiar por «que hace una semana».
 
 Veredicto: **gancho 1 elegido; NO PASA tal cual** (dos palabras clave que nadie entiende). Con los cambios de arriba, el panel estima 6 de 6 al segundo 3; hay que volver a pasarlo con el guion completo para ver dónde se van después.
+
+---
+
+# Guion completo v4
+
+Pieza: `produccion/reel-satoshi-cuantica/guion.md`, sección «v4» (voz + pantalla + segundo; cierre IG con carita y cierre YT). Mismo panel, sin leer las notas del autor ni los puntos para cumplimiento.
+
+## 1. Segundo 0 a 3 (cuadro 0 con el saldo «US$ 100 → US$ 74», la notificación y «TU SALDO: −26 %»; voz «Tu Bítcoin vale un cuarto menos que el miércoles.»)
+
+| | Sin sonido | Con sonido | Lo que pensó |
+|---|---|---|---|
+| Mica | **Me quedo** | **Me quedo** | «Eso es mi app. ¿Setenta y cuatro? ¿Me sacaron algo?» |
+| Diego | **Me quedo** | **Me quedo** | «El jueves estaba igual. A ver si me dice si sigue.» |
+| Laura | **Me quedo** | **Me quedo** | «"Podría abrir cuentas"… ¿la de Mercado Pago también?» |
+| Matías | **Me voy** (seg. 2,5) | **Me voy** | «Saldo en rojo de un señor. No tengo nada en el miércoles. Next.» La notificación es larga: no la lee. |
+| Sandra | **Me quedo** | **Me quedo** | «"Sin pedirte que compres ni vendas." Bueno. Te doy un rato.» |
+| Nico | **Me quedo** | **Me quedo** | «"Abrir cuentas". Bitcoin no tiene cuentas, pero sigo.» |
+
+**5 de 6** al segundo 3.
+
+## 2. Recorrido (dónde se va cada uno que se quedó)
+
+| Seg. | Voz | Mica | Diego | Laura | Sandra | Nico |
+|---|---|---|---|---|---|---|
+| 3,4 | «¿El motivo? Suena a película: una computadora que podría abrir cuentas de Bítcoin.» | «¿Una compu que te abre la plata? Ok.» | «Eso leí, sí.» | «¿Y yo tengo cuenta de Bitcoin o tengo Mercado Pago?» | «Suena a lo de 2022. Sigo mirando.» | «"Cuentas de Bitcoin"… ya tengo el comentario.» |
+| 9,5 | «Lo que viste en tu app fue miedo, no un robo.» | «Ah, no me robaron. Uf.» | «Ok. ¿Y ahora?» | «Eso. Eso quería saber.» | «Bien, sin gritar.» | «Correcto.» |
+| 13,8 | «No se conoce ni un caso de una cuenta abierta así.» | sigue | sigue | «Ni un caso. Bien.» | «"Ni un caso." Me gusta que no exagere.» | sigue |
+| 17,9 | «El aviso oficial que asustó al mercado decía: no es una amenaza inmediata.» | «¿Qué aviso? ¿Qué mercado?» Sin sonido no llega a leer el recorte. | «Si no era para tanto, ¿por qué bajó? A ver.» | «¿Aviso de quién?» | «Un aviso que dice que no es urgente. Bien.» | «El de la NSA. Ok.» |
+| **23,4** | **«Y hay algo que pocos saben.»** | sigue (bucle) | **SE VA.** «"Algo que pocos saben". Ahí está, el del curso. Ya sé cómo sigue.» | sigue | dedo arriba: «Si ahora viene el link, me voy.» | sigue |
+| 25,8 | «El creador de Bítcoin dejó escrita una idea en dos mil diez.» | «¿Dos mil diez? ¿Y eso qué tiene que ver con mi saldo?» | — | «Esto ya es historia, no mi plata.» | «Un papel viejo. No vende. Sigo.» | «Satoshi. Esto está bueno.» |
+| 30,2 | «Si una parte se debilita de a poco, se cambia a tiempo por una más fuerte.» | «¿Una parte de qué?» | — | «¿Qué parte? ¿De la app?» | «No entendí qué parte, pero suena tranquilo.» | sigue |
+| **36,3** | **«La pensó para otra parte, no para las claves de las cuentas.»** | **SE VA.** «¿Otra parte? ¿Claves? Ya entendí que no me robaron. Chau.» | — | «¿Claves? ¿La contraseña? La tiene mi hijo.» | «Ahora sí me perdí.» | «Honesto. Le creo más.» |
+| 41,0 | «Pero hoy se discute justo eso: pasar a claves nuevas, más fuertes.» | — | — | «¿Tengo que cambiar mi clave? ¿Hago algo?» Se queda, pero preocupada. | «¿Quién discute? Bueno.» | «¿Y yo tengo que mover mis monedas? ¿Cuándo?» |
+| 46,3 | «Para mí, el riesgo es real, pero avanza más lento que el miedo.» | — | — | «Ah, o sea que no corro.» | «Esto. Esto es lo que quería oír de alguien.» | «Opinión razonable.» |
+| 51,6 | «Es mi opinión, no una recomendación.» | — | — | sigue | «Y encima lo aclara.» | sigue |
+| 54,7 | «¿Te asustaste esta semana?» | — | — | «Sí, mucho.» | «Un poco.» | «No.» |
+| 56,6 | «Respondé con una carita: de susto, o tranquila.» | — | — | «¿Una carita… "tranquila"? Ah, la carita.» | sigue | «"Tranquila", ¿tengo que ser mina?» |
+
+**Llegan al final 3 de 6** (Laura, Sandra y Nico). Salidas: Matías en el 2,5 («miércoles», nada para él), **Diego en el 23,4 («algo que pocos saben»)** y **Mica en el 36,3 («otra parte… claves»)**.
+
+## 3. Qué no entendieron
+
+| Palabra o idea | Quién | Qué adivinó |
+|---|---|---|
+| «cuentas de Bítcoin» (3,4 y 13,8) | Laura, Nico | Laura: «¿lo mío es una cuenta de Bitcoin o de Mercado Pago?». Nico: «Bitcoin no tiene cuentas»; lo va a corregir en los comentarios. |
+| «un cuarto menos» | Mica | Lo entiende recién mirando el 74. |
+| «el aviso oficial» | Mica, Laura | ¿De quién? En el colectivo, el recorte de abajo no se lee. |
+| «el mercado» | Mica | ¿Qué mercado? ¿Mercado Pago? |
+| «una parte» (30,2) y «otra parte» (36,3) | Mica, Diego (ya ido), Laura, Sandra | Nadie, salvo Nico, sabe de qué parte se habla. |
+| **«claves de las cuentas» / «claves nuevas»** (36,3 y 41,0) | Mica, Laura, Sandra | Todas piensan en la contraseña de la app. Laura termina creyendo que **tiene que cambiar su clave**. Palabra clave sin entender: es lo que rompe el veredicto. |
+| «se discute» | Sandra, Laura | ¿Quién discute? ¿El gobierno, la app? |
+| «tranquila» en el cierre | Nico, Diego | Suena a que le habla a una mujer. |
+
+## 4. Qué se lleva (por WhatsApp)
+
+- **Mica** (se fue en el 36): «Nada, Bitcoin bajó por miedo, no le robaron a nadie.» Lo entendió en el segundo 13; lo demás le sobró.
+- **Diego** (se fue en el 23): «Dice que fue miedo, no robo. Después empezó con "lo que pocos saben" y lo pasé.»
+- **Laura**: «Bajó por miedo a una computadora, pero no robaron nada. Y dicen que hay que cambiar las claves… ¿vos sabés si yo tengo que cambiar algo en Mercado Pago?» → **dos ideas, y una equivocada.**
+- **Matías** (se fue en el 2,5): —
+- **Sandra**: «Bitcoin bajó por un susto, nadie robó nada, y el pibe que lo explica no te vende nada.» → una frase.
+- **Nico**: «Bajó por el miedo a la compu cuántica, no hubo un solo robo, y ya están discutiendo cambiar a claves más fuertes.» → una frase.
+
+## 5. Qué haría
+
+| | Acción | Por qué |
+|---|---|---|
+| Mica | nada | Se llevó el alivio en el 13 y se fue. |
+| Diego | nada | «El de "lo que pocos saben" siempre termina en un link.» |
+| Laura | **comenta 😱 y pregunta «¿tengo que cambiar la clave?»; comparte con el hijo** | Le preocupa algo que el video le hizo creer. Es comentario por confusión. |
+| Matías | nada | Nunca entró. |
+| Sandra | **comenta 😌 y sigue la cuenta** | «Es el primero que me explica sin venderme nada.» |
+| Nico | **comenta**: «Bitcoin no tiene cuentas, son direcciones» y «¿hay que mover las monedas?» | Corrige y pregunta. Comentario bueno para el algoritmo, malo si nadie le contesta. |
+
+## Veredicto: **NO PASA**
+
+- Al segundo 3: **5 de 6** (cumple).
+- Una frase al final: Sandra y Nico sí; **Laura no** (dos ideas y una equivocada: «tengo que cambiar mi clave»).
+- **Palabra clave sin entender:** «claves» (36,3 y 41,0) y «una parte / otra parte» (30,2 y 36,3). Tres de los cinco que entraron no saben de qué se habla.
+- Llegan al final 3 de 6. Todo el bloque 03 (23,4 a 46,3) es una segunda idea: es donde se van Diego y Mica y donde Laura se confunde.
+
+## Cambios palabra por palabra
+
+| Seg. | Antes | Después | Quién vuelve y por qué |
+|---|---|---|---|
+| 0,0 (cuadro 0) | Solo el celular con el saldo y la notificación. | Agregar, al lado del celular, la computadora en vector tirando el haz contra un candado que se raja. | **Matías**: «Una compu reventando un candado. Ok, ¿qué es?» Es su única chance de quedarse; la notificación larga no la lee. |
+| 0,0 (notificación) | «Bitcoin se desploma: miedo a una computadora que podría abrir cuentas» | «Bitcoin se desploma: miedo a una computadora que podría robarlo» | **Laura y Nico**: sin «cuentas». |
+| 3,4 | ¿El motivo? Suena a película: una computadora que podría abrir cuentas de Bítcoin. | ¿El motivo? Suena a película: una computadora que podría robar Bítcoin. | **Laura**: «robar» es justo su miedo. **Nico**: no tiene qué corregir. Y se ata con «miedo, no un robo» del 9,5. |
+| 13,8 | No se conoce ni un caso de una cuenta abierta así. | No se conoce ni un caso de alguien robado así. | **Laura y Nico**: sin «cuenta». |
+| 17,9 | El aviso oficial que asustó al mercado decía: no es una amenaza inmediata. | El aviso del gobierno de Estados Unidos que asustó a todos decía: no es una amenaza inmediata. | **Mica y Laura**: saben de quién es el aviso y no hay «mercado». |
+| 23,4 | Y hay algo que pocos saben. | Y esto tiene arreglo. | **Diego**: «algo que pocos saben» es frase de vendedor de cursos; «tiene arreglo» le contesta lo que él quería («¿y ahora?»). **Sandra** baja el dedo. |
+| 25,8 + 30,2 | El creador de Bítcoin dejó escrita una idea en dos mil diez. / Si una parte se debilita de a poco, se cambia a tiempo por una más fuerte. | El creador de Bítcoin ya lo había escrito en dos mil diez: si algo se debilita de a poco, se cambia a tiempo por algo más fuerte. | **Mica y Laura**: sin «parte»; se oye como una regla de sentido común, no como historia. |
+| 36,3 | La pensó para otra parte, no para las claves de las cuentas. | (sacar de la voz; la aclaración queda en pantalla: «Lo escribió sobre otra pieza del sistema · la idea es la misma») | **Mica** se iba acá. Si cumplimiento exige decirlo en voz: «Lo dijo de otra cosa, pero sirve igual.» (Nico: «honesto»; Mica: «ok»). |
+| 41,0 | Pero hoy se discute justo eso: pasar a claves nuevas, más fuertes. | Y hoy los que cuidan Bítcoin discuten justo eso: cambiarle los candados por unos más fuertes. | **Mica, Laura, Sandra**: «candado» lo entienden y lo ven en pantalla; saben quién discute. |
+| nuevo, después del 41,0 | — | Es un cambio de Bítcoin, no de tu contraseña de la app. (Pantalla: «No es tu contraseña de la app».) | **Laura**: se le va la duda «¿tengo que cambiar mi clave?» y puede contarlo en una frase. |
+| 56,6 (IG) | Respondé con una carita: de susto, o tranquila. | Respondé con una carita: asustada o tranquila. | **Nico y Diego**: «tranquila» va con «carita», no con ellos. |
+
+Lo que no se toca: el 9,5 («fue miedo, no un robo») es el momento en que los cinco respiran; el 46,3 («el riesgo es real, pero avanza más lento que el miedo») es la frase que Sandra y Laura le repetirían a alguien; el «¿Te asustaste esta semana?» lo contestan todos los que llegan.
+
+Tiempo: se sacan «Y hay algo que pocos saben» y «La pensó para otra parte…» (≈ 7 s) y entran «Y esto tiene arreglo» y la frase de la contraseña (≈ 5 s): queda ≈ 58 s.
+
+Con los cambios, el panel estima: 5 de 6 al segundo 3 (6 si la computadora en el cuadro 0 frena a Matías), Diego y Mica llegan al final, y los cinco lo cuentan igual: **«Bitcoin bajó por miedo a una computadora, pero no le robó a nadie, y si hace falta le cambian los candados.»** Hay que volver a pasarlo con la mezcla real.
+
+Para la voz: «¿El motivo?» y «¿Te asustaste esta semana?» son preguntas (el clon no siempre las entona); «Es un cambio…» y «Y esto…» no arrancan con /k/; «cambiarle», «candados» y «contraseña» van en el medio de la frase.
