@@ -147,3 +147,81 @@ entiende; en tres lugares había quedado algo más fuerte o más falso que los d
 Los 8 puntos: 1 OK · 2 OK (no hay «señales») · 3 OK si el aviso fijo va en pantalla y descripción · 4 OK (clon: contenido
 sintético marcado) · 5 OK (sin brókers) · 6 OK (sin logos de Google/IBM; estatua solo con licencia) · 7 OK (estructura
 propia) · 8 OK.
+
+## Valeria · v2
+
+**Vara nueva (Lean, 06/12/2026): que lo entienda a la primera escucha alguien que tiene algo de Bitcoin y nunca leyó nada
+técnico.** Mi error en la v1b: aprobé «sello que encadena los bloques», «cadena honesta», «firma» y «llave» porque las
+expliqué entre ellas; para ese oyente seguían siendo cuatro palabras nuevas en 25 s. La v2 (caja fuerte + clave secreta)
+arregla eso. Leí cada frase como ese oyente; encontré cinco lugares donde todavía se trababa, y el largo pasado.
+
+### Veredicto: **APROBADO CON CAMBIOS** (aplicados en `textos-voz.json` y `textos-voz-opinion-b.json`; `guion.md` y `guion.json` con la pantalla v2)
+
+| # | Criterio | Nota | Por qué |
+|---|---|---|---|
+| C1 | Cuadro 0 (plan) | 8 | Plata en dólares + «¿QUIÉN ABRE PRIMERO?» + haz que roza el candado sin abrirlo (Laura). Techo sin la toma de Lean: se decide con el render. |
+| C2 | Primera frase | 9 | Plata entendible, «casi nadie toca» = conflicto. |
+| C3 | Número antes del 5 | 10 | En el segundo 0,3. |
+| C4 | Persona | 7 → no bloquea el guion | Igual que la v1b: sube solo con la toma de Lean. |
+| C7 | Intrigas cada 10–13 s | 8 | Abre/paga a los 0 · 13 · 20–28 · 36–39 · 44–49 · 49–53 · 56–64 · 70–75 · 87–92 s. Ningún tramo de más de 13 s. |
+| — | **Claridad para el principiante** | 6 → 9 | Ver cambios. Sin jerga: caja fuerte, clave secreta, computadora cuántica (dicha y explicada en la frase siguiente: «podría descubrir algunas claves»), congelar (explicado: «nadie las podría usar»). |
+| C11 | Cierre y voto | 8 | Pregunta sobre uno mismo con dos emojis; sembrada a los 53–56 s (≈ 60 %). IG con un solo pedido. |
+| Rúbrica 6 | Largo | 6 → 8 | La v2 de Laura daba IG 288 palabras ≈ 103 s: pasaba el tope de 93. Ahora IG 259 ≈ 92,5 s (B 254 ≈ 90,7 s). |
+| Voz | Reglas | 8 | Voseo, «Bítcoin», «Satóshi», «miyones», números en palabras, sin siglas. **La v2 tenía una frase que arrancaba con /k/** («Cambiar todas las cajas…»): corregida. Ninguna arranca con /k/ (revisado por script). |
+| C12 | Cumplimiento | 8 | Todos los matices de Laura siguen (lista abajo). |
+
+### Cambios (frase por frase, mínimos)
+
+1. **04 · «Nadie sabe si va a existir, ni cuándo.»** Sin cambio (lo probé con «una así» y lo saqué por largo: el sujeto se sostiene).
+2. **04 · «¿Y qué cajas serían las primeras?» → «¿Y qué cajas se abrirían primero?»** «Las primeras» ¿en qué? El oyente no
+   lo completa solo; «se abrirían primero» paga el «¿QUIÉN ABRE PRIMERO?» del cuadro 0.
+3. **05 · «Para cuidarlas, hay una idea…» → «Para proteger a todos, hay una idea que divide a la comunidad.»** «Cuidarlas»
+   venía después de «esas monedas» (las de Satoshi): sonaba a que la idea protege las monedas de Satoshi, y la idea las congela.
+4. **06 · «Cambiar todas las cajas por unas más seguras, y congelar las que nadie cambie a tiempo.» → «La idea: mudar las
+   monedas a cajas más seguras, y congelar las que nadie mude a tiempo.»** Arrancaba con /k/; y entre «hay una idea» y esta
+   frase está «Al final, te pregunto…», así que sin «La idea:» el oyente pierde a qué responde.
+5. **06 · «También las de Satóshi.» → «Nadie las podría usar, ni Satóshi.»** «Congelar» no se entendía qué hace con la
+   plata. Ahora se dice: nadie las puede usar.
+6. **06 · regla de oro: «…: nadie puede tocar tus monedas.» → «…: solo el dueño decide sobre sus monedas.»** Era el error
+   de comprensión más grave: si congelar es «que nadie las pueda usar», «nadie puede tocar tus monedas» suena a que
+   congelar **cumple** la regla. El dilema se daba vuelta. Se sacó también «de Bítcoin» (largo).
+7. **07 · opinión A: «eso va a pesar más que cualquier rumor» → «van a mover el precio más que cualquier rumor».** «Pesar»
+   ¿sobre qué? Sigue condicional («si… algún día»), rotulada y sin dirección del precio.
+8. **Largo (−29 palabras sin tocar intrigas ni matices):** «Imaginá cada Bítcoin en una caja fuerte.»; «Se estima que son
+   de Satóshi, su creador.»; «…si otra pieza se rompía del todo…» (sin «de Bítcoin»); «Pero no habló de estas claves.» (sale
+   «ni de las monedas que nadie mueve», que Laura dio por cierto pero no pidió); «Las más viejas, como las de Satóshi: dejan
+   una pista…»; «Si no, el primero…»; **IG sin «Guardalo para el próximo susto.»** (dos pedidos en 10 s; la regla de
+   Instagram es cierre corto con una sola acción; además «Guardalo» era el riesgo de acento del clon).
+
+### Matices de Laura que siguen, uno por uno
+
+«unos» (US$ 48.000 M) · «casi nadie toca» · «Se estima que son de Satóshi» · «te pueden afectar» · «otra pieza… se rompía
+del todo, había que cambiarla» · «Pero no habló de estas claves» · «En teoría… podría descubrir algunas claves» · «Nadie sabe
+si va a existir, ni cuándo» · «el precio de tu Bítcoin lo podría sentir» · «divide a la comunidad» · «para muchos se rompe»
+· «se podría quedar con el tesoro» · «Por ahora es solo una propuesta: nada está decidido» · «si… algún día» y «Es mi
+opinión, no una recomendación.» **Laura tiene que mirar solo dos frases nuevas:** «solo el dueño decide sobre sus monedas»
+(regla de oro) y la opinión A con «van a mover el precio».
+
+### Pantalla
+
+`guion.md` y `guion.json` (`bloques[].pantalla`) con la v2: cada rótulo dice lo mismo que la voz, sin jerga. **La hoja del
+foro de 2010 va en una escena aparte, con la caja y la clave fuera de cuadro**, y después se tacha con «DE ESTAS CLAVES ·
+NO HABLÓ» (Laura: no puede parecer la misma pieza). Cuadro 0 sin cambios; el haz roza el candado y no lo abre.
+
+### Duración estimada (v2 final)
+
+| Versión | Palabras | A 2,8 pal/s |
+|---|---|---|
+| IG, opinión A | 259 | ~92,5 s |
+| IG, opinión B | 254 | ~90,7 s |
+| YT, opinión A | 259 | ~92,5 s |
+| YT, opinión B | 254 | ~90,7 s |
+
+Al límite de 93 s: en la mezcla, pausas de `clon_frases.py` sin estirar (0,25 / 0,32 / 0,45 / 0,42). Si la voz sale más
+lenta que 2,8, se acorta primero «Al final, te pregunto qué harías vos.» → «Al final, te pregunto.», nunca un matiz.
+
+### Condiciones (siguen las de la v1b)
+
+Lean elige A o B; voz frase por frase con whisper sin pista después de la EQ; «Imaginá» en arranque de frase y «Dejalo» /
+«suscribite» con 3 semillas mínimo y acento verificado; «mudar» / «mude» verificados (que no salga «mudo»); vigencia del
+precio (±10 % de 43.651 → recalcular el 01-1); al video, la puerta completa con cuadros 0, 1 y 3 y comparación a ciegas.

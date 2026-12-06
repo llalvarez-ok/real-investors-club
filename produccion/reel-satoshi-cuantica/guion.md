@@ -1,4 +1,96 @@
-# Reel/Short «El tesoro de Satoshi y la cuántica» · guion v1 (06/12/2026)
+# Reel/Short «El tesoro de Satoshi y la cuántica» · guion v2 (06/12/2026)
+
+v2 en lenguaje simple (Lean: «hay un idioma que la gente no entiende»): una sola metáfora, **cada Bitcoin es una caja
+fuerte que se abre con una clave secreta**. Sin hash, bloques, cadena, firma ni llave pública. Revisado por Laura
+(«Laura · v2») y por Valeria con la vara «que lo entienda alguien que tiene algo de Bitcoin y nunca leyó nada técnico»
+(«Valeria · v2» en `analisis/calidad/2026-12-06-reel-satoshi-guion.md`). La v1b está en `textos-voz-v1b.json`,
+`textos-voz-opinion-b-v1b.json` y más abajo, como historial.
+
+- Voz: clon de Lean, frase por frase (`clon_frases.py`), una frase por línea, voseo. «Bítcoin», «Satóshi», «miyones» en la
+  voz; en pantalla «Bitcoin», «Satoshi», «millones» (mapa en `guion.json`). Ninguna frase arranca con /k/; sin siglas
+  ni dígitos en la voz.
+- **Largo: IG y YT 259 palabras (opinión B: 254) ≈ 92,5 s a 2,8 palabras/s (B ≈ 90,7 s).** Tiempos de la tabla a 2,8.
+- **La pantalla dice lo mismo que la voz, sin jerga.** La hoja del foro de 2010 va en una escena aparte, sin la caja ni
+  la clave en cuadro, y después se tacha sobre la clave («DE ESTAS CLAVES · NO HABLÓ»): no son la misma pieza.
+- Avisos fijos todo el video (zona segura): «Contenido educativo. No constituye recomendación de inversión.» ·
+  «Invertir en cripto implica riesgo de perder capital.» · «Voz generada con IA (clon de la voz de Lean)».
+
+
+## 01 · El tesoro
+| s | Voz | Pantalla |
+|---|---|---|
+| 0–7 | Hay unos cuarenta y ocho mil miyones de dólares en Bítcoin que casi nadie toca desde dos mil diez. | Cuadro 0: cofre 3D con monedas cubiertas de polvo, sello «CASI INTACTO · DESDE 2010», haz frío que roza el candado sin abrirlo. Grande «≈ US$ 48.000 M · ¿QUIÉN ABRE PRIMERO?»; chico «≈ 1.100.000 BTC · ESTIMADO · a US$ 43.651 (06/12)». |
+| 7–10 | Se estima que son de Satóshi, su creador. | «SE ESTIMA · de Satoshi, el creador de Bitcoin» (vector; estatua solo con licencia). |
+| 10–13 | No son tuyos, pero si se mueven, te pueden afectar. | Billetera de celular del que mira al lado del cofre: «No son tuyos. Si se mueven, te pueden afectar.» Dentro, 2 s del gráfico real BTC-USD 02-05/12 con el rótulo chico «Cayó tras el aviso oficial sobre criptografía del 02/12 · “No es una amenaza inmediata y generalizada” (NSA-CISA-ONCD)». |
+
+## 03 · La caja fuerte
+| s | Voz | Pantalla |
+|---|---|---|
+| 13–16 | Imaginá cada Bítcoin en una caja fuerte. | Caja fuerte 3D con una moneda de Bitcoin adentro: «1 BITCOIN = 1 CAJA FUERTE». |
+| 16–20 | Se abre con una clave secreta que tiene solo el dueño. | Teclado de la caja con «CLAVE SECRETA · solo la tiene el dueño». Sin palabras técnicas. |
+| 20–26 | En dos mil diez, Satóshi escribió que si otra pieza se rompía del todo, había que cambiarla. | Corte a OTRA escena, separada de la caja: hoja de foro 2010 (recreada, sin logo) con «2010 · Satoshi: si OTRA PIEZA se rompe del todo, hay que cambiarla». La caja fuera de cuadro: la hoja no toca la clave. |
+| 26–28 | Pero no habló de estas claves. | La hoja se tacha sobre un ícono de clave: «DE ESTAS CLAVES · NO HABLÓ». |
+
+## 04 · La computadora nueva
+| s | Voz | Pantalla |
+|---|---|---|
+| 28–30 | Y ahora hay computadoras nuevas: las cuánticas. | Computadora cuántica dorada en vector (sin logos): «COMPUTADORA CUÁNTICA». |
+| 30–34 | En teoría, una muy potente podría descubrir algunas claves. | El haz apunta a la caja: «EN TEORÍA · una muy potente podría descubrir algunas claves». |
+| 34–36 | Nadie sabe si va a existir, ni cuándo. | Sello «NADIE SABE SI VA A EXISTIR · NI CUÁNDO». Ningún año en pantalla. |
+| 36–39 | ¿Y qué cajas se abrirían primero? | Pila de cajas, una tiembla: «¿QUÉ CAJAS SE ABRIRÍAN PRIMERO?» |
+
+## 05 · Las primeras
+| s | Voz | Pantalla |
+|---|---|---|
+| 39–44 | Las más viejas, como las de Satóshi: dejan una pista de su clave a la vista. | Las cajas viejas (2009-2010) al frente, con un papelito de la clave asomando: «LAS MÁS VIEJAS · dejan una pista de su clave a la vista». Chico: «Entre 2 y 7 M BTC en cajas así, según cómo se cuente (estimaciones)». |
+| 44–49 | Si esas monedas se mueven, el precio de tu Bítcoin lo podría sentir. | Billetera del que mira con el precio que tiembla: «EL PRECIO de tu Bitcoin podría sentirlo». |
+| 49–53 | Para proteger a todos, hay una idea que divide a la comunidad. | Hoja «PROPUESTA» partiéndose en dos: «UNA IDEA QUE DIVIDE A LA COMUNIDAD». |
+| 53–56 | Al final, te pregunto qué harías vos. | 🧊 / 🔓 chiquitos que asoman: «Al final: ¿qué harías vos?» |
+
+## 06 · El dilema
+| s | Voz | Pantalla |
+|---|---|---|
+| 56–62 | La idea: mudar las monedas a cajas más seguras, y congelar las que nadie mude a tiempo. | Monedas que pasan de cajas viejas a cajas nuevas; cronómetro; las que no pasan se cubren de hielo: «MUDAR A CAJAS NUEVAS · CONGELAR LAS QUE NO SE MUDEN». |
+| 62–64 | Nadie las podría usar, ni Satóshi. | El cofre de Satoshi se congela: «NADIE LAS PODRÍA USAR · NI SATOSHI». |
+| 64–70 | Si las congelan, para muchos se rompe la regla de oro: solo el dueño decide sobre sus monedas. | Balanza, platillo 🧊: «PARA MUCHOS se rompe la regla de oro: SOLO EL DUEÑO DECIDE SOBRE SUS MONEDAS». |
+| 70–75 | Si no, el primero que tenga esa computadora se podría quedar con el tesoro. | Platillo 🔓: «SI NO SE CONGELAN · el primero con esa computadora podría quedarse con el tesoro» y vuelve «≈ US$ 48.000 M». |
+| 75–79 | Por ahora es solo una propuesta: nada está decidido. | «SOLO UNA PROPUESTA · NADA ESTÁ DECIDIDO». |
+
+## 07 · Opinión de Lean
+| s | Voz | Pantalla |
+|---|---|---|
+| 79–85 | Para mí, si esas monedas se mueven algún día, van a mover el precio más que cualquier rumor. | Rótulo fijo «Opinión de Lean · no es recomendación»; la frase en pantalla tal cual se dice (A o B). |
+| 85–87 | Es mi opinión, no una recomendación. | «Es mi opinión, no una recomendación.» |
+
+**Opinión B** (`textos-voz-opinion-b.json`): «Para mí, el riesgo es real, pero avanza más lento que el miedo.» / «Es mi opinión, no una recomendación.». Lean elige; ninguna de las dos la dijo él todavía.
+
+## 08 · Cierre IG
+| s | Voz | Pantalla |
+|---|---|---|
+| 87–90 | ¿Vos qué harías con las de Satóshi? | Vuelve al cofre del cuadro 0 con las dos salidas: «¿Qué harías con las de Satoshi?» |
+| 90–91 | Hielo, las congelo. | «🧊 las congelo» |
+| 91–92 | Y candado abierto, las dejo. | «🔓 las dejo» · tarjeta de Instagram. |
+
+## 08 · Cierre YT
+| s | Voz | Pantalla |
+|---|---|---|
+| 87–89 | ¿Vos congelarías las de Satóshi? | «¿Congelarías las de Satoshi?» |
+| 89–92 | Dejalo en los comentarios, y suscribite a Real Investors Club. | «Dejalo en los comentarios» · tarjeta del canal con el logo oficial. |
+
+Intrigas (abre → paga): plata y «¿quién abre primero?» (0) → «las más viejas» (39–44); «te pueden afectar» (10–13) →
+«el precio de tu Bitcoin» (44–49); «otra pieza… no habló de estas claves» (20–28) → la computadora (28–36); «¿qué cajas
+se abrirían primero?» (36–39) → (39–44); «una idea que divide» (49–53) → el dilema (56–79); «te pregunto» (53–56) → voto
+(87–92). Ningún tramo de más de 13 s sin abrir o pagar algo.
+
+Fuentes (en pantalla al cierre y en la descripción): BitcoinTalk topic 191 (14/06/2010); Yahoo Finance BTC-USD;
+Lerner/Bitquery (estimación Patoshi); Glassnode, Chaincode Labs, Project Eleven (monedas con la clave a la vista);
+BIP-360 y BIP-361 (repo bitcoin/bips, Draft); declaración NSA-CISA-ONCD del 02/12/2026.
+
+---
+
+# Historial: guion v1 / v1b (reemplazado por la v2)
+
+## Guion v1 / v1b (06/12/2026)
 
 Autor: Gonzalo (guionista). Insumos: brief de Inés (`analisis/2026-12-06-brief-satoshi.md`) y datos de Paula
 (`analisis/2026-12-06-satoshi-cuantica-datos.md`); no hay ningún dato que no esté ahí. Revisado por Laura
