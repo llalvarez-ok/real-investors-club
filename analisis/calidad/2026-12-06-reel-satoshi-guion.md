@@ -397,3 +397,98 @@ Bítcoin» de la voz y dejarlo en pantalla. Nunca un matiz de Laura ni las pausa
 - **Pantalla del 06:** la hoja del foro de 2010 sin computadora cuántica en el mismo cuadro y con el rótulo de que era
   otra pieza («2010 · Satoshi · para OTRA pieza»). Si el render pone «el plan de Satoshi contra la cuántica», rechazo.
 - Voz: «pasar» y «más fuertes» no arrancan con /k/ ni suman voseo agudo; +3 palabras, revisar el largo de IG.
+
+## Valeria · v3c
+
+**Lo que pidió Lean:** «no dice nada sobre la solución que planteó Satoshi para cuando esta amenaza exista». **Lo que
+hay que decirle claro:** Satoshi no dejó una solución para la computadora cuántica. En 2010 (BitcoinTalk, 14/06/2010)
+habló del **hash**, no de las claves (firmas), y no mencionó la cuántica (Paula, sección 1 y 3). Lo que sí sirve, y
+responde a Lean sin inventar: su **principio** (si una parte se debilita de a poco, se cambia a tiempo por una más
+fuerte) es exactamente lo que hoy se discute para las claves. Contado así, la idea de Satoshi funciona como respuesta.
+
+### Veredicto: **APROBADO CON CAMBIOS** (aplicados en `textos-voz.json` y en la tabla de `guion.md`)
+
+Condición: Laura mira **las dos frases marcadas** antes de generar la voz. Si las aprueba, va a producción sin volver a
+mí; el video vuelve a mi puerta completo (cuadros 0, 1 y 3, whisper sin pista después de la EQ, medidor y comparación a
+ciegas). La v3c del equipo, antes de mis cambios, quedó en `textos-voz-v3c-propuesta.json`.
+
+### Notas
+
+| # | Criterio | v3c del equipo | v3c final | Por qué |
+|---|---|---|---|---|
+| — | Claridad a la primera escucha | 6 | 8 | «Si una pieza se rompe…»: ¿pieza de qué? Un principiante no sabe que Bitcoin tiene «piezas»; y «La pensó para otra pieza» no le dice para cuál ni que **no** es para las claves, que es justo lo que necesita saber para no salir creyendo que Satoshi resolvió la cuántica. Ahora: «una parte del sistema» y «No la pensó para las claves». |
+| — | La idea de Satoshi como respuesta | 7 | 8 | Viene después de «Nadie sabe si va a existir, ni cuándo» con un «Pero»: responde a la incertidumbre. Se paga en la misma frase con lo que se discute hoy y con «antes de que exista esa máquina», que remite al 05. El engranaje que se cambia (2010) y el candado que se cambia (hoy) son la misma acción en pantalla: se entiende que es el mismo principio, no la misma cita. |
+| — | Frases para el clon | 6 | 8 | El 06 eran dos frases de 27 y 24 palabras (≈ 10 s cada una): el clon pierde la entonación y el que escucha, el hilo. Ahora 4 frases de 9, 18, 6 y 19 palabras, con pausas de punto entre ellas. |
+| C7 | Una idea e intrigas | 8 | 8 | Sigue siendo una idea: *algunas billeteras se podrían abrir; la tuya, hoy, así no; y hay cómo prepararse a tiempo.* Siembra nueva sin voz: papel «2010» atado al cofre de Satoshi en el 03 (17 s), que se abre en el 06 (31 s). Ningún tramo de más de 7 s sin golpe nuevo. |
+| Rúbrica 6 | Largo | — | por pedido de Lean | IG **65,8 s** y YT **66,2 s** (161 palabras, pausas reales). Pasa los 50 s porque lo pide Lean; no lo bajo cortando matices. |
+| Voz | Reglas | 8 | 8 | Voseo; «Bítcoin», «Satóshi»; «dos mil diez» en palabras; ninguna frase arranca con /k/ (Algunas, ¿Y, En, Se, Las, Hoy, Nadie, Pero, Si, No, Y, Para, Es, Dejame, ¿A, Dejalo; revisado por script); ningún voseo agudo en medio de frase («dejó» y «pensó» son tercera persona, no voseo). |
+| C12 | Cumplimiento | 8 | 8 (pendiente Laura) | Todos los matices siguen (lista abajo). Dos frases marcadas. |
+
+### Orden: después del 05, no antes
+
+- **Después (elegido).** El 05 deja al que mira con «nadie sabe si va a existir, ni cuándo»: es la pregunta que el 06
+  contesta («Pero Satoshi dejó una idea…»). Y «antes de que exista esa máquina» solo se entiende si ya se dijo que no existe.
+- **Antes del 05 (descartado).** Retrasa 20 s la tranquilidad prometida en «¿Y la tuya?» (la intriga del gancho se pagaría
+  a los ~43 s) y diría «antes de que exista esa máquina» antes de decir que no existe.
+- **Sembrarlo con voz en el 03 (descartado).** «…Satoshi, que ya había dejado una idea» suma ~2 s y abre una segunda
+  pregunta encima de «¿Y la tuya?». Se siembra **solo en pantalla**: el papel «2010» cerrado atado al cofre. Costo: 0 s.
+- Además se gana una ironía que no hay que decir: el dueño de las billeteras que se abrirían primero es el que dejó la idea.
+
+### Cambios (frase por frase)
+
+1. **06, frase 1** «Pero Satóshi ya había dejado una idea en dos mil diez: si una pieza se rompe de a poco, se cambia a
+   tiempo por una más fuerte.» → dos frases: «Pero Satóshi dejó una idea en dos mil diez.» + «Si una parte del sistema se
+   rompe de a poco, se cambia a tiempo por una más fuerte.» **[Laura: «pieza» → «parte del sistema»]** Mismo sentido
+   (la cita habla de una parte de Bitcoin, el hash); «del sistema» le dice al principiante de qué es la pieza. Siguen
+   «de a poco» y «a tiempo» (el caso gradual de la cita).
+2. **06, frase 2** «La pensó para otra pieza, pero es lo que hoy se discute: pasar a claves nuevas, más fuertes, antes de
+   que exista esa máquina.» → «No la pensó para las claves.» + «Y es lo que hoy se discute: pasar a claves nuevas, más
+   fuertes, antes de que exista esa máquina.» **[Laura: «para otra pieza» → «No la pensó para las claves»]** Es más
+   explícito, no menos: dice qué no cubre (las claves, que son lo que amenaza la cuántica). Si Laura prefiere que no se
+   nombre lo que no cubre, la alternativa es «La pensó para otra parte, no para las claves.» Sigue «pasar a claves
+   nuevas, más fuertes» y «se discute» (nada aprobado, sin fecha).
+3. **02 «mucho más potente»** y **04 fuera**: OK como vinieron. Al salir el 04 sale «dirección», que era el riesgo de
+   claridad más alto que yo había marcado en la v3b.
+4. **Pantalla** (`guion.md`): siembra del papel «2010» en el 03; 06 en cuatro cuadros: hoja de foro recreada sin
+   computadora cuántica en el cuadro, engranaje que se cambia antes de partirse, sello «2010 · Satoshi · para OTRA parte ·
+   no para las claves» (el rótulo de Laura con «parte», igual que la voz) y el candado del celular que se cambia por uno
+   más fuerte con «SE DISCUTE» y «propuestas en borrador, sin fecha». Si el render pone «el plan de Satoshi contra la
+   cuántica» o la máquina junto a la hoja, rechazo.
+
+**Matices que siguen:** «algunas» y «se podrían» (01) · «en teoría» (02) · «tienen» y «se atribuyen» (03) · «Hoy esa
+máquina todavía no existe: nadie puede abrir la tuya así» y «Nadie sabe si va a existir, ni cuándo» (05) · «de a poco»,
+«se discute», «más fuertes» (06) · opinión rotulada y dicha (07) · «para vos» (08ig) · «¿TU BITCOIN SE PODRÍA ABRIR?»
+en condicional (cuadro 0).
+
+### Guion final v3c
+
+| Bloque | IG | YT |
+|---|---|---|
+| 01 | Algunas billeteras de Bítcoin se podrían abrir descubriendo su clave secreta. ¿Y la tuya? | igual |
+| 02 | En teoría, lo haría una computadora cuántica: mucho más potente que las de hoy. | igual |
+| 03 | Se abrirían primero las que tienen a la vista una pista de su clave. Las más viejas, como las que se atribuyen a Satóshi, el creador de Bítcoin. | igual |
+| 05 | Hoy esa máquina todavía no existe: nadie puede abrir la tuya así. Nadie sabe si va a existir, ni cuándo. | igual |
+| 06 | Pero Satóshi dejó una idea en dos mil diez. Si una parte del sistema se rompe de a poco, se cambia a tiempo por una más fuerte. No la pensó para las claves. Y es lo que hoy se discute: pasar a claves nuevas, más fuertes, antes de que exista esa máquina. | igual |
+| 07 | Para mí, el riesgo es real, pero avanza más lento que el miedo. Es mi opinión, no una recomendación. | igual |
+| 08 | Dejame un candado si te preocupa, o una tortuga si para vos hay tiempo. | ¿A vos te preocupa? Dejalo en los comentarios, y suscribite a Real Investors Club. |
+
+### Duración estimada (pausas reales, 2,8 palabras/s)
+
+| Versión | Palabras | Pausas | Total |
+|---|---|---|---|
+| v3b, IG / YT | 120 / 120 | 6,3 / 6,8 s | 49,2 / 49,6 s |
+| v3c del equipo, IG / YT | 160 / 160 | 8,1 / 8,6 s | 65,3 / 65,7 s |
+| **v3c final, IG / YT** | **161 / 161** | **8,3 / 8,7 s** | **65,8 / 66,2 s** |
+
+Si hay que bajar (solo si Lean lo pide): primero «el creador de Bítcoin» pasa a pantalla (−1,8 s; pero ahora Satoshi
+vuelve en el 06 y conviene que el principiante sepa quién es); después «del sistema» (−0,7 s). Nunca un matiz de Laura.
+
+### Riesgos para la puerta del video
+
+- **El 06 no puede leerse como «Satoshi lo resolvió».** Si en la hoja de contacto el cuadro del 06 muestra la hoja de
+  2010 junto a la computadora cuántica, o un rótulo tipo «el plan de Satoshi», rechazo.
+- **Voz.** Frase por frase, 3 semillas mínimo: «dos mil diez» entero; «No la pensó para las claves» (frase corta, que no
+  suene a pregunta ni a reproche); «Y es lo que hoy se discute» (que la «Y» no se coma; aire de 0,12 s antes);
+  «más fuertes» con la /s/ final después de la EQ. Whisper sin pista y después de la cadena.
+- **`subir.md`**: sumar a la descripción la fuente de la cita (BitcoinTalk, 14/06/2010, hablaba del hash) y que las
+  propuestas están en borrador.
