@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Tesoro de Satoshi</title>
+<!-- Reel/Short «El tesoro de Satoshi y la cuántica» (06/12/2026, Renata). Expediente cine con cortes (herramientas/cine/cortes.js),
+     base técnica: produccion/reel-btc-miedo-ia/escena.html (v3b, APROBADO por Valeria). Guion v2 en lenguaje simple: cada Bitcoin
+     es una caja fuerte que se abre con una clave secreta. Sin fotos ni personas: todo lo que tiene que reconocerse (cofre, caja
+     fuerte, teclado, llave, computadora cuántica tipo candelabro, hielo, candado, balanza, reloj de arena) es vector con volumen,
+     iluminado en una bóveda con piso que refleja. Gráfico real de Yahoo (btc.js, de datos_btc.py) 2 s dentro de la billetera.
+     Cada plano atado a una palabra de la voz con W(): los tiempos provisorios (tiempos_prov.py) se cambian por los reales sin
+     tocar esta página. La cara de Lean solo en la tarjeta de Instagram.
+     ?v=ig | ?v=yt   (&t=archivo.js fuerza otros tiempos) -->
+<script>
+  const Q = new URLSearchParams(location.search), V = Q.get('v') || 'ig';
+  document.write(`<script src="${Q.get('t') || `tiempos-${V}.js`}"><\/script>`);
+</script>
+<script src="btc.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #071426; }
+  canvas { position: absolute; left: 0; top: 0; }
+</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../herramientas/cine/cortes.js"></script>
+<script>
+const ORO = C.oro, BL = C.txt, GR = C.txt2;
+const IGN = { pub: 41, seg: 3887, sig: 13 };   // cuenta de Instagram al 06/12/2026 (API)
+const D = window.BTC, H = D.horas, NH = H.length, INI_V = D.inicio.v, MIN_V = D.minimo.v, I_MIN = H.findIndex(v => v.l === MIN_V);
+const hidx = f => { const i = H.findIndex(v => v.f >= f); return i < 0 ? NH - 1 : i; };
+const PRECIO = 43651;   // BTC-USD 06/12/2026 02:00 UTC (Paula, guion.json → numeros.precio)
+
+// ───────────── tiempos: palabras de la voz en forma de pantalla («Bitcoin», «millones»; «Satóshi» se encuentra igual) ─────────────
+const t01 = { dolares: W('01', 'dólares', 0, false, .12), casi: W('01', 'casi nadie', 0, false, .22), desde: W('01', 'desde dos', 0, false, .3),
+  estima: W('01', 'Se estima', 0, false, .4), satoshi: W('01', 'Satóshi', 0, false, .5), creador: W('01', 'su creador', 0, false, .58),
+  tuyos: W('01', 'No son tuyos', 0, false, .68), si: W('01', 'si se mueven', 0, false, .8), afectar: W('01', 'te pueden afectar', 0, false, .9) };
+const t03 = { ini: INI('03'), caja: W('03', 'en una caja', 0, false, .08), abre: W('03', 'Se abre', 0, false, .17), clave: W('03', 'clave secreta', 0, false, .24),
+  dueno: W('03', 'solo el dueño', 0, false, .3), d2010: W('03', 'En dos mil diez', 0, false, .38), escribio: W('03', 'escribió', 0, false, .5),
+  otra: W('03', 'otra pieza', 0, false, .58), todo: W('03', 'del todo', 0, false, .66), cambiarla: W('03', 'cambiarla', 0, false, .76),
+  pero: W('03', 'Pero no habló', 0, false, .85), estas: W('03', 'estas claves', 0, false, .93) };
+const t04 = { ini: INI('04'), nuevas: W('04', 'nuevas', 0, false, .1), cuanticas: W('04', 'las cuánticas', 0, false, .18), teoria: W('04', 'En teoría', 0, false, .3),
+  potente: W('04', 'muy potente', 0, false, .38), descubrir: W('04', 'descubrir', 0, false, .46), nadie: W('04', 'Nadie sabe', 0, false, .58),
+  cuando: W('04', 'ni cuándo', 0, false, .72), cajas: W('04', 'Y qué cajas', 0, false, .8), primero: W('04', 'primero', 0, false, .95) };
+const t05 = { ini: INI('05'), como: W('05', 'como las de', 0, false, .06), pista: W('05', 'dejan una pista', 0, false, .14), vista: W('05', 'a la vista', 0, false, .24),
+  si: W('05', 'Si esas monedas', 0, false, .3), precio: W('05', 'el precio', 0, false, .38), sentir: W('05', 'sentir', 0, false, .52),
+  proteger: W('05', 'Para proteger', 0, false, .58), divide: W('05', 'divide', 0, false, .7), final: W('05', 'Al final', 0, false, .8), harias: W('05', 'harías vos', 0, false, .93) };
+const t06 = { ini: INI('06'), mudar: W('06', 'mudar', 0, false, .03), seguras: W('06', 'seguras', 0, false, .08), congelar: W('06', 'y congelar', 0, false, .12),
+  tiempo: W('06', 'a tiempo', 0, false, .18), nadie: W('06', 'Nadie las', 0, false, .22), ni: W('06', 'ni Satóshi', 0, false, .28),
+  siCong: W('06', 'Si las congelan', 0, false, .33), muchos: W('06', 'para muchos', 0, false, .38), regla: W('06', 'regla de oro', 0, false, .44),
+  solo: W('06', 'solo el dueño', 0, false, .5), sino: W('06', 'Si no', 0, false, .6), compu: W('06', 'esa computadora', 0, false, .68),
+  tesoro: W('06', 'el tesoro', 0, false, .78), ahora: W('06', 'Por ahora', 0, false, .83), nada: W('06', 'nada está', 0, false, .92) };
+const t07 = { ini: INI('07'), riesgo: W('07', 'el riesgo', 0, false, .1), real: W('07', 'es real', 0, false, .25), pero: W('07', 'pero avanza', 0, false, .35),
+  lento: W('07', 'más lento', 0, false, .5), miedo: W('07', 'el miedo', 0, false, .6), opinion: W('07', 'Es mi opinión', 0, false, .72), recom: W('07', 'recomendación', 0, false, .9) };
+const t08 = V === 'ig'
+  ? { ini: INI('08'), satoshi: W('08', 'Satóshi', 0, false, .3), hielo: W('08', 'Hielo', 0, false, .45), congelo: W('08', 'las congelo', 0, false, .6),
+      candado: W('08', 'Y candado', 0, false, .72), dejo: W('08', 'las dejo', 0, false, .9) }
+  : { ini: INI('08'), satoshi: W('08', 'Satóshi', 0, false, .3), dejalo: W('08', 'Dejalo', 0, false, .45), sus: W('08', 'suscribite', 0, false, .75), club: W('08', 'Club', 0, false, .95) };
+
+// ───────────── luz y ambiente ─────────────
+const velo = (col, a, x = 505, y = 860, r = 760) => { const g = X.createRadialGradient(x, y, 40, x, y, r); g.addColorStop(0, hex(col, a)); g.addColorStop(1, hex(col, 0)); X.fillStyle = g; X.fillRect(-200, -200, 1480, 2320); };
+// bóveda: pared de paneles de acero remachados, cono de luz desde arriba y piso que brilla; yp = línea del piso
+function boveda(t, yp = 1180, luz = 505, tono = ORO, fuerza = 1) {
+  X.save();
+  const gw = X.createLinearGradient(0, 300, 0, yp); gw.addColorStop(0, 'rgba(14,30,58,.0)'); gw.addColorStop(1, 'rgba(20,40,74,.55)'); X.fillStyle = gw; X.fillRect(-200, 300, 1480, yp - 300);
+  X.strokeStyle = 'rgba(163,181,209,.08)'; X.lineWidth = 3;
+  for (let x = -140; x <= 1220; x += 230) { X.beginPath(); X.moveTo(x, 300); X.lineTo(x, yp); X.stroke(); for (let y = 360; y < yp; y += 120) { X.fillStyle = 'rgba(163,181,209,.10)'; X.beginPath(); X.arc(x + 16, y, 4, 0, 7); X.arc(x - 16, y, 4, 0, 7); X.fill(); } }
+  // cono de luz
+  const gc = X.createLinearGradient(0, 240, 0, yp); gc.addColorStop(0, hex(tono, .20 * fuerza)); gc.addColorStop(1, hex(tono, .04 * fuerza));
+  X.fillStyle = gc; X.beginPath(); X.moveTo(luz - 90, 240); X.lineTo(luz + 90, 240); X.lineTo(luz + 470, yp); X.lineTo(luz - 470, yp); X.closePath(); X.fill();
+  // piso
+  const gp = X.createLinearGradient(0, yp, 0, yp + 500); gp.addColorStop(0, 'rgba(30,52,92,.9)'); gp.addColorStop(1, 'rgba(7,20,38,.0)'); X.fillStyle = gp; X.fillRect(-200, yp, 1480, 500);
+  X.strokeStyle = hex(tono, .16); X.lineWidth = 2; for (let i = -8; i <= 8; i++) { X.beginPath(); X.moveTo(luz + i * 60, yp); X.lineTo(luz + i * 260, yp + 520); X.stroke(); }
+  for (let j = 1; j < 6; j++) { const y = yp + Math.pow(j / 6, 1.8) * 500; X.globalAlpha = .7 * (1 - j / 6); X.beginPath(); X.moveTo(-200, y); X.lineTo(1280, y); X.stroke(); } X.globalAlpha = 1;
+  const gs = X.createRadialGradient(luz, yp + 10, 10, luz, yp + 10, 520); gs.addColorStop(0, hex(tono, .32 * fuerza)); gs.addColorStop(1, hex(tono, 0)); X.fillStyle = gs; X.fillRect(luz - 560, yp - 80, 1120, 260);
+  X.restore(); }
+// reflejo en el piso: copia invertida de la franja de arriba del piso (coordenadas de pantalla), con caída
+const OFF = document.createElement('canvas'); OFF.width = 1080; OFF.height = 600; const OX = OFF.getContext('2d');
+function reflejo(yp, h = 420, a = .26) {
+  const m = X.getTransform(), sy = Math.round(m.d * yp + m.f), hh = Math.min(h, sy); if (sy <= 0 || sy >= 1920) return;
+  OX.setTransform(1, 0, 0, 1, 0, 0); OX.globalCompositeOperation = 'source-over'; OX.clearRect(0, 0, 1080, 600);
+  OX.save(); OX.translate(0, hh); OX.scale(1, -1); OX.drawImage(cv, 0, sy - hh, 1080, hh, 0, 0, 1080, hh); OX.restore();
+  OX.globalCompositeOperation = 'destination-in'; const g = OX.createLinearGradient(0, 0, 0, hh); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(.6, 'rgba(0,0,0,0)'); OX.fillStyle = g; OX.fillRect(0, 0, 1080, hh);
+  X.save(); X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = a; X.drawImage(OFF, 0, 0, 1080, hh, 0, sy, 1080, hh * .8); X.restore(); }
+// haz frío de la computadora (luz blanca azulada, chispas donde toca); k: cuánto avanzó
+function haz(x0, y0, x1, y1, k, t, w = 26, opt = {}) {
+  if (k <= 0) return; const e = out3(k), x = lerp(x0, x1, e), y = lerp(y0, y1, e), fl = .85 + .15 * Math.sin(t * 37) * Math.sin(t * 13);
+  X.save(); X.lineCap = 'round'; X.globalCompositeOperation = 'lighter';
+  for (const [lw, al, col] of [[w * 3.2, .10, GR], [w * 1.6, .22, GR], [w * .55, .9, BL]]) { X.strokeStyle = hex(col, al * fl); X.lineWidth = lw; X.shadowColor = hex(GR, .8); X.shadowBlur = 40; X.beginPath(); X.moveTo(x0, y0); X.lineTo(x, y); X.stroke(); }
+  if (e > .97 && opt.chispas !== false) { const n = Math.floor(t * 30), a0 = Math.atan2(y1 - y0, x1 - x0);
+    for (let i = 0; i < 16; i++) { const a = a0 + Math.PI + (azar(i, n) - .5) * 2.4, r = (30 + azar(i + 9, n) * 110) * (opt.chico ? .6 : 1); X.strokeStyle = hex(i % 3 ? BL : ORO, .9); X.lineWidth = 3;
+      X.beginPath(); X.moveTo(x, y); X.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); X.stroke(); }
+    const rg = opt.chico ? 55 : 120, g = X.createRadialGradient(x, y, 4, x, y, rg); g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(163,181,209,0)'); X.fillStyle = g; X.beginPath(); X.arc(x, y, rg, 0, 7); X.fill(); }
+  X.restore(); }
+
+// ───────────── objetos con volumen ─────────────
+// candado dorado (de la base del 05/12): cuerpo con bisel y profundidad, arco metálico, bocallave; abierto 0..1
+function candado(cx, cy, s, opt = {}) {
+  const ab = opt.abierto || 0, t = opt.t || 0;
+  X.save(); X.translate(cx, cy); X.scale(s, s); X.rotate(opt.rot || 0);
+  X.save(); X.translate(-95, -30); X.rotate(-.5 * ab); X.translate(95, -30 - 70 * ab);
+  const arco = () => { X.beginPath(); X.moveTo(-95, 0); X.lineTo(-95, -130); X.arc(0, -130, 95, Math.PI, 0); X.lineTo(95, 0); };
+  X.lineCap = 'round'; arco(); X.strokeStyle = '#4a3714'; X.lineWidth = 52; X.stroke();
+  const gm = X.createLinearGradient(-120, 0, 120, 0); gm.addColorStop(0, '#8a6a2c'); gm.addColorStop(.3, '#f3dc9a'); gm.addColorStop(.55, '#c9a253'); gm.addColorStop(1, '#6e5220');
+  arco(); X.strokeStyle = gm; X.lineWidth = 42; X.stroke();
+  X.beginPath(); X.moveTo(-104, -10); X.lineTo(-104, -130); X.arc(0, -130, 104, Math.PI, Math.PI * 1.5); X.strokeStyle = 'rgba(255,250,225,.55)'; X.lineWidth = 7; X.stroke();
+  if (opt.calor) { X.globalCompositeOperation = 'lighter'; X.strokeStyle = `rgba(255,255,255,${.35 * opt.calor})`; X.lineWidth = 16; X.beginPath(); X.arc(0, -130, 95, -.9, -.2); X.stroke(); X.globalCompositeOperation = 'source-over'; }
+  X.restore();
+  X.shadowColor = 'rgba(0,0,0,.65)'; X.shadowBlur = 70; X.shadowOffsetY = 36;
+  rr(-132, -14, 300, 250, 42); X.fillStyle = '#5e4517'; X.fill(); X.shadowColor = 'transparent';
+  const gc = X.createLinearGradient(0, -30, 0, 220); gc.addColorStop(0, '#f6e2a6'); gc.addColorStop(.25, '#e2c068'); gc.addColorStop(.7, '#b8913f'); gc.addColorStop(1, '#8a672a');
+  rr(-150, -30, 300, 250, 42); X.fillStyle = gc; X.fill();
+  const gl = X.createLinearGradient(-150, 0, 150, 0); gl.addColorStop(0, 'rgba(255,255,255,.18)'); gl.addColorStop(.5, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(0,0,0,.2)');
+  X.fillStyle = gl; rr(-150, -30, 300, 250, 42); X.fill();
+  X.lineWidth = 6; X.strokeStyle = 'rgba(255,245,210,.55)'; rr(-138, -18, 276, 226, 34); X.stroke();
+  X.save(); rr(-150, -30, 300, 250, 42); X.clip(); const p = ((t * .35) % 1.6) - .3; const br = X.createLinearGradient(-200, -60, 200, 260);
+  br.addColorStop(cl(p - .08), 'rgba(255,255,255,0)'); br.addColorStop(cl(p), 'rgba(255,255,255,.32)'); br.addColorStop(cl(p + .08), 'rgba(255,255,255,0)'); X.fillStyle = br; X.fillRect(-160, -40, 320, 270); X.restore();
+  X.fillStyle = '#3a2a0c'; X.beginPath(); X.arc(0, 70, 30, 0, 7); X.fill(); X.beginPath(); X.moveTo(-16, 85); X.lineTo(16, 85); X.lineTo(26, 160); X.lineTo(-26, 160); X.closePath(); X.fill();
+  X.strokeStyle = 'rgba(255,240,200,.4)'; X.lineWidth = 3; X.beginPath(); X.arc(0, 70, 33, Math.PI * .1, Math.PI * .9); X.stroke();
+  X.restore(); }
+// capa de hielo sobre lo dibujado en una caja local (x0,y0,w,h): sube desde abajo con k, facetas, brillo y carámbanos
+function capaHielo(x0, y0, w, h, k, t, sem = 1) {
+  if (k <= 0) return; const hh = h * out3(k), yt = y0 + h - hh; X.save();
+  X.beginPath(); X.moveTo(x0 - 14, y0 + h + 6); for (let i = 0; i <= 12; i++) { const x = x0 - 14 + (w + 28) * i / 12; X.lineTo(x, yt - 10 + (azar(i, sem) - .5) * 40 * (k < 1 ? 1 : .6)); } X.lineTo(x0 + w + 14, y0 + h + 6); X.closePath();
+  const g = X.createLinearGradient(x0, yt, x0 + w, y0 + h); g.addColorStop(0, 'rgba(236,241,249,.62)'); g.addColorStop(.5, 'rgba(163,181,209,.42)'); g.addColorStop(1, 'rgba(236,241,249,.55)');
+  X.fillStyle = g; X.fill(); X.strokeStyle = 'rgba(255,255,255,.8)'; X.lineWidth = 4; X.stroke(); X.clip();
+  X.strokeStyle = 'rgba(255,255,255,.35)'; X.lineWidth = 2; for (let i = 0; i < 14; i++) { const x = x0 + azar(i, sem + 3) * w, y = yt + azar(i, sem + 4) * hh; X.beginPath(); X.moveTo(x, y); X.lineTo(x + (azar(i, sem + 5) - .5) * 160, y + 60 + azar(i, sem + 6) * 90); X.stroke(); }
+  const p = ((t * .25) % 1.4) - .2, br = X.createLinearGradient(x0, y0, x0 + w, y0 + h); br.addColorStop(cl(p - .06), 'rgba(255,255,255,0)'); br.addColorStop(cl(p), 'rgba(255,255,255,.5)'); br.addColorStop(cl(p + .06), 'rgba(255,255,255,0)');
+  X.fillStyle = br; X.fillRect(x0 - 20, y0 - 20, w + 40, h + 40); X.restore();
+  if (k > .6) { X.save(); X.globalAlpha *= cl((k - .6) * 2.5); for (let i = 0; i < 9; i++) { const x = x0 + 30 + i * (w - 60) / 8, l = 30 + azar(i, sem + 7) * 50;
+      const gi = X.createLinearGradient(x, y0 + h, x, y0 + h + l); gi.addColorStop(0, 'rgba(236,241,249,.85)'); gi.addColorStop(1, 'rgba(163,181,209,.1)'); X.fillStyle = gi;
+      X.beginPath(); X.moveTo(x - 10, y0 + h); X.lineTo(x + 10, y0 + h); X.lineTo(x, y0 + h + l); X.closePath(); X.fill(); } X.restore(); } }
+// cofre del tesoro: madera, bandas de oro, dos ojos de buey con monedas ₿ empolvadas, candado; polvo y telaraña; hielo 0..1
+function cofre(cx, cy, s, opt = {}) {
+  const t = opt.t || 0, pv = opt.polvo ?? 1; X.save(); X.translate(cx, cy); X.scale(s, s);
+  X.save(); X.fillStyle = 'rgba(0,0,0,.55)'; X.filter = 'blur(18px)'; X.beginPath(); X.ellipse(30, 310, 420, 44, 0, 0, 7); X.fill(); X.restore();
+  // costado (profundidad) y tapa en volumen
+  X.beginPath(); X.moveTo(300, -40); X.lineTo(372, -92); X.lineTo(372, 250); X.lineTo(300, 300); X.closePath(); X.fillStyle = '#2b1a0c'; X.fill();
+  const perfil = (dx, dy) => { X.moveTo(-300 + dx, -40 + dy); X.lineTo(-300 + dx, -130 + dy); X.bezierCurveTo(-300 + dx, -270 + dy, 300 + dx, -270 + dy, 300 + dx, -130 + dy); X.lineTo(300 + dx, -40 + dy); };
+  X.beginPath(); perfil(72, -52); X.closePath(); X.fillStyle = '#3a2410'; X.fill();
+  X.beginPath(); X.moveTo(-300, -130); X.bezierCurveTo(-300, -270, 300, -270, 300, -130); X.lineTo(372, -182); X.bezierCurveTo(372, -322, -228, -322, -228, -182); X.closePath();
+  const gt = X.createLinearGradient(0, -320, 0, -130); gt.addColorStop(0, '#6b4520'); gt.addColorStop(1, '#4a2e14'); X.fillStyle = gt; X.fill();
+  // frente de la tapa y del cuerpo
+  X.beginPath(); perfil(0, 0); X.closePath(); const gf = X.createLinearGradient(0, -240, 0, -40); gf.addColorStop(0, '#7a4f25'); gf.addColorStop(1, '#5a3819'); X.fillStyle = gf; X.fill();
+  const gb = X.createLinearGradient(0, -40, 0, 300); gb.addColorStop(0, '#6a4420'); gb.addColorStop(1, '#3a2410'); X.fillStyle = gb; X.fillRect(-300, -40, 600, 340);
+  X.strokeStyle = 'rgba(0,0,0,.35)'; X.lineWidth = 3; for (let y = 30; y < 300; y += 68) { X.beginPath(); X.moveTo(-300, y); X.lineTo(300, y); X.stroke(); }
+  // bandas de oro y remaches
+  const oroV = (x0, y0, w, h) => { const g = X.createLinearGradient(x0, 0, x0 + w, 0); g.addColorStop(0, '#7a5a22'); g.addColorStop(.4, '#f0d58e'); g.addColorStop(1, '#8e7140'); X.fillStyle = g; X.fillRect(x0, y0, w, h); };
+  for (const x of [-262, 222]) { oroV(x, -40, 40, 340); X.save(); X.beginPath(); perfil(0, 0); X.closePath(); X.clip(); oroV(x, -300, 40, 270); X.restore(); }
+  const gh = X.createLinearGradient(0, -52, 0, -28); gh.addColorStop(0, '#f6e2a6'); gh.addColorStop(1, '#8e7140'); X.fillStyle = gh; X.fillRect(-306, -52, 612, 26); X.fillRect(-306, 282, 612, 22);
+  X.fillStyle = '#f3dc9a'; for (const x of [-242, 242]) for (let y = 0; y < 290; y += 58) { X.beginPath(); X.arc(x, y, 6, 0, 7); X.fill(); }
+  // ojos de buey con una moneda adentro (polvo encima)
+  for (const [x, ang] of [[-150, .3], [150, -.4]]) { X.fillStyle = '#1a1006'; X.beginPath(); X.arc(x, 140, 74, 0, 7); X.fill();
+    X.save(); X.beginPath(); X.arc(x, 140, 66, 0, 7); X.clip(); moneda(x, 140, 56, ang + .1 * Math.sin(t * .6), '₿');
+    X.fillStyle = `rgba(120,110,95,${.42 * pv})`; X.fillRect(x - 70, 70, 140, 140); for (let i = 0; i < 40; i++) { X.fillStyle = `rgba(200,190,170,${.5 * pv})`; X.fillRect(x - 60 + azar(i, x) * 120, 80 + azar(i + 40, x) * 120, 3, 3); }
+    const gv = X.createLinearGradient(x - 66, 74, x + 66, 206); gv.addColorStop(0, 'rgba(255,255,255,.35)'); gv.addColorStop(.35, 'rgba(255,255,255,0)'); X.fillStyle = gv; X.fillRect(x - 70, 70, 140, 140); X.restore();
+    const gr = X.createLinearGradient(x - 80, 0, x + 80, 0); gr.addColorStop(0, '#8e7140'); gr.addColorStop(.4, '#f3dc9a'); gr.addColorStop(1, '#6e5220'); X.strokeStyle = gr; X.lineWidth = 14; X.beginPath(); X.arc(x, 140, 72, 0, 7); X.stroke(); }
+  // chapa y candado
+  X.fillStyle = '#c9a253'; rr(-62, -78, 124, 120, 16); X.fill(); X.fillStyle = '#5e4517'; rr(-22, -40, 44, 58, 10); X.fill();
+  candado(0, 70, .5, { t, calor: opt.calor || 0 });
+  // polvo y telaraña
+  if (pv > 0) { X.save(); X.globalAlpha = pv; X.fillStyle = 'rgba(170,160,140,.30)'; X.beginPath(); X.moveTo(-300, -132); X.bezierCurveTo(-300, -272, 300, -272, 300, -132); X.lineTo(372, -184); X.bezierCurveTo(372, -324, -228, -324, -228, -184); X.closePath(); X.fill();
+    for (let i = 0; i < 160; i++) { X.fillStyle = `rgba(215,205,185,${.25 + .4 * azar(i, 7)})`; const u = azar(i, 3), v = azar(i, 4); X.fillRect(-290 + u * 640 + v * 60, -200 - Math.sin(u * Math.PI) * 70 - v * 40, 2 + azar(i, 5) * 3, 2); }
+    X.strokeStyle = 'rgba(220,215,200,.45)'; X.lineWidth = 1.5; X.beginPath(); for (let i = 0; i < 6; i++) { const a = i / 5 * Math.PI / 2; X.moveTo(-300, 300); X.lineTo(-300 + Math.cos(a) * 140, 300 - Math.sin(a) * 140); }
+    for (const r of [40, 75, 110]) { X.moveTo(-300 + r, 300); for (let i = 1; i <= 5; i++) { const a = i / 5 * Math.PI / 2; X.lineTo(-300 + Math.cos(a) * r, 300 - Math.sin(a) * r); } } X.stroke(); X.restore(); }
+  if (opt.hielo) capaHielo(-310, -280, 690, 590, opt.hielo, t, 3);
+  X.restore(); }
+// caja fuerte de acero en volumen: puerta (0 cerrada .. 1 abierta), dial, palanca, bisagras, visor con la clave, moneda adentro;
+// opt: oxido 0..1 (vieja), anio, nota 0..1 (papelito con la pista que asoma), hielo, visor (texto), nueva (acero claro)
+function cajaFuerte(cx, cy, s, opt = {}) {
+  const t = opt.t || 0, pu = opt.puerta || 0, ox = opt.oxido || 0; X.save(); X.translate(cx, cy); X.scale(s, s); if (opt.rot) X.rotate(opt.rot);
+  X.save(); X.fillStyle = 'rgba(0,0,0,.5)'; X.filter = 'blur(16px)'; X.beginPath(); X.ellipse(30, 240, 270, 30, 0, 0, 7); X.fill(); X.restore();
+  const cl1 = opt.nueva ? ['#c4ccd8', '#7f8a9a'] : ['#8a93a2', '#3e4654'];
+  X.beginPath(); X.moveTo(-200, -230); X.lineTo(-140, -272); X.lineTo(262, -272); X.lineTo(202, -230); X.closePath(); X.fillStyle = opt.nueva ? '#dfe5ee' : '#a7b0bd'; X.fill();
+  X.beginPath(); X.moveTo(202, -230); X.lineTo(262, -272); X.lineTo(262, 190); X.lineTo(202, 232); X.closePath(); X.fillStyle = opt.nueva ? '#6c7686' : '#2b313b'; X.fill();
+  const gf = X.createLinearGradient(-200, -230, 200, 230); gf.addColorStop(0, cl1[0]); gf.addColorStop(1, cl1[1]); rr(-202, -232, 404, 464, 16); X.fillStyle = gf; X.fill();
+  // interior (se ve con la puerta abierta)
+  X.fillStyle = '#080c13'; rr(-168, -198, 336, 396, 10); X.fill();
+  if (pu > 0 && opt.moneda) { X.fillStyle = '#1d2430'; X.fillRect(-168, 60, 336, 16); const g = X.createRadialGradient(0, -20, 10, 0, -20, 200); g.addColorStop(0, hex(ORO, .35)); g.addColorStop(1, hex(ORO, 0)); X.fillStyle = g; X.fillRect(-168, -198, 336, 396);
+    moneda(0, -20 + (opt.monedaY || 0), 72, .3 * Math.sin(t * 1.5), '₿'); }
+  // puerta: gira sobre la bisagra izquierda (se achica en x y muestra el canto)
+  const c = Math.cos(pu * 1.45), dw = 336 * c;
+  X.save(); X.translate(-168, 0);
+  if (pu > .02) { X.fillStyle = '#20262f'; X.fillRect(dw, -198, 30 * Math.sin(pu * 1.45), 396); }
+  X.scale(Math.max(.02, c), 1);
+  const gd = X.createLinearGradient(0, -200, 336, 200); gd.addColorStop(0, opt.nueva ? '#d6dde7' : '#7c8595'); gd.addColorStop(1, opt.nueva ? '#8d98a8' : '#454d5b'); rr(0, -198, 336, 396, 10); X.fillStyle = gd; X.fill();
+  X.strokeStyle = 'rgba(255,255,255,.25)'; X.lineWidth = 3; rr(14, -184, 308, 368, 8); X.stroke();
+  // visor de la clave
+  X.fillStyle = '#060a10'; rr(58, -170, 220, 62, 10); X.fill(); X.strokeStyle = 'rgba(163,181,209,.4)'; X.lineWidth = 2; X.stroke();
+  if (opt.visor) { X.fillStyle = ORO; X.font = `700 36px ${MONO}`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(opt.visor, 168, -138); }
+  // dial con marcas
+  const dx = 168, dy = -6, ang = opt.dial ?? .4 * Math.sin(t * .7);
+  const gr = X.createRadialGradient(dx - 30, dy - 30, 10, dx, dy, 96); gr.addColorStop(0, '#f2f5f9'); gr.addColorStop(.6, '#a9b3c0'); gr.addColorStop(1, '#5b6472');
+  X.shadowColor = 'rgba(0,0,0,.6)'; X.shadowBlur = 20; X.shadowOffsetY = 8; X.fillStyle = gr; X.beginPath(); X.arc(dx, dy, 92, 0, 7); X.fill(); X.shadowColor = 'transparent';
+  X.save(); X.translate(dx, dy); X.rotate(ang); for (let i = 0; i < 40; i++) { X.save(); X.rotate(i / 40 * 6.283); X.fillStyle = i % 5 ? '#4a5260' : '#1d2430'; X.fillRect(-1.5, -86, 3, i % 5 ? 10 : 18); X.restore(); }
+  X.fillStyle = '#2a313c'; X.beginPath(); X.arc(0, 0, 44, 0, 7); X.fill(); X.fillStyle = '#c9d1dc'; X.fillRect(-6, -40, 12, 30); X.restore();
+  // palanca de tres rayos
+  X.save(); X.translate(dx, 116); X.rotate(opt.palanca || 0); X.strokeStyle = '#c9d1dc'; X.lineCap = 'round'; X.lineWidth = 16;
+  for (let i = 0; i < 3; i++) { const a = i / 3 * 6.283 - Math.PI / 2; X.beginPath(); X.moveTo(0, 0); X.lineTo(Math.cos(a) * 58, Math.sin(a) * 58); X.stroke(); X.fillStyle = '#eef2f7'; X.beginPath(); X.arc(Math.cos(a) * 58, Math.sin(a) * 58, 13, 0, 7); X.fill(); }
+  X.fillStyle = '#5b6472'; X.beginPath(); X.arc(0, 0, 20, 0, 7); X.fill(); X.restore();
+  if (opt.anio) { X.fillStyle = '#c9a253'; rr(18, 150, 110, 38, 6); X.fill(); X.fillStyle = '#3a2a0c'; X.font = `800 26px ${MONO}`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(opt.anio, 73, 170); }
+  // óxido
+  if (ox > 0) { X.globalAlpha *= ox; for (let i = 0; i < 26; i++) { X.fillStyle = `rgba(${110 + azar(i, 2) * 40},${58 + azar(i, 3) * 20},26,${.35 + .3 * azar(i, 4)})`; X.beginPath(); X.ellipse(azar(i, 5) * 336, -190 + azar(i, 6) * 380, 8 + azar(i, 7) * 30, 6 + azar(i, 8) * 16, azar(i, 9) * 3, 0, 7); X.fill(); } X.globalAlpha /= ox; }
+  X.restore();
+  // bisagras
+  X.fillStyle = '#c9d1dc'; for (const y of [-120, 120]) { rr(-214, y - 34, 24, 68, 8); X.fill(); }
+  if (ox > 0) { X.save(); X.globalAlpha *= ox * .8; X.globalCompositeOperation = 'multiply'; X.fillStyle = 'rgba(150,95,45,.7)'; rr(-202, -232, 404, 464, 16); X.fill(); X.restore(); }
+  // papelito con la pista que asoma por la rendija de la puerta
+  if (opt.nota > 0) { const n = out3(opt.nota); X.save(); X.translate(196, -40); X.rotate(.18); X.fillStyle = '#efe7d4'; X.shadowColor = 'rgba(0,0,0,.5)'; X.shadowBlur = 16;
+    X.fillRect(0, -40, 150 * n, 96); X.shadowColor = 'transparent'; X.fillStyle = 'rgba(20,33,58,.55)'; for (let i = 0; i < 3; i++) X.fillRect(18, -18 + i * 26, Math.max(0, (106 - i * 18) * n), 8);
+    X.restore(); }
+  if (opt.hielo) capaHielo(-214, -274, 478, 508, opt.hielo, t, 5);
+  X.restore(); }
+// teclado de la caja fuerte (de cerca): visor con la clave que se escribe, 12 teclas, la que se aprieta brilla
+function teclado(cx, cy, s, n, t, apr = -1) {
+  X.save(); X.translate(cx, cy); X.scale(s, s);
+  X.shadowColor = 'rgba(0,0,0,.65)'; X.shadowBlur = 70; X.shadowOffsetY = 36; rr(-290, -400, 580, 800, 46); X.fillStyle = '#2a313c'; X.fill(); X.shadowColor = 'transparent';
+  const g = X.createLinearGradient(-290, -400, 290, 400); g.addColorStop(0, '#9aa4b2'); g.addColorStop(1, '#4b5361'); rr(-276, -386, 552, 772, 38); X.fillStyle = g; X.fill();
+  X.fillStyle = '#060a10'; rr(-226, -340, 452, 130, 18); X.fill(); X.strokeStyle = hex(ORO, .5); X.lineWidth = 3; X.stroke();
+  for (let i = 0; i < 6; i++) { const x = -165 + i * 66; if (i < n) { X.fillStyle = ORO; X.shadowColor = hex(ORO, .8); X.shadowBlur = 20; X.beginPath(); X.arc(x, -275, 18, 0, 7); X.fill(); X.shadowColor = 'transparent'; }
+    else { X.fillStyle = 'rgba(163,181,209,.25)'; X.fillRect(x - 18, -262, 36, 6); } }
+  const L = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '✱', '0', '#'];
+  L.forEach((d, i) => { const x = -160 + (i % 3) * 160, y = -120 + Math.floor(i / 3) * 128, on = i === apr;
+    X.fillStyle = 'rgba(0,0,0,.45)'; rr(x - 62, y - 46 + 10, 124, 96, 20); X.fill();
+    const gk = X.createLinearGradient(0, y - 50, 0, y + 50); gk.addColorStop(0, on ? '#f6e2a6' : '#e8edf3'); gk.addColorStop(1, on ? '#c7a35e' : '#a9b3c0');
+    rr(x - 62, y - 50 + (on ? 6 : 0), 124, 96, 20); X.fillStyle = gk; X.fill(); if (on) { X.shadowColor = hex(ORO, .9); X.shadowBlur = 40; X.fill(); X.shadowColor = 'transparent'; }
+    X.fillStyle = '#1d2430'; X.font = `800 50px ${TIT}`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(d, x, y + (on ? 6 : 0)); });
+  X.restore(); }
+// llave dorada con volumen (ojo con agujero, caña y dientes)
+function llave(cx, cy, s, rot, opt = {}) {
+  X.save(); X.translate(cx, cy); X.rotate(rot); X.scale(s, s); X.globalAlpha *= opt.a ?? 1;
+  const g = X.createLinearGradient(0, -120, 0, 120); g.addColorStop(0, '#fff0bd'); g.addColorStop(.45, '#e2c068'); g.addColorStop(1, '#8a672a');
+  X.shadowColor = 'rgba(0,0,0,.6)'; X.shadowBlur = 50; X.shadowOffsetY = 26;
+  X.beginPath(); X.arc(-200, 0, 120, 0, 7); X.arc(-200, 0, 52, 0, 7, true); X.rect(-100, -30, 420, 60); X.fillStyle = g; X.fill('evenodd');
+  X.beginPath(); X.moveTo(220, 30); X.lineTo(220, 110); X.lineTo(260, 110); X.lineTo(260, 70); X.lineTo(290, 70); X.lineTo(290, 120); X.lineTo(320, 120); X.lineTo(320, 30); X.closePath(); X.fill();
+  X.shadowColor = 'transparent'; X.strokeStyle = 'rgba(255,250,225,.6)'; X.lineWidth = 6; X.beginPath(); X.arc(-200, 0, 108, Math.PI * 1.05, Math.PI * 1.7); X.stroke(); X.beginPath(); X.moveTo(-90, -20); X.lineTo(310, -20); X.stroke();
+  X.fillStyle = 'rgba(110,78,24,.9)'; X.font = `900 90px ${TIT}`; X.textAlign = 'center'; X.textBaseline = 'middle';
+  X.restore(); }
+// hoja del foro de 2010 (recreada, sin logo): encabezado, autor sin cara, renglones y la idea en grande
+function hojaForo(cx, cy, s, rot, k, t, opt = {}) {
+  if (k <= 0) return; X.save(); X.translate(cx, cy + 80 * (1 - out3(k))); X.rotate(rot); X.scale(s, s); X.globalAlpha *= cl(k * 3);
+  X.shadowColor = 'rgba(0,0,0,.6)'; X.shadowBlur = 60; X.shadowOffsetY = 30; X.fillStyle = '#efe7d4'; X.fillRect(-340, -430, 680, 860); X.shadowColor = 'transparent';
+  const g = X.createLinearGradient(-340, -430, 340, 430); g.addColorStop(0, 'rgba(255,255,255,.25)'); g.addColorStop(1, 'rgba(120,90,40,.16)'); X.fillStyle = g; X.fillRect(-340, -430, 680, 860);
+  X.fillStyle = '#0d2142'; X.fillRect(-340, -430, 680, 96);
+  const ps = { sombra: false, pass: true };
+  texto('FORO · 14/06/2010', -306, -382, `700 34px ${MONO}`, ORO, 'left', 1, ps);
+  X.fillStyle = '#c9c0ab'; X.beginPath(); X.arc(-262, -262, 46, 0, 7); X.fill(); X.fillStyle = '#8e8570'; X.font = `900 52px ${TIT}`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText('?', -262, -258);
+  texto('Satoshi', -196, -282, `800 46px ${TIT}`, '#14213a', 'left', 1, ps); texto('mensaje en el foro', -196, -238, `500 26px ${MONO}`, '#5a4a2a', 'left', 1, ps);
+  for (let i = 0; i < 4; i++) { X.fillStyle = 'rgba(20,33,58,.2)'; X.fillRect(-306, -160 + i * 40, [600, 560, 590, 330][i], 14); }
+  if (opt.marca > 0) { X.save(); X.globalCompositeOperation = 'multiply'; X.fillStyle = 'rgba(226,198,140,.9)'; X.fillRect(-316, 44, 640 * out3(opt.marca), 150); X.restore(); }
+  X.strokeStyle = 'rgba(20,33,58,.35)'; X.lineWidth = 3; X.beginPath(); X.moveTo(-320, 30); X.lineTo(-320, 210); X.stroke();
+  for (let i = 0; i < 4; i++) { X.fillStyle = 'rgba(20,33,58,.2)'; X.fillRect(-306, 250 + i * 40, [560, 600, 420, 300][i], 14); }
+  X.restore(); }
+// computadora cuántica tipo «candelabro» dorado (genérica, sin marca): platos, varillas, cables en espiral y luz fría abajo
+function cuantica(cx, cy, s, t, opt = {}) {
+  X.save(); X.translate(cx, cy); X.scale(s, s); X.globalAlpha *= opt.a ?? 1;
+  const P = [[-430, 220], [-260, 196], [-95, 170], [70, 138], [228, 100]], TH = 24;
+  X.strokeStyle = '#8e7140'; X.lineWidth = 26; X.beginPath(); X.moveTo(0, -980); X.lineTo(0, -440); X.stroke();
+  X.strokeStyle = '#f3dc9a'; X.lineWidth = 6; X.beginPath(); X.moveTo(-6, -980); X.lineTo(-6, -440); X.stroke();
+  const rod = (x0, y0, x1, y1, front) => { X.strokeStyle = front ? '#e2c068' : '#6e5220'; X.lineWidth = front ? 9 : 7; X.beginPath(); X.moveTo(x0, y0); X.lineTo(x1, y1); X.stroke();
+    if (front) { X.strokeStyle = 'rgba(255,248,220,.55)'; X.lineWidth = 2.5; X.beginPath(); X.moveTo(x0 - 2, y0); X.lineTo(x1 - 2, y1); X.stroke(); } };
+  for (let i = 0; i < P.length - 1; i++) { const [ya, ra] = P[i], [yb, rb] = P[i + 1], N = 12, rot = t * .25;
+    for (const front of [false, true]) for (let j = 0; j < N; j++) { const a = j / N * 6.283 + rot, sn = Math.sin(a); if ((sn > 0) !== front) continue;
+      rod(Math.cos(a) * ra * .82, ya + TH + sn * ra * .2, Math.cos(a) * rb * .82, yb + sn * rb * .2, front); }
+    // cables en espiral (cobre)
+    for (let c = 0; c < 3; c++) { const x0 = (c - 1) * ra * .4; X.strokeStyle = c === 1 ? '#c98a4a' : '#b07034'; X.lineWidth = 6; X.beginPath();
+      for (let u = 0; u <= 1.001; u += .04) { const y = lerp(ya + TH, yb, u), x = lerp(x0, (c - 1) * rb * .4, u) + 16 * Math.sin(u * 22 + c + t * 2); u ? X.lineTo(x, y) : X.moveTo(x, y); } X.stroke(); } }
+  P.forEach(([y, r], i) => { X.fillStyle = '#5e4517'; X.beginPath(); X.ellipse(0, y + TH, r, r * .2, 0, 0, 7); X.fill(); X.fillRect(-r, y, r * 2, TH);
+    const gs = X.createLinearGradient(-r, 0, r, 0); gs.addColorStop(0, '#7a5a22'); gs.addColorStop(.35, '#f3dc9a'); gs.addColorStop(.6, '#c9a253'); gs.addColorStop(1, '#6e5220'); X.fillStyle = gs; X.fillRect(-r, y, r * 2, TH);
+    const gt = X.createRadialGradient(-r * .3, y - r * .1, 4, 0, y, r); gt.addColorStop(0, '#fff3c8'); gt.addColorStop(.5, '#e2c068'); gt.addColorStop(1, '#9b7630'); X.fillStyle = gt; X.beginPath(); X.ellipse(0, y, r, r * .2, 0, 0, 7); X.fill();
+    X.strokeStyle = 'rgba(122,90,34,.8)'; X.lineWidth = 3; X.beginPath(); X.ellipse(0, y, r * .7, r * .14, 0, 0, 7); X.stroke();
+    const p = ((t * .3 + i * .17) % 1.4) - .2; X.save(); X.beginPath(); X.rect(-r, y - r * .2, r * 2, TH + r * .2); X.clip(); X.fillStyle = 'rgba(255,255,255,.28)'; X.fillRect(-r + p * 2 * r, y - r * .2, 26, TH + r * .4); X.restore(); });
+  // corazón frío: cilindro chico con luz que late
+  const y5 = P[4][0] + TH; X.fillStyle = '#c9d1dc'; X.fillRect(-44, y5, 88, 110); X.fillStyle = '#7f8a9a'; X.fillRect(18, y5, 26, 110);
+  X.fillStyle = '#eef2f7'; X.beginPath(); X.ellipse(0, y5 + 110, 44, 10, 0, 0, 7); X.fill();
+  const pl = .65 + .35 * Math.sin(t * 4) * (opt.pulso ?? 1), gl = X.createRadialGradient(0, y5 + 130, 6, 0, y5 + 130, 260 * (opt.luz ?? 1));
+  gl.addColorStop(0, `rgba(255,255,255,${.85 * pl})`); gl.addColorStop(.25, `rgba(163,181,209,${.4 * pl})`); gl.addColorStop(1, 'rgba(163,181,209,0)');
+  X.save(); X.globalCompositeOperation = 'lighter'; X.fillStyle = gl; X.beginPath(); X.arc(0, y5 + 130, 260 * (opt.luz ?? 1), 0, 7); X.fill(); X.restore();
+  X.restore(); }
+// celular (la billetera del que mira): dentro(w, h) dibuja en la pantalla con origen arriba a la izquierda
+function celular(cx, cy, s, dentro, opt = {}) {
+  X.save(); X.translate(cx, cy); X.rotate(opt.rot || 0); X.scale(s, s);
+  X.shadowColor = 'rgba(0,0,0,.7)'; X.shadowBlur = 70; X.shadowOffsetY = 34; rr(-200, -410, 400, 820, 58); X.fillStyle = '#1a1f27'; X.fill(); X.shadowColor = 'transparent';
+  const gb = X.createLinearGradient(-200, 0, 200, 0); gb.addColorStop(0, '#59616e'); gb.addColorStop(.5, '#232a34'); gb.addColorStop(1, '#4a525e'); X.strokeStyle = gb; X.lineWidth = 8; rr(-200, -410, 400, 820, 58); X.stroke();
+  X.save(); rr(-184, -394, 368, 788, 46); X.clip(); X.fillStyle = '#081426'; X.fillRect(-184, -394, 368, 788); X.translate(-184, -394); dentro(368, 788); X.restore();
+  X.fillStyle = '#05080c'; rr(-56, -380, 112, 30, 15); X.fill();
+  const gv = X.createLinearGradient(-184, -394, 184, 100); gv.addColorStop(0, 'rgba(255,255,255,.10)'); gv.addColorStop(.4, 'rgba(255,255,255,0)'); X.fillStyle = gv; rr(-184, -394, 368, 788, 46); X.fill();
+  X.restore(); }
+// hoja «PROPUESTA» que se parte en dos (sp 0..1) o vuelve a juntarse con el sello
+function propuesta(cx, cy, s, sp, t, opt = {}) {
+  X.save(); X.translate(cx, cy); X.scale(s, s);
+  const corte = []; for (let i = 0; i <= 16; i++) corte.push([(azar(i, 11) - .5) * 46, -430 + i * 860 / 16]);
+  const mitad = (lado) => { X.save(); const e = out3(sp); X.translate(lado * 150 * e, 30 * e); X.rotate(lado * .13 * e);
+    X.beginPath(); if (lado < 0) { X.moveTo(-330, -430); corte.forEach(([x, y]) => X.lineTo(x, y)); X.lineTo(-330, 430); } else { X.moveTo(330, -430); corte.forEach(([x, y]) => X.lineTo(x, y)); X.lineTo(330, 430); } X.closePath();
+    X.shadowColor = 'rgba(0,0,0,.6)'; X.shadowBlur = 50; X.shadowOffsetY = 26; X.fillStyle = '#efe7d4'; X.fill(); X.shadowColor = 'transparent'; X.clip();
+    X.fillStyle = '#0d2142'; X.fillRect(-330, -430, 660, 110);
+    X.fillStyle = ORO; X.font = `900 70px ${TIT}`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText('PROPUESTA', 0, -372);
+    for (let i = 0; i < 12; i++) { X.fillStyle = 'rgba(20,33,58,.22)'; X.fillRect(-290, -260 + i * 52, [580, 540, 560, 400, 570, 520, 300, 560, 540, 580, 380, 260][i], 16); }
+    X.fillStyle = 'rgba(20,33,58,.35)'; X.font = `700 28px ${MONO}`; X.fillText('BORRADOR', 0, 380); X.restore(); };
+  mitad(-1); mitad(1); X.restore(); }
+// cronómetro de plata con el tiempo que queda (frac 1 → 0)
+function cronometro(cx, cy, s, frac, t) {
+  X.save(); X.translate(cx, cy); X.scale(s, s);
+  X.fillStyle = '#c9d1dc'; rr(-34, -262, 68, 50, 10); X.fill(); rr(-60, -284, 120, 30, 12); X.fill();
+  X.shadowColor = 'rgba(0,0,0,.6)'; X.shadowBlur = 50; X.shadowOffsetY = 24; const g = X.createRadialGradient(-60, -60, 20, 0, 0, 230); g.addColorStop(0, '#f2f5f9'); g.addColorStop(.7, '#9aa4b2'); g.addColorStop(1, '#4b5361');
+  X.fillStyle = g; X.beginPath(); X.arc(0, 0, 225, 0, 7); X.fill(); X.shadowColor = 'transparent';
+  X.fillStyle = '#0a1424'; X.beginPath(); X.arc(0, 0, 190, 0, 7); X.fill();
+  X.strokeStyle = hex(ORO, .9); X.lineWidth = 26; X.beginPath(); X.arc(0, 0, 160, -Math.PI / 2, -Math.PI / 2 + 6.283 * cl(frac)); X.stroke();
+  for (let i = 0; i < 60; i++) { X.save(); X.rotate(i / 60 * 6.283); X.fillStyle = i % 5 ? 'rgba(163,181,209,.4)' : BL; X.fillRect(-2, -186, 4, i % 5 ? 10 : 20); X.restore(); }
+  X.save(); X.rotate(6.283 * (1 - cl(frac)) * 3); X.strokeStyle = BL; X.lineWidth = 8; X.lineCap = 'round'; X.beginPath(); X.moveTo(0, 20); X.lineTo(0, -150); X.stroke(); X.restore();
+  X.fillStyle = ORO; X.beginPath(); X.arc(0, 0, 14, 0, 7); X.fill();
+  const gv = X.createLinearGradient(-190, -190, 100, 100); gv.addColorStop(0, 'rgba(255,255,255,.18)'); gv.addColorStop(.45, 'rgba(255,255,255,0)'); X.fillStyle = gv; X.beginPath(); X.arc(0, 0, 190, 0, 7); X.fill();
+  X.restore(); }
+// cubo de hielo en volumen (isométrico, translúcido, con burbujas y brillo)
+function cuboHielo(cx, cy, s, t, rot = 0) {
+  X.save(); X.translate(cx, cy); X.rotate(rot); X.scale(s, s); const a = 110, d = 60;
+  X.shadowColor = 'rgba(163,181,209,.6)'; X.shadowBlur = 50;
+  const cara = (pts, f) => { X.beginPath(); pts.forEach((p, i) => i ? X.lineTo(...p) : X.moveTo(...p)); X.closePath(); X.fillStyle = f; X.fill(); X.strokeStyle = 'rgba(255,255,255,.85)'; X.lineWidth = 3; X.stroke(); };
+  cara([[-a, -a + d * .3], [a, -a + d * .3], [a, a], [-a, a]], 'rgba(200,220,245,.55)'); X.shadowColor = 'transparent';
+  cara([[-a, -a + d * .3], [-a + d, -a - d * .5], [a + d, -a - d * .5], [a, -a + d * .3]], 'rgba(236,241,249,.7)');
+  cara([[a, -a + d * .3], [a + d, -a - d * .5], [a + d, a - d * .8], [a, a]], 'rgba(163,181,209,.55)');
+  for (let i = 0; i < 7; i++) { X.fillStyle = 'rgba(255,255,255,.6)'; X.beginPath(); X.arc(-70 + azar(i, 21) * 140, -40 + azar(i, 22) * 130, 4 + azar(i, 23) * 8, 0, 7); X.fill(); }
+  X.strokeStyle = 'rgba(255,255,255,.9)'; X.lineWidth = 8; X.lineCap = 'round'; X.beginPath(); X.moveTo(-a + 20, -a + d * .3 + 24); X.lineTo(-a + 20, 20); X.stroke();
+  const p = ((t * .4) % 1.5) - .25; X.save(); X.beginPath(); X.rect(-a, -a - d, 2 * a + d, 2 * a + d); X.clip(); X.fillStyle = 'rgba(255,255,255,.35)'; X.translate(-a + p * 2.5 * a, 0); X.rotate(.5); X.fillRect(-14, -260, 28, 520); X.restore();
+  X.restore(); }
+// balanza dorada: ang en radianes (positivo baja el platillo derecho); izq/der(x, y) dibujan lo de cada platillo
+function balanza(cx, cy, s, ang, izq, der, t) {
+  X.save(); X.translate(cx, cy); X.scale(s, s);
+  const go = (x0, x1) => { const g = X.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, '#7a5a22'); g.addColorStop(.45, '#f3dc9a'); g.addColorStop(1, '#8e7140'); return g; };
+  X.shadowColor = 'rgba(0,0,0,.6)'; X.shadowBlur = 40; X.shadowOffsetY = 20;
+  X.fillStyle = go(-150, 150); X.beginPath(); X.ellipse(0, 430, 170, 36, 0, 0, 7); X.fill(); X.fillRect(-170, 400, 340, 30);
+  X.fillStyle = go(-22, 22); X.fillRect(-22, -230, 44, 640); X.shadowColor = 'transparent';
+  X.fillStyle = go(-40, 40); X.beginPath(); X.arc(0, -240, 40, 0, 7); X.fill();
+  const L = 330, ex = Math.cos(ang) * L, ey = Math.sin(ang) * L;
+  X.save(); X.translate(0, -240); X.rotate(ang); X.fillStyle = go(-L, L); rr(-L - 10, -14, 2 * L + 20, 28, 14); X.fill(); X.restore();
+  for (const [sx, dib] of [[-1, izq], [1, der]]) { const px = sx * ex, py = -240 + sx * ey, yp = py + 230;
+    X.strokeStyle = '#c9a253'; X.lineWidth = 4; X.beginPath(); X.moveTo(px, py); X.lineTo(px - 120, yp); X.moveTo(px, py); X.lineTo(px + 120, yp); X.stroke();
+    X.fillStyle = go(px - 150, px + 150); X.beginPath(); X.ellipse(px, yp, 150, 28, 0, 0, Math.PI); X.fill(); X.fillStyle = '#5e4517'; X.beginPath(); X.ellipse(px, yp, 150, 22, 0, Math.PI, 0); X.fill();
+    if (dib) dib(px, yp - 10); }
+  X.restore(); }
+// reloj de arena dorado: frac 0..1 arena caída abajo
+function relojArena(cx, cy, s, frac, t) {
+  X.save(); X.translate(cx, cy); X.scale(s, s); const f = cl(frac);
+  const go = (x0, x1) => { const g = X.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, '#7a5a22'); g.addColorStop(.45, '#f3dc9a'); g.addColorStop(1, '#8e7140'); return g; };
+  const vidrio = () => { X.beginPath(); X.moveTo(-170, -330); X.bezierCurveTo(-170, -120, -24, -60, -24, 0); X.bezierCurveTo(-24, 60, -170, 120, -170, 330); X.lineTo(170, 330); X.bezierCurveTo(170, 120, 24, 60, 24, 0); X.bezierCurveTo(24, -60, 170, -120, 170, -330); X.closePath(); };
+  vidrio(); X.fillStyle = 'rgba(163,181,209,.12)'; X.fill();
+  X.save(); vidrio(); X.clip();
+  const yTop = lerp(-260, -10, f); X.fillStyle = '#d9b25a'; X.beginPath(); X.moveTo(-170, yTop); X.quadraticCurveTo(0, yTop + 40, 170, yTop); X.lineTo(170, 0); X.lineTo(-170, 0); X.closePath(); X.fill();
+  const yB = lerp(330, 110, f); X.beginPath(); X.moveTo(-170, 330); X.lineTo(-170, yB + 40); X.quadraticCurveTo(0, yB - 70 * f, 170, yB + 40); X.lineTo(170, 330); X.closePath(); X.fill();
+  if (f < .98) { X.fillStyle = '#e2c068'; X.fillRect(-4, 0, 8, yB - 40 * f); for (let i = 0; i < 8; i++) { X.fillRect(-3 + (azar(i, Math.floor(t * 20)) - .5) * 8, azar(i + 5, Math.floor(t * 20)) * (yB - 20), 4, 4); } }
+  X.restore();
+  vidrio(); X.strokeStyle = 'rgba(236,241,249,.55)'; X.lineWidth = 5; X.stroke();
+  X.strokeStyle = 'rgba(255,255,255,.5)'; X.lineWidth = 9; X.lineCap = 'round'; X.beginPath(); X.moveTo(-130, -290); X.bezierCurveTo(-130, -160, -70, -110, -50, -70); X.stroke();
+  X.shadowColor = 'rgba(0,0,0,.6)'; X.shadowBlur = 40; X.shadowOffsetY = 18;
+  for (const y of [-360, 360]) { X.fillStyle = go(-230, 230); rr(-230, y - 30, 460, 60, 20); X.fill(); }
+  X.shadowColor = 'transparent'; for (const x of [-205, 205]) { X.fillStyle = go(x - 16, x + 16); X.fillRect(x - 14, -330, 28, 660); }
+  X.restore(); }
+// las dos salidas del cierre: botón con un objeto en vector y el texto
+function salida(cx, cy, w, k, t, tipo, txt, encendido, id) {
+  if (k <= 0) return; X.save(); X.translate(cx, cy); const e = back(k); X.scale(lerp(.8, 1, e), lerp(.8, 1, e)); X.globalAlpha *= cl(k * 3);
+  if (encendido > 0) { X.save(); X.globalAlpha *= .4 + .6 * encendido; rr(-w / 2 - 10, -96, w + 20, 192, 36); X.strokeStyle = ORO; X.lineWidth = 8; X.shadowColor = hex(ORO, .9); X.shadowBlur = 40; X.stroke(); X.restore(); }
+  rr(-w / 2, -86, w, 172, 30); X.fillStyle = 'rgba(3,8,15,.92)'; X.fill(); X.lineWidth = 3; X.strokeStyle = hex(encendido > .5 ? ORO : GR, .8); X.stroke();
+  if (tipo === 'hielo') cuboHielo(-w / 2 + 92, 14, .36, t); else candado(-w / 2 + 96, 34, .21, { t, abierto: 1 });
+  texto(txt, -w / 2 + 200, 0, `900 ${ajusta(txt, 900, 70, w - 240)}px ${TIT}`, encendido > .5 ? BL : GR, 'left', 1, { id });
+  X.restore(); }
+// fondo vivo: el dial gigante de una bóveda que gira despacio detrás de todo
+function fantasma(t) { X.save(); X.globalAlpha = .07; X.translate(540, 900); X.rotate(t * .04); X.strokeStyle = ORO; X.lineWidth = 3;
+  for (const r of [560, 640, 700]) { X.beginPath(); X.arc(0, 0, r, 0, 7); X.stroke(); }
+  for (let i = 0; i < 100; i++) { X.save(); X.rotate(i / 100 * 6.283); X.fillRect(-2, -700, 4, i % 10 ? 30 : 60); X.restore(); } X.restore(); }
+
+// ───────────── avisos ─────────────
+{ const t0 = titulo; titulo = (l, y, fs, k, o = {}) => t0(l, Math.max(y, l.length > 1 ? 430 : 385), fs, k, { ...o, ancho: Math.min(o.ancho || 620, 620) });
+  const n0 = numero; numero = (s, x, y, fs, c, k, o = {}) => n0(s, x, y, fs, c, k, { ...o, ancho: Math.min(o.ancho || 620, 620) }); }
+const RIESGO = 'Invertir en cripto implica riesgo de perder capital';
+function riesgo() { X.save(); X.setTransform(1, 0, 0, 1, 0, 0); rr(146, 258, 718, 44, 10); X.fillStyle = 'rgba(3,8,15,.92)'; X.fill(); X.lineWidth = 2; X.strokeStyle = hex(ORO, .6); X.stroke();
+  texto(RIESGO, ZC, 281, `600 ${ajusta(RIESGO, 600, 26, 680, SANS)}px ${SANS}`, BL, 'center', 1, { sombra: false, id: 'riesgo' }); X.restore(); }
+const OPIN = t => t >= INI('07') - .02 && t < INI('08') - .02;
+const ESTIM = (s, y, a = 1) => chip(s, ZC, y, BL, a, { fs: 24, relleno: 'rgba(3,8,15,.97)', tc: BL });
+const CHICO0 = y => { ESTIM('≈ 1.100.000 BTC · ESTIMADO', y); ESTIM('a US$ 43.651 (06/12)', y + 46); };
+const C27 = (y, a = 1) => { ESTIM('Entre 2 y 7 M BTC en cajas así,', y, a); ESTIM('según cómo se cuente (estimaciones)', y + 46, a); };
+
+const P = [
+  // ── 01 · cuadro 0 (ya armado, sin fundido): el cofre empolvado, el haz que roza el candado sin abrirlo y la plata
+  plano(0, 'gancho', (t, k, q) => {
+    boveda(t, 1190, 505, ORO, 1.1);
+    cofre(ZC, 1005, 1.08 + .02 * q, { t, calor: .6 + .4 * Math.sin(t * 9) });
+    reflejo(1270, 400, .22);
+    haz(1180, 440, 560, 935, 1, t, 18, { chico: true });
+    sello(['CASI INTACTO', 'DESDE 2010'], 380, 815, ORO, 1, { fs: 62, rot: -8, ancho: 330 });
+    numero('≈ US$ 48.000 M', ZC, 395, 140, ORO, 1, { mezcla: false, ancho: 720, id: 'g48' });
+    titulo([[['¿QUIÉN ', BL], ['ABRE PRIMERO?', ORO]]], 505, 84, 1);
+    CHICO0(590);
+  }, { empuje: .6 }),
+  // casi nadie lo toca desde 2010: de cerca, el polvo y la telaraña; «2010» enorme
+  plano(t01.casi - .1, 'polvo', (t, k, q) => {
+    boveda(t, 1500, 380, ORO, .8);
+    cofre(470, 1170, 1.75, { t });
+    X.save(); X.globalAlpha = .6; for (let i = 0; i < 26; i++) { const y = ((azar(i, 1) * 900 + t * (20 + azar(i, 2) * 30)) % 900) + 600; X.fillStyle = 'rgba(215,205,185,.8)'; X.fillRect(150 + azar(i, 3) * 720, y, 3, 3); } X.restore();
+    numero('2010', ZC, 495, 170, BL, 1, { mezcla: false });
+    titulo([[['CASI NADIE ', BL], ['LO TOCA', ORO]]], 385, 70, 1);
+    CHICO0(590);
+  }, { giro: -1 }),
+  // se estima que son de Satoshi: la chapa grabada del dueño con «?»
+  plano(t01.estima - .1, 'satoshi', (t, k, q) => {
+    boveda(t, 1260, 505, ORO, .9);
+    X.save(); X.globalAlpha = .45; cofre(ZC, 1080, 1.1, { t }); X.restore();
+    const kp = io(ramp(t, t01.estima - .1, .5)); X.save(); X.translate(ZC, lerp(980, 840, kp)); X.rotate(-.03); X.scale(lerp(.6, 1, kp), lerp(.6, 1, kp));
+    X.shadowColor = 'rgba(0,0,0,.7)'; X.shadowBlur = 60; X.shadowOffsetY = 30; const g = X.createLinearGradient(0, -190, 0, 190); g.addColorStop(0, '#f6e2a6'); g.addColorStop(.5, '#c9a253'); g.addColorStop(1, '#8a672a');
+    rr(-340, -190, 680, 380, 30); X.fillStyle = g; X.fill(); X.shadowColor = 'transparent'; X.strokeStyle = '#6e5220'; X.lineWidth = 6; rr(-318, -168, 636, 336, 22); X.stroke();
+    for (const [x, y] of [[-292, -142], [292, -142], [-292, 142], [292, 142]]) { X.fillStyle = '#8a672a'; X.beginPath(); X.arc(x, y, 12, 0, 7); X.fill(); }
+    X.fillStyle = '#5e4517'; X.font = `700 34px ${MONO}`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText('DUEÑO', 0, -100);
+    texto('SATOSHI', 0, 0, `900 120px ${TIT}`, '#3a2a0c', 'center', 1, { sombra: false, id: 'chapa' });
+    X.fillStyle = '#5e4517'; X.font = `700 34px ${MONO}`; X.fillText('el creador de Bitcoin', 0, 100); X.restore();
+    sello(['SE ESTIMA'], ZC, 600, ORO, ramp(t, t01.estima, .3), { fs: 80, rot: 5 });
+    titulo([['¿DE QUIÉN SON?', BL]], 400, 92, 1);
+  }, { empuje: 1.2 }),
+  // no son tuyos: la billetera del que mira al lado del cofre
+  plano(t01.tuyos - .1, 'tuyos', (t, k, q) => {
+    boveda(t, 1220, 330, ORO, .7);
+    X.save(); X.globalAlpha = .85; cofre(320, 1010, .62, { t }); X.restore();
+    const kc = out3(ramp(t, t01.tuyos - .1, .5));
+    celular(lerp(1100, 660, kc), 860, .82, (w, h) => {
+      texto('TU BILLETERA', 30, 70, `700 26px ${MONO}`, GR, 'left', 1, { pass: true, sombra: false });
+      moneda(w / 2, 250, 90, .3 * Math.sin(t * 1.3), '₿');
+      texto('Bitcoin', w / 2, 400, `800 44px ${TIT}`, BL, 'center', 1, { pass: true });
+      texto('US$ 43.651', w / 2, 460, `900 48px ${TIT}`, BL, 'center', 1, { pass: true, id: 'p0' });
+      texto('precio 06/12', w / 2, 505, `500 22px ${MONO}`, GR, 'center', 1, { pass: true });
+    }, { rot: .06 * (1 - kc) });
+    titulo([[['NO SON ', BL], ['TUYOS', ORO]]], 385, 96, 1);
+  }),
+  // el puente: 2 s del gráfico real dentro de la billetera, con el rótulo completo de Laura
+  plano(t01.si - .1, 'puente', (t, k, q) => {
+    velo(ORO, .14, 505, 900);
+    const kg = ramp(t, t01.si - .1, .25) * (1 - ramp(t, t01.si + 1.9, .2)), tiem = 8 * ramp(t, t01.afectar, .2);
+    celular(ZC + tiem * Math.sin(t * 60), 880, 1.0, (w, h) => {
+      if (kg > 0) { X.save(); X.globalAlpha *= kg;
+        texto('BTC-USD · 02 al 05/12', 24, 46, `700 22px ${MONO}`, GR, 'left', 1, { pass: true, sombra: false });
+        const hh = lerp(4, NH - 1, io(ramp(t, t01.si, 1.4)));
+        const G = grafico(H, { i0: -2, i1: NH + 1, v0: 39000, v1: 61000 }, { caja: [34, 110, 300, 360], hasta: hh, panel: false,
+          niveles: [40000, 50000, 60000], fechas: [[hidx('2026-12-02 12:00'), '02/12'], [hidx('2026-12-05 12:00'), '05/12']] });
+        nivel(G, INI_V, GR, 1, null, { punteada: true, grosor: 2 });
+        texto(fmt(INI_V), 40, G.y(INI_V) - 22, `800 26px ${MONO}`, BL, 'left', 1, { pass: true, sombra: false });
+        if (hh >= I_MIN) { punto(G.x(I_MIN), G.y(MIN_V), BL, 1, 8); texto(`mín. ${fmt(MIN_V)}`, 330, G.y(MIN_V) + 30, `800 24px ${MONO}`, BL, 'right', 1, { pass: true, sombra: false }); }
+        X.fillStyle = 'rgba(3,8,15,.9)'; X.fillRect(0, 530, w, 230);
+        ['Cayó tras el aviso oficial sobre', 'criptografía del 02/12 ·', '“No es una amenaza inmediata', 'y generalizada”', '(NSA-CISA-ONCD)'].forEach((s, i) =>
+          texto(s, 18, 566 + i * 38, `600 ${ajusta(s, 600, 23, 330, SANS)}px ${SANS}`, i >= 2 && i < 4 ? BL : GR, 'left', 1, { pass: true, sombra: false, id: 'rot' + i }));
+        texto('Fuente: Yahoo Finance', 22, 762, `500 18px ${MONO}`, GR, 'left', 1, { pass: true, sombra: false });
+        X.restore(); }
+      if (kg < 1) { X.save(); X.globalAlpha *= 1 - kg; moneda(w / 2, 300, 110, .3 * Math.sin(t * 1.3) + tiem * .1, '₿');
+        texto('Bitcoin', w / 2, 480, `800 48px ${TIT}`, BL, 'center', 1, { pass: true }); X.restore(); }
+    });
+    titulo([[['NO SON ', BL], ['TUYOS', ORO]]], 385, 96, 1);
+  }, { empuje: .5 }),
+
+  // ── 03 · la caja fuerte: cada Bitcoin en una caja
+  plano(t03.ini, 'cada', (t, k, q) => {
+    velo(ORO, .26, 505, 820);
+    moneda(ZC, 820, lerp(230, 260, io(q)), 5 * (1 - Math.exp(-k * 1.1)) + .25 * Math.sin(t * 1.6), '₿');
+    titulo([['1 BITCOIN =', BL], ['1 CAJA FUERTE', ORO]], 430, 92, 1);
+  }, { empuje: 1.2 }),
+  plano(t03.caja - .1, 'caja', (t, k, q) => {
+    boveda(t, 1220, 505, ORO, 1);
+    const pu = 1 - io(ramp(t, t03.caja + .7, .6)), km = io(ramp(t, t03.caja - .1, .7));
+    cajaFuerte(ZC, 940, 1.18, { t, puerta: pu, moneda: km >= 1, visor: '', dial: t * .2 });
+    if (km < 1) moneda(lerp(ZC, ZC - 3, km), lerp(500, 916, km), lerp(150, 85, km), km * 8, '₿');
+    reflejo(1220, 380, .2);
+    titulo([['1 BITCOIN =', BL], ['1 CAJA FUERTE', ORO]], 430, 92, 1);
+  }, { giro: 1 }),
+  // se abre con una clave secreta: el teclado de cerca, la clave se escribe
+  plano(t03.abre + .25, 'clave', (t, k, q) => {
+    velo(ORO, .18, 505, 860);
+    const n = Math.min(6, Math.floor(ramp(t, t03.clave - .2, 1.4) * 6.99)), ap = n < 6 && n > 0 ? [6, 1, 9, 3, 10, 4][n - 1] : -1;
+    teclado(ZC, 830, .86 + .03 * q, n, t, ap);
+    titulo([[['CLAVE ', BL], ['SECRETA', ORO]]], 395, 110, 1);
+    chip('SOLO LA TIENE EL DUEÑO', ZC, 1235, ORO, 1, { fs: 34 });
+  }, { giro: -1 }),
+  // 2010: otra escena, separada de la caja (escritorio con lámpara y la hoja del foro)
+  plano(t03.d2010 - .35, 'foro', (t, k, q) => {
+    X.fillStyle = 'rgba(40,26,10,.55)'; X.fillRect(-200, 1080, 1480, 900);
+    velo(ORO, .32, 640, 640, 900);
+    hojaForo(ZC, 830, .86, -.04, ramp(t, t03.d2010 - .15, .45), t);
+    numero('2010', ZC, 400, 130, ORO, 1, { mezcla: false });
+    chip('RECREACIÓN', 845, 1215, GR, 1, { der: true, fs: 22, pass: true });
+  }, { giro: 1.2 }),
+  // la idea de 2010, de cerca: «si otra pieza se rompe del todo, hay que cambiarla»
+  plano(t03.escribio + .05, 'cita', (t, k, q) => {
+    velo(ORO, .3, 505, 800);
+    X.save(); X.globalAlpha = .35; hojaForo(530, 900, 1.45, .03, 1, t, { marca: 1 }); X.restore();
+    X.fillStyle = 'rgba(3,8,15,.72)'; X.fillRect(-200, -200, 1480, 2320);
+    const L = [['SI ', BL], ['OTRA PIEZA', ORO]], kk = 1;
+    titulo([L, ['SE ROMPE DEL TODO,', BL], [['HAY QUE ', BL], ['CAMBIARLA', ORO]]], 800, 80, kk, { lh: 1.15 });
+    chip('2010 · SATOSHI', ZC, 560, ORO, kk, { fs: 30 });
+    chip('RECREACIÓN · idea resumida', ZC, 1080, GR, 1, { fs: 22, pass: true });
+  }, { empuje: 1.4 }),
+  // pero no habló de estas claves: la hoja a un costado, la llave al frente y la hoja tachada
+  plano(t03.pero - .1, 'no-hablo', (t, k, q) => {
+    velo(ORO, .22, 505, 860);
+    const kt = ramp(t, t03.pero + .25, .45);
+    X.save(); X.globalAlpha = .9; hojaForo(330, 860, .5, -.08, 1, t, { marca: 1 }); X.restore();
+    if (kt > 0) { X.save(); X.translate(330, 860); X.rotate(-.08); X.strokeStyle = C.rojo; X.lineWidth = 14; X.lineCap = 'round'; X.shadowColor = hex(C.rojo, .6); X.shadowBlur = 16;
+      X.beginPath(); X.moveTo(-160, -200); X.lineTo(lerp(-160, 160, out3(kt)), lerp(-200, 200, out3(kt))); X.stroke();
+      if (kt > .5) { const k2 = cl((kt - .5) * 2); X.beginPath(); X.moveTo(160, -200); X.lineTo(lerp(160, -160, out3(k2)), lerp(-200, 200, out3(k2))); X.stroke(); } X.restore(); }
+    llave(700, 840, .62 + .02 * Math.sin(t * 2), -1.15, {});
+    sello(['NO HABLÓ', 'de estas claves'], ZC, 1150, ORO, ramp(t, t03.pero + .15, .3), { fs: 96, rot: -5, ancho: 500 });
+    titulo([[['DE ESTAS ', BL], ['CLAVES…', ORO]]], 400, 100, 1);
+  }, { giro: -1 }),
+
+  // ── 04 · la computadora nueva
+  plano(t04.ini, 'cuantica', (t, k, q) => {
+    X.fillStyle = 'rgba(3,8,15,.4)'; X.fillRect(-200, -200, 1480, 2320); velo(ORO, .2, 505, 760, 700);
+    cuantica(ZC, 980, lerp(1.0, 1.06, io(q)), t, { luz: 1 });
+    titulo([['COMPUTADORA', BL]], 385, 84, 1); titulo([['CUÁNTICA', ORO]], 480, 120, 1);
+    chip('IMAGEN ILUSTRATIVA', 845, 1225, GR, 1, { der: true, fs: 20, pass: true });
+  }, { empuje: .9 }),
+  // las cuánticas: de abajo, el corazón frío que late (otro plano y otro título)
+  plano(t04.cuanticas - .05, 'frio', (t, k, q) => {
+    X.fillStyle = 'rgba(3,8,15,.55)'; X.fillRect(-200, -200, 1480, 2320);
+    cuantica(560, 380, 2.25, t * 1.3, { luz: 1.4 });
+    titulo([['COMPUTADORA', BL]], 385, 84, 1); titulo([['CUÁNTICA', ORO]], 480, 120, 1);
+  }, { giro: 1.5, empuje: 1.4 }),
+  // en teoría, una muy potente podría descubrir algunas claves: el haz apunta a la caja (no la abre)
+  plano(t04.teoria - .1, 'haz', (t, k, q) => {
+    boveda(t, 1240, 640, ORO, .8);
+    cuantica(250, 600, .55, t, {});
+    const n = Math.floor(t * 9) % 6, vis = ['?', '??', '???', '?3?', '??7', '?? ?'][n];
+    cajaFuerte(660, 960, .92, { t, visor: vis, dial: t * 1.2 });
+    reflejo(1240, 360, .2);
+    haz(258, 800, 640, 840, ramp(t, t04.potente - .2, .5), t, 20);
+    sello(['EN TEORÍA'], ZC, 1185, ORO, ramp(t, t04.teoria - .1, .3), { fs: 66, rot: -4 });
+    titulo([['PODRÍA DESCUBRIR', BL], ['ALGUNAS CLAVES', ORO]], 430, 80, 1);
+  }, { giro: -1 }),
+  // nadie sabe si va a existir ni cuándo: calendario sin año
+  plano(t04.nadie + .1, 'nadie', (t, k, q) => {
+    velo(ORO, .2, 505, 860);
+    calendario(ZC, 760, 1.05, '¿AÑO?', '?', 'SIN FECHA', ramp(t, t04.nadie - .3, .4), t);
+    sello(['NADIE SABE', 'si va a existir · ni cuándo'], ZC, 1160, ORO, ramp(t, t04.nadie + .2, .3), { fs: 88, rot: -6, ancho: 540 });
+  }, { empuje: 1.3 }),
+  // ¿qué cajas se abrirían primero? la pila de cajas, una tiembla
+  plano(t04.cajas - .35, 'pila', (t, k, q) => {
+    boveda(t, 1300, 505, ORO, .8);
+    const pos = [[260, 1180, .48], [505, 1180, .48], [750, 1180, .48], [380, 900, .48], [630, 900, .48], [505, 620, .48]];
+    pos.forEach(([x, y, s], i) => { const tb = i === 3 ? 6 * Math.sin(t * 40) * ramp(t, t04.cajas + .3, .3) : 0; cajaFuerte(x + tb, y, s, { t: t + i, oxido: i === 3 ? .8 : 0, dial: i * .7 }); });
+    titulo([[['¿CUÁLES ', BL], ['PRIMERO?', ORO]]], 400, 96, 1);
+  }, { giro: 1 }),
+
+  // ── 05 · las primeras: las más viejas
+  plano(t05.ini - .02, 'viejas', (t, k, q) => {
+    boveda(t, 1240, 505, ORO, .9);
+    cajaFuerte(300, 900, .84, { t, oxido: .9, anio: '2009', nota: ramp(t, t05.pista, .6) });
+    cajaFuerte(705, 900, .84, { t: t + 2, oxido: .75, anio: '2010', nota: ramp(t, t05.pista + .15, .6) });
+    reflejo(1240, 360, .2);
+    titulo([[['LAS MÁS ', BL], ['VIEJAS', ORO]]], 410, 110, 1);
+    C27(1170);
+  }),
+  // dejan una pista de su clave a la vista: el papelito de cerca
+  plano(t05.pista - .1, 'pista', (t, k, q) => {
+    X.save(); X.globalAlpha = .9; cajaFuerte(200, 960, 1.6, { t, oxido: .9, anio: '2009', nota: 1 }); X.restore();
+    const kn = io(ramp(t, t05.pista, .6)); X.save(); X.translate(lerp(560, 600, kn), 760); X.rotate(.08 * (1 - kn) - .04); X.scale(lerp(.6, 1, kn), lerp(.6, 1, kn));
+    X.shadowColor = 'rgba(0,0,0,.6)'; X.shadowBlur = 50; X.shadowOffsetY = 24; X.fillStyle = '#efe7d4'; X.fillRect(-240, -170, 480, 340); X.shadowColor = 'transparent';
+    X.fillStyle = 'rgba(199,163,94,.35)'; X.fillRect(-240, -170, 480, 60);
+    texto('PISTA DE LA CLAVE', -210, -140, `700 28px ${MONO}`, '#5a4a2a', 'left', 1, { sombra: false, pass: true });
+    X.fillStyle = '#14213a'; X.font = `700 44px ${MONO}`; X.textAlign = 'left'; X.textBaseline = 'middle';
+    ['04 7f9c 2ab1', '6e30 d58f 91', 'c4a8 0b3e ...'].forEach((s, i) => { X.save(); X.filter = i ? 'blur(3px)' : 'none'; X.fillText(s, -210, -50 + i * 70); X.restore(); });
+    X.restore();
+    titulo([['UNA PISTA', ORO], ['A LA VISTA', BL]], 420, 100, 1);
+    C27(1170);
+  }, { empuje: 1.3, giro: 1 }),
+  // si esas monedas se mueven, el precio de tu Bitcoin lo podría sentir: la billetera que tiembla (sin colores de suba ni baja)
+  plano(t05.si - .1, 'precio', (t, k, q) => {
+    velo(ORO, .2, 505, 860);
+    const tb = ramp(t, t05.precio, .3) * (.6 + .4 * Math.sin(t * 3));
+    celular(ZC + 9 * tb * Math.sin(t * 55), 810 + 5 * tb * Math.cos(t * 47), .9, (w, h) => {
+      texto('TU BILLETERA', 30, 70, `700 26px ${MONO}`, GR, 'left', 1, { pass: true, sombra: false });
+      moneda(w / 2, 260, 100, .2 * Math.sin(t * 1.3), '₿');
+      texto('Bitcoin', w / 2, 420, `800 44px ${TIT}`, BL, 'center', 1, { pass: true });
+      X.save(); X.translate(w / 2, 500); for (let i = 3; i >= 0; i--) { X.globalAlpha = i ? .18 * tb : 1; texto('PRECIO', (i ? (i % 2 ? 1 : -1) * i * 10 * tb : 0), 0, `900 64px ${TIT}`, BL, 'center', 1, { pass: true, noLeer: !!i }); } X.restore();
+      texto('?', w / 2, 610, `900 90px ${TIT}`, ORO, 'center', 1, { pass: true });
+    }, { rot: .03 * Math.sin(t * 2) });
+    titulo([[['EL PRECIO ', BL], ['DE TU BITCOIN', ORO]]], 385, 66, 1);
+    chip('PODRÍA SENTIRLO', ZC, 1235, ORO, 1, { fs: 34 });
+  }),
+  // para proteger a todos, una idea que divide a la comunidad: la propuesta se parte en dos
+  plano(t05.proteger - .1, 'propuesta', (t, k, q) => {
+    velo(ORO, .22, 505, 860);
+    propuesta(ZC, 940, .76, ramp(t, t05.divide - .3, .7), t);
+    titulo([['UNA IDEA QUE', BL], ['DIVIDE', ORO]], 430, 88, 1);
+    chip('A LA COMUNIDAD', ZC, 1240, BL, 1, { fs: 30 });
+  }, { giro: 1 }),
+  // al final te pregunto qué harías vos: asoman el hielo y el candado abierto
+  plano(t05.final - .35, 'al-final', (t, k, q) => {
+    velo(ORO, .18, 505, 880);
+    const ki = out3(ramp(t, t05.final, .5)), kc = out3(ramp(t, t05.final + .25, .5));
+    cuboHielo(lerp(-120, 300, ki), 900, 1.25, t, -.1); candado(lerp(1200, 720, kc), 930, .9, { t, abierto: 1 });
+    titulo([['AL FINAL:', BL], ['¿QUÉ HARÍAS VOS?', ORO]], 430, 88, 1);
+  }, { empuje: 1.1 }),
+
+  // ── 06 · el dilema: mudar las monedas a cajas nuevas
+  plano(t06.ini, 'mudar', (t, k, q) => {
+    boveda(t, 1180, 505, ORO, .8);
+    cajaFuerte(285, 950, .8, { t, oxido: .85, puerta: 1, anio: '2009' }); cajaFuerte(735, 950, .8, { t: t + 1, nueva: true, puerta: 1, moneda: false });
+    for (let i = 0; i < 6; i++) { const u = cl((t - t06.mudar - i * .22) / .9); if (u <= 0 || u >= 1) continue;
+      moneda(lerp(270, 735, io(u)), 920 - 300 * Math.sin(Math.PI * u), 62, u * 9, '₿'); }
+    reflejo(1180, 300, .18);
+    titulo([['MUDAR A', BL], ['CAJAS NUEVAS', ORO]], 410, 96, 1);
+    chip('MÁS SEGURAS', 735, 1185, ORO, 1, { fs: 28 });
+  }),
+  // y congelar las que nadie mude a tiempo: el cronómetro llega a cero y la caja vieja se congela
+  plano(t06.congelar - .4, 'congelar', (t, k, q) => {
+    boveda(t, 1220, 505, ORO, .6);
+    const fr = 1 - ramp(t, t06.congelar - .1, Math.max(.8, t06.tiempo - t06.congelar + .6)), kh = ramp(t, t06.tiempo + .1, .9);
+    cajaFuerte(640, 1000, .78, { t, oxido: .85, anio: '2010', hielo: kh });
+    cronometro(300, 700, .72, fr, t);
+    titulo([['CONGELAR LAS', BL], ['QUE NO SE MUDEN', ORO]], 430, 84, 1);
+  }, { giro: -1 }),
+  // nadie las podría usar, ni Satoshi: el cofre del cuadro 0 se congela
+  plano(t06.nadie - .35, 'ni-satoshi', (t, k, q) => {
+    boveda(t, 1200, 505, ORO, .7);
+    cofre(ZC, 950, .92, { t, hielo: ramp(t, t06.nadie, 1.4) });
+    reflejo(1200, 360, .2);
+    titulo([[['NI ', BL], ['SATOSHI', ORO]]], 395, 110, 1);
+  }, { empuje: 1.2 }),
+  // si las congelan, para muchos se rompe la regla de oro: la balanza baja del lado del hielo
+  plano(t06.siCong - .1, 'balanza-hielo', (t, k, q) => {
+    velo(ORO, .2, 505, 900);
+    const a = -.22 * io(ramp(t, t06.siCong, .9));
+    balanza(ZC, 930, .95, a, (x, y) => cuboHielo(x, y - 90, .62, t), (x, y) => candado(x, y - 90, .3, { t, abierto: 1 }), t);
+    titulo([[['SI SE ', BL], ['CONGELAN…', ORO]]], 395, 92, 1);
+    chip('PARA MUCHOS', ZC, 1215, BL, ramp(t, t06.muchos - .2, .3), { fs: 30 });
+  }, { giro: 1 }),
+  // la regla de oro: solo el dueño decide sobre sus monedas (la placa se raja)
+  plano(t06.solo - .15, 'regla', (t, k, q) => {
+    velo(ORO, .26, 505, 860);
+    const kr = ramp(t, t06.solo + .6, .5); X.save(); X.translate(ZC, 860); X.rotate(-.02);
+    X.shadowColor = 'rgba(0,0,0,.7)'; X.shadowBlur = 60; X.shadowOffsetY = 30; const g = X.createLinearGradient(0, -260, 0, 260); g.addColorStop(0, '#f6e2a6'); g.addColorStop(.5, '#c9a253'); g.addColorStop(1, '#8a672a');
+    rr(-360, -250, 720, 500, 30); X.fillStyle = g; X.fill(); X.shadowColor = 'transparent'; X.strokeStyle = '#6e5220'; X.lineWidth = 6; rr(-336, -226, 672, 452, 22); X.stroke();
+    X.fillStyle = '#5e4517'; X.font = `700 34px ${MONO}`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText('LA REGLA DE ORO', 0, -170);
+    ['SOLO EL DUEÑO', 'DECIDE SOBRE', 'SUS MONEDAS'].forEach((s, i) => texto(s, 0, -60 + i * 90, `900 76px ${TIT}`, '#3a2a0c', 'center', 1, { sombra: false, id: 'rg' + i }));
+    if (kr > 0) { X.strokeStyle = '#1a1006'; X.lineWidth = 7; X.lineJoin = 'round'; X.beginPath(); const pts = [[40, -250], [10, -150], [60, -60], [0, 40], [50, 140], [20, 250]];
+      const n = Math.max(1, Math.floor(out3(kr) * (pts.length - 1)) + 1); pts.slice(0, n + 1).forEach(([x, y], i) => i ? X.lineTo(x, y) : X.moveTo(x, y)); X.stroke(); }
+    X.restore();
+    titulo([[['PARA MUCHOS ', BL], ['SE ROMPE', ORO]]], 395, 80, 1);
+  }, { empuje: 1.3 }),
+  // si no: la balanza al revés, el candado abierto pesa
+  plano(t06.sino - .35, 'balanza-candado', (t, k, q) => {
+    velo(ORO, .2, 505, 900);
+    const a = lerp(-.22, .22, io(ramp(t, t06.sino, .9)));
+    balanza(ZC, 930, .95, a, (x, y) => cuboHielo(x, y - 90, .62, t), (x, y) => candado(x, y - 90, .3, { t, abierto: 1 }), t);
+    titulo([[['¿Y SI ', BL], ['NO?', ORO]]], 395, 110, 1);
+  }, { giro: -1 }),
+  // el primero con esa computadora podría quedarse con el tesoro: vuelve el contador sobre el cofre, con el candelabro arriba
+  plano(t06.compu - .1, 'tesoro', (t, k, q) => {
+    boveda(t, 1230, 505, ORO, .9);
+    X.save(); X.globalAlpha = .9; cuantica(930, 300, .4, t); X.restore();
+    cofre(ZC, 1000, .92, { t, calor: .5 + .5 * Math.sin(t * 9) });
+    reflejo(1230, 360, .2);
+    haz(930, 460, 556, 925, ramp(t, t06.compu, .4), t, 16, { chico: true });
+    numero('≈ US$ 48.000 M', ZC, 590, 110, ORO, 1, { mezcla: false, id: 'g48b' });
+    titulo([['EL PRIMERO', BL], ['PODRÍA QUEDÁRSELO', ORO]], 430, 70, 1, { ancho: 560, x: 470 });
+  }, { empuje: 1.1 }),
+  // por ahora es solo una propuesta: nada está decidido (la hoja vuelve a juntarse y el sello)
+  plano(t06.ahora - .1, 'propuesta-sello', (t, k, q) => {
+    velo(ORO, .22, 505, 860);
+    propuesta(ZC, 880, .82, 1 - io(ramp(t, t06.ahora, .6)), t);
+    sello(['SOLO UNA PROPUESTA'], ZC, 760, ORO, ramp(t, t06.ahora + .2, .3), { fs: 70, rot: -5, ancho: 540 });
+    sello(['NADA ESTÁ DECIDIDO'], ZC, 1010, BL, ramp(t, t06.ahora + .6, .3), { fs: 70, rot: 4, ancho: 540 });
+  }, { giro: 1 }),
+
+  // ── 07 · opinión de Lean (neutra: sin flechas, sin verde ni rojo, sin precios): el reloj de arena
+  plano(t07.ini, 'opinion', (t, k, q) => {
+    velo(ORO, .24, 505, 880);
+    relojArena(ZC, 900, .9 + .03 * q, ramp(t, t07.ini, 8) * .5, t);
+    titulo([[['EL RIESGO ', BL], ['ES REAL', ORO]]], 455, 92, 1);
+  }, { empuje: 1 }),
+  plano(t07.pero - .25, 'lento', (t, k, q) => {
+    velo(ORO, .2, 505, 880);
+    titulo([[['EL RIESGO ', BL], ['ES REAL', ORO]]], 455, 92, 1);
+    relojArena(745, 930, .66, .5 + ramp(t, t07.pero, 10) * .1, t);
+    titulo([['MÁS LENTO', BL], ['QUE EL MIEDO', ORO]], 900, 84, 1, { ancho: 380, x: 380, izq: true, lh: 1.1 });
+  }, { giro: -1 }),
+  plano(t07.opinion - .1, 'sello-op', (t, k, q) => {
+    X.save(); X.globalAlpha = .3; relojArena(ZC, 900, .9, .6, t); X.restore();
+    sello(['ES MI OPINIÓN', 'no una recomendación'], ZC, 820, ORO, ramp(t, t07.opinion - .1, .3), { fs: 90, rot: -5 });
+  }, { empuje: 1.4 }),
+];
+// ── 08 · cierre: vuelve el cofre del cuadro 0 (sin haz) con las dos salidas
+if (V === 'ig') P.push(
+  plano(t08.ini, 'ig-pregunta', (t, k, q) => {
+    boveda(t, 1210, 505, ORO, 1);
+    cofre(ZC, 930, 1.0, { t });
+    reflejo(1230, 360, .2);
+    cuboHielo(230, 1130, .8, t, -.1); candado(800, 1150, .44, { t, abierto: 1 });
+    titulo([['¿QUÉ HARÍAS CON', BL], ['LAS DE SATOSHI?', ORO]], 430, 80, 1);
+  }, { empuje: 1.2 }),
+  plano(t08.hielo - .3, 'ig-voto', (t, k, q) => {
+    velo(ORO, .2, 505, 760);
+    titulo([['¿QUÉ HARÍAS CON', BL], ['LAS DE SATOSHI?', ORO]], 430, 80, 1);
+    salida(ZC, 650, 620, ramp(t, t08.hielo - .35, .3), t, 'hielo', '🧊 LAS CONGELO', ramp(t, t08.hielo, .2) * (1 - .6 * ramp(t, t08.candado, .2)), 's1');
+    salida(ZC, 860, 620, ramp(t, t08.hielo - .2, .3), t, 'candado', '🔓 LAS DEJO', ramp(t, t08.candado, .2), 's2');
+    tarjetaIGmini(1050, ramp(t, t08.hielo + .5, .45), t, t08.dejo + .3);
+  }));
+else P.push(
+  plano(t08.ini, 'yt-pregunta', (t, k, q) => {
+    boveda(t, 1210, 505, ORO, 1);
+    cofre(ZC, 980, .8, { t, hielo: .35 + .1 * Math.sin(t * 2) });
+    reflejo(1210, 360, .2);
+    titulo([['¿CONGELARÍAS', BL], ['LAS DE SATOSHI?', ORO]], 430, 86, 1);
+  }, { empuje: 1.2 }),
+  plano(t08.dejalo - .1, 'yt-cierre', (t, k, q) => {
+    titulo([['¿CONGELARÍAS', BL], ['LAS DE SATOSHI?', ORO]], 430, 86, 1);
+    chip('DEJALO EN LOS COMENTARIOS', ZC, 560, ORO, 1, { fs: 32 });
+    tarjetaYT(845, ramp(t, t08.dejalo + .2, .45), t, t08.club); }));
+
+function tarjetaYT(y, k, t, tboton) {
+  if (k <= 0) return; X.save(); X.globalAlpha = cl(k * 2); X.translate(0, 60 * (1 - out3(k)));
+  const L = IMG.logo, w = 300, h = L ? w * L.naturalHeight / L.naturalWidth : 200; if (L) X.drawImage(L, ZC - w / 2, y - h - 40, w, h);
+  rr(150, y, 710, 400, 34); X.fillStyle = 'rgba(13,33,66,.94)'; X.fill(); X.lineWidth = 2.5; X.strokeStyle = hex(ORO, .55); X.stroke();
+  texto('Real Investors Club', ZC, y + 95, `900 60px ${TIT}`, BL, 'center', 1); texto('@REALinvestorsc', ZC, y + 162, `500 30px ${SANS}`, GR, 'center', 1);
+  const kb = ramp(t, tboton, .3); rr(200, y + 240, 610, 110, 22); X.fillStyle = kb > .5 ? '#262a33' : '#ff0033'; X.fill();
+  texto(kb > .5 ? 'Suscripto ✓' : 'Suscribite', ZC, y + 296, `800 44px ${SANS}`, '#fff', 'center', 1, { id: 'boton', noLeer: kb > .5 }); X.restore(); }
+// tarjeta de Instagram con la foto real de Lean (única aparición de su cara) y los números del día
+function tarjetaIGmini(y, k, t, tboton) {
+  if (k <= 0) return; X.save(); X.globalAlpha = cl(k * 2); X.translate(0, 50 * (1 - out3(k)));
+  rr(150, y, 710, 150, 28); X.fillStyle = 'rgba(13,33,66,.95)'; X.fill(); X.lineWidth = 2.5; X.strokeStyle = hex(ORO, .55); X.stroke();
+  X.save(); X.beginPath(); X.arc(232, y + 75, 56, 0, 7); X.clip(); if (IMG.avatar) X.drawImage(IMG.avatar, 176, y + 19, 112, 112); X.restore();
+  X.strokeStyle = ORO; X.lineWidth = 4; X.beginPath(); X.arc(232, y + 75, 58, 0, 7); X.stroke();
+  texto('leanalvarez.ok', 312, y + 50, `800 36px ${SANS}`, BL, 'left', 1, { pass: true }); texto(`${fmt(IGN.seg)} seguidores`, 312, y + 96, `500 24px ${SANS}`, GR, 'left', 1, { pass: true });
+  const kb = ramp(t, tboton, .3); rr(612, y + 45, 228, 60, 14); X.fillStyle = kb > .5 ? '#262a33' : '#0095f6'; X.fill();
+  texto(kb > .5 ? 'Siguiendo' : 'Seguir', 726, y + 76, `800 30px ${SANS}`, '#fff', 'center', 1, { id: 'boton', pass: true }); X.restore(); }
+
+// sonidos propios (los cortes ya ponen whoosh o cinta)
+ev(.3, 'tics'); ev(t01.desde, 'impacto'); ev(t01.estima, 'sello'); ev(t01.tuyos + .2, 'whoosh'); ev(t01.si, 'tics');
+ev(t03.ini + .1, 'moneda'); ev(t03.caja + .7, 'impacto'); ev(t03.clave - .2, 'clic'); ev(t03.clave + .3, 'clic'); ev(t03.clave + .8, 'clic'); ev(t03.d2010, 'cinta'); ev(t03.otra, 'clic'); ev(t03.pero + .25, 'impacto'); ev(t03.estas - .3, 'sello');
+ev(t04.ini + .2, 'sube'); ev(t04.cuanticas, 'impacto'); ev(t04.potente - .2, 'maquina'); ev(t04.teoria, 'sello'); ev(t04.nadie + .2, 'sello'); ev(t04.cajas + .3, 'tics');
+ev(t05.ini + .1, 'cinta'); ev(t05.pista, 'clic'); ev(t05.precio, 'tics'); ev(t05.divide - .3, 'impacto'); ev(t05.final, 'pop'); ev(t05.final + .25, 'pop');
+ev(t06.mudar, 'moneda'); ev(t06.tiempo + .1, 'impacto'); ev(t06.nadie, 'tics'); ev(t06.siCong, 'clic'); ev(t06.solo + .6, 'impacto'); ev(t06.sino, 'clic'); ev(t06.compu, 'maquina'); ev(t06.tesoro - .3, 'impacto'); ev(t06.ahora + .3, 'sello'); ev(t06.nada - .2, 'sello');
+ev(t07.ini + .2, 'cinta'); ev(t07.opinion - .1, 'sello');
+if (V === 'ig') { ev(t08.ini + .2, 'clic'); ev(t08.hielo, 'pop'); ev(t08.candado, 'pop'); } else { ev(t08.ini + .2, 'clic'); ev(t08.club, 'clic'); }
+
+arrancar({
+  planos: P, fantasma, maxSub: 60,
+  fotos: { avatar: '../../herramientas/particulas/avatar.png', logo: '../../marca/logo-blanco.png' },
+  claves: ['48.000', 'millones', '2010', 'Satoshi', 'tuyos', 'afectar', 'caja', 'fuerte', 'clave', 'secreta', 'dueño', 'otra', 'pieza', 'cambiarla', 'claves',
+    'cuánticas', 'teoría', 'descubrir', 'Nadie', 'cuándo', 'primero', 'viejas', 'pista', 'vista', 'precio', 'divide', 'comunidad', 'harías', 'mudar', 'seguras', 'congelar',
+    'tiempo', 'congelan', 'regla', 'oro', 'decide', 'tesoro', 'propuesta', 'decidido', 'riesgo', 'real', 'lento', 'miedo', 'opinión', 'recomendación',
+    'Hielo', 'congelo', 'candado', 'dejo', 'congelarías', 'comentarios', 'suscribite', 'Club'],
+  etiqueta: () => null,
+  pie: ['Contenido educativo. No constituye recomendación de inversión.', 'Voz generada con IA (clon de la voz de Lean)'],
+  creditos: t => t < INI('03') ? 'Datos: Yahoo Finance (BTC-USD, 06/12/2026) · estimación: Lerner / Bitquery'
+    : t < INI('04') ? 'Foro de Bitcoin (BitcoinTalk), 14/06/2010 · recreación'
+    : t < INI('06') ? 'Estimaciones: Glassnode, Chaincode Labs, Project Eleven'
+    : t < INI('07') ? 'Propuesta: BIP-361 (borrador, nada activado)' : '',
+});
+// subtítulos (voz frase por frase): el mismo armado del Reel del 05/12 (v3b, aprobado), un trozo por idea en dos renglones
+const armaSubs = () => { const PEGA = new Set(['le', 'les', 'lo', 'ese', 'esa', 'tu', 'mis', 'muy', 'mucho', 'ya', 'eso', 'esas', 'estas']), INICIO = new Set(['con', 'que', 'y', 'pero', 'a', 'en', 'para', 'por', 'sin', 'si', 'no', 'hasta', 'al', 'unos', 'ni', 'como', 'el', 'solo']),
+    L = a => a.map(w => w[2]).join(' ').length, D = a => a[a.length - 1][1] - a[0][0];
+  const cabe = p => { const ws = p.map(w => w[2].toUpperCase()); for (let fs = 66; fs >= 46; fs -= 4) { X.font = `900 ${fs}px ${TIT}`; const esp = fs * .27; let lin = 1, ac = 0;
+    ws.forEach(w => { const an = X.measureText(w).width; if (ac + an > 700 && ac > 0) { lin++; ac = 0; } ac += an + esp; }); if (lin <= 2) return true; } return false; };
+  const fr = []; T.bloques.forEach((bl, nb) => { let f = []; bl.subs.forEach((w, i) => { f.push(w); if (/[.?!…]$/.test(w[2]) || i === bl.subs.length - 1) { f.bl = nb; fr.push(f); f = []; } }); });
+  const FIJO = new Set(), fijo = (f, j) => FIJO.has(T.bloques[f.bl].id + '|' + f[j - 1][2]);
+  const parte = (f, tsig) => { if (cabe(f) || f.length < 4) return [f];
+    for (let j = 1; j < f.length; j++) if (fijo(f, j)) { const A = f.slice(0, j), B = f.slice(j); A.bl = B.bl = f.bl; return parte(A, f[j][0]).concat(parte(B, tsig)); }
+    const dur = (x, ts) => ts - x[0][0];
+    let mej = 2, pm = -1e9; for (let j = 2; j < f.length - 1; j++) { const ant = f[j - 1][2], sig = norm(f[j][2]);
+      const p = -Math.abs(L(f.slice(0, j)) - L(f) / 2) / 3 + (/[,:]$/.test(ant) ? 14 : 0) + (INICIO.has(sig) ? 8 : 0) - ((ENLACE.has(norm(ant)) || PEGA.has(norm(ant))) && !/[,:]$/.test(ant) ? 30 : 0)
+        - (sig === 'de' || sig === 'la' ? 10 : 0) - (!cabe(f.slice(0, j)) || !cabe(f.slice(j)) ? 40 : 0)
+        - (dur(f.slice(0, j), f[j][0]) < 1.8 ? 25 : 0) - (cabe(f.slice(j)) && dur(f.slice(j), tsig) < 1.8 ? 25 : 0);
+      if (p > pm) { pm = p; mej = j; } }
+    const A = f.slice(0, mej), B = f.slice(mej); A.bl = B.bl = f.bl; return parte(A, f[mej][0]).concat(parte(B, tsig)); };
+  let o = []; fr.forEach((f, n) => { const tsig = fr[n + 1] ? fr[n + 1][0][0] : f[f.length - 1][1] + .8; for (const p of parte(f, tsig)) o.push({ p, bl: f.bl }); });
+  const MIN = 1.82;
+  const tiempos = () => { o.forEach(c => { c.a = c.p[0][0] - .04; c.fin = c.p[c.p.length - 1][1]; });
+    o.forEach((c, i) => { const sig = o[i + 1]; c.b = sig ? Math.min(sig.a, Math.max(c.fin + 1.0, c.a + MIN)) : c.fin + .8; }); };
+  const finF = w => /[.?!…]$/.test(w[w.length - 1][2]);
+  const crece = (i, cuanto, prof) => { const c = o[i], d = o[i - 1]; if (!d || cuanto <= 0) return 0;
+    const tope = c.a - (c.p[0][0] - 1.2); let hay = (d.b - d.a) - MIN; if (hay < cuanto && prof < 8) hay += crece(i - 1, cuanto - Math.max(0, hay), prof + 1);
+    const mov = Math.max(0, Math.min(cuanto, hay, tope)); if (mov > 0) { c.a -= mov; d.b = c.a; } return mov; };
+  const balancea = () => { for (let i = 1; i < o.length; i++) { const falta = MIN - (o[i].b - o[i].a); if (falta > 1e-6) crece(i, falta, 0); }
+    for (let i = 0; i < o.length - 1; i++) { const c = o[i], d = o[i + 1], falta = MIN - (c.b - c.a); if (falta <= 1e-6 || falta > .25) continue;
+      const mov = Math.min(falta, (d.b - d.a) - MIN); if (mov > 0) { c.b += mov; d.a += mov; } } };
+  const une = cruza => { for (let i = 0; i < o.length; i++) { const c = o[i]; if (c.b - c.a >= MIN - 1e-6) continue; const op = [];
+      const n = o[i + 1], pr = o[i - 1];
+      if (n && n.bl === c.bl && cabe(c.p.concat(n.p)) && (cruza || !finF(c.p))) op.push([L(c.p.concat(n.p)), i]);
+      if (pr && pr.bl === c.bl && cabe(pr.p.concat(c.p)) && (cruza || !finF(pr.p))) op.push([L(pr.p.concat(c.p)), i - 1]);
+      if (!op.length) continue; op.sort((x, y) => x[0] - y[0]); const j = op[0][1]; o[j].p = o[j].p.concat(o[j + 1].p); o.splice(j + 1, 1); return true; }
+    return false; };
+  const corre = () => { for (let i = 0; i < o.length; i++) { const c = o[i]; if (c.b - c.a >= MIN - 1e-6) continue;
+      let mejor = null;
+      for (const k of [i, i - 1]) { const A = o[k], B = o[k + 1]; if (!A || !B || A.bl !== B.bl || finF(A.p)) continue;
+        const W = A.p.concat(B.p), finB = o[k + 2] ? o[k + 2].a : W[W.length - 1][1] + .8;
+        for (let j = 1; j < W.length; j++) { const p1 = W.slice(0, j), p2 = W.slice(j); if (!cabe(p1) || !cabe(p2)) continue;
+          const d1 = W[j][0] - (k > 0 ? Math.min(A.a, W[0][0]) : W[0][0]), d2 = Math.min(finB, Math.max(W[W.length - 1][1] + 1, W[j][0] + MIN)) - W[j][0];
+          if (Math.min(d1, d2) < Math.min(c.b - c.a, MIN) + .05) continue;
+          const ant = W[j - 1][2], sig = norm(W[j][2]);
+          const pt = Math.min(d1, d2) * 10 + (/[,:]$/.test(ant) ? 12 : 0) + (INICIO.has(sig) ? 6 : 0) - ((ENLACE.has(norm(ant)) || PEGA.has(norm(ant))) && !/[,:]$/.test(ant) ? 40 : 0);
+          if (!mejor || pt > mejor.pt) mejor = { pt, k, j, W }; } }
+      if (mejor) { o[mejor.k].p = mejor.W.slice(0, mejor.j); o[mejor.k + 1].p = mejor.W.slice(mejor.j); return true; } }
+    return false; };
+  for (let vuelta = 0; vuelta < 40; vuelta++) { tiempos(); balancea(); if (!une(false)) break; }
+  for (let vuelta = 0; vuelta < 20; vuelta++) { tiempos(); balancea(); if (!corre()) break; }
+  for (let vuelta = 0; vuelta < 40; vuelta++) { tiempos(); balancea(); if (!une(true)) break; }
+  tiempos(); balancea();
+  SUBS = o;
+  window.SUBS = SUBS.map(c => ({ a: c.a, b: c.b, texto: c.p.map(s => s[2]).join(' ') })); };
+armaSubs(); window.listo = window.listo.then(r => { armaSubs(); return r; });
+// encima de todo (sobre el hud): el aviso de riesgo fijo arriba y, en el bloque 07, el rótulo de la opinión
+{ const c0 = window.cuadro; window.cuadro = t => { t = +t; c0(t); riesgo();
+  if (OPIN(t)) { X.save(); X.setTransform(1, 0, 0, 1, 0, 0); chip('OPINIÓN DE LEAN · NO ES RECOMENDACIÓN', ZC, 345, BL, 1, { fs: 26, relleno: 'rgba(3,8,15,.97)', tc: BL, id: 'op' }); X.restore(); } }; }
+</script>
+</body></html>
