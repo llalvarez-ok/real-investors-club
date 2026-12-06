@@ -492,3 +492,16 @@ vuelve en el 06 y conviene que el principiante sepa quién es); después «del s
   «más fuertes» con la /s/ final después de la EQ. Whisper sin pista y después de la cadena.
 - **`subir.md`**: sumar a la descripción la fuente de la cita (BitcoinTalk, 14/06/2010, hablaba del hash) y que las
   propuestas están en borrador.
+
+## Laura · v3c-b
+
+**APROBADO sin cambios** en `textos-voz.json` ni en `guion.md`.
+
+- «Si una parte del sistema se rompe de a poco, se cambia a tiempo por una más fuerte.»: OK. Es el caso gradual de la cita
+  (14/06/2010, «transition to a new hash in an orderly way»); el hash es una parte de Bitcoin, así que «parte del
+  sistema» es fiel y más claro que «pieza».
+- «No la pensó para las claves.»: OK, y mejor que mi versión: dice lo que la cita no cubre (habló del hash, no de las
+  firmas) y deja claro que Satoshi no resolvió la cuántica. Me quedo con esta; no hace falta la alternativa.
+- Rótulo «2010 · Satoshi · para OTRA parte · no para las claves» con el chico «hablaba del hash, no de las firmas»: OK.
+- Sigue valiendo para el render: la hoja de 2010 sin la computadora cuántica en el mismo cuadro y nada que diga «el plan
+  de Satoshi».
