@@ -16,3 +16,19 @@ historia: no se usan.
 
 Rocío (crítica de guiones, sin archivo propio) también deja su rol: puso 8 y 9 en todo el guion de BTC y oro. La revisión
 final pasa a la puerta de Valeria (`analisis/calidad/`).
+
+# Despedidos el 06/12/2026
+
+Pedido de Lean después de rechazar tres versiones seguidas del Reel de Satoshi: «busca agentes más profesionales, despedí a
+quien tengas que despedir. El trabajo está siendo cada vez peor». Sus críticas: «el video es muy confuso, una persona sin
+conocimiento no entiende nada», «empezar con 48.000 millones no tiene ningún sentido para atrapar la atención», «no es un
+video que a mí me atrapa; los que miran son novatos que tienen Bitcoin y apenas saben dónde está; la frase del inicio
+tampoco me atrapa».
+
+- `ric-reclutadora.md` (Valeria): era la última puerta y aprobó con 8 o más las tres versiones que Lean rechazó (la de 90 s
+  con hash y bloques, la «en lenguaje simple» y la corta). Midió contra su propia rúbrica y nunca contra el público real de
+  Lean; dio por bueno «un número antes del segundo 5» con una cifra que no le dice nada a un novato.
+- `ric-estratega.md` (Inés): eligió el ángulo («Satoshi pensó en el hash; hoy el problema es la firma») y el gancho de los
+  US$ 48.000 M: un tema de expertos para un público que apenas sabe dónde tiene su Bitcoin.
+- `ric-guionista.md` (Gonzalo): escribió con jerga (hash, sello, cadena honesta, firma) y después ganchos de ciencia
+  ficción («una computadora del futuro…»); nunca partió de la situación real del que mira.
