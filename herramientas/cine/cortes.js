@@ -296,7 +296,12 @@ function armarSubs(maxL = 30) {
   window.SUBS = SUBS.map(c => ({ a: c.a, b: c.b, texto: c.p.map(s => s[2]).join(' ') })); }
 let CLAVES = new Set();
 function subtitulos(t) {
-  const c = SUBS.find(c => t >= c.a && t < c.b); if (!c) return;
+  window.SUBCAJA = null; const c0 = SUBS.find(c => t >= c.a && t < c.b); if (!c0) return;
+  // una «palabra» de la voz con espacios («unos US$ 48.000 millones») que no entra en 700 px se parte en palabras (US$ queda pegado a la cifra)
+  X.font = `900 46px ${TIT}`; const c = { p: [] };
+  c0.p.forEach(s => { if (!/\s/.test(s[2]) || X.measureText(s[2].toUpperCase()).width <= 700) { c.p.push(s); return; }
+    const ps = []; s[2].split(/\s+/).forEach(w => { if (ps.length && /^(US\$|U\$S|\$|€|≈)$/i.test(ps[ps.length - 1])) ps[ps.length - 1] += ' ' + w; else ps.push(w); });
+    const tot = ps.reduce((a, w) => a + w.length, 0); let ac = 0; ps.forEach(w => { const a = s[0] + (s[1] - s[0]) * ac / tot; ac += w.length; c.p.push([a, s[0] + (s[1] - s[0]) * ac / tot, w]); }); });
   // dos renglones como máximo: si no entra, baja el tamaño
   let fs = 66, ws, an, lin, esp;
   for (; fs >= 46; fs -= 4) { X.font = `900 ${fs}px ${TIT}`; esp = fs * .27; ws = c.p.map(s => s[2].toUpperCase()); an = ws.map(w => X.measureText(w).width);
@@ -305,6 +310,9 @@ function subtitulos(t) {
   const y0 = lin.length > 1 ? 1286 : 1318;
   X.save(); const g = X.createLinearGradient(0, y0 - 70, 0, y0 + 70 + (lin.length - 1) * 78); g.addColorStop(0, 'rgba(3,8,15,0)'); g.addColorStop(.3, 'rgba(3,8,15,.55)'); g.addColorStop(.7, 'rgba(3,8,15,.55)'); g.addColorStop(1, 'rgba(3,8,15,0)');
   X.fillStyle = g; X.fillRect(0, y0 - 70, 1080, 140 + (lin.length - 1) * 78); X.restore();
+  const caja = { texto: c.p.map(s => s[2]).join(' '), x0: 1e9, x1: -1e9, y0: y0 - fs * .6, y1: y0 + (lin.length - 1) * fs * 1.16 + fs * .6 };
+  lin.forEach(ln => { const tot = ln.reduce((p, i) => p + an[i] + esp, -esp); caja.x0 = Math.min(caja.x0, ZC - tot / 2); caja.x1 = Math.max(caja.x1, ZC + tot / 2); });
+  window.SUBCAJA = caja;
   lin.forEach((ln, li) => { const tot = ln.reduce((p, i) => p + an[i] + esp, -esp); let x = ZC - tot / 2;
     ln.forEach(i => { const s = c.p[i], dicha = t >= s[0] - .03, ahora = dicha && t < s[1] + .05, clave = norm(s[2]).split(' ').some(p => CLAVES.has(p)) || CLAVES.has(norm(s[2]));
       X.save(); X.textAlign = 'left'; X.textBaseline = 'middle'; X.font = `900 ${fs}px ${TIT}`; X.shadowColor = 'rgba(0,0,0,.9)'; X.shadowBlur = 16; X.shadowOffsetY = 4;

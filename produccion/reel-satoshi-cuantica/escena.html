@@ -382,6 +382,9 @@ const ESTIM = (s, y, a = 1) => chip(s, ZC, y, BL, a, { fs: 24, relleno: 'rgba(3,
 const CHICO0 = y => { ESTIM('≈ 1.100.000 BTC · ESTIMADO', y); ESTIM('a US$ 43.651 (06/12)', y + 46); };
 const C27 = (y, a = 1) => { ESTIM('Entre 2 y 7 M BTC en cajas así,', y, a); ESTIM('según cómo se cuente (estimaciones)', y + 46, a); };
 
+// franja oscura detrás de los subtítulos y los avisos (y 1240–1540) cuando el objeto llega hasta abajo
+const piso = (a = .86) => { X.save(); const g = X.createLinearGradient(0, 1180, 0, 1300); g.addColorStop(0, 'rgba(3,8,15,0)'); g.addColorStop(1, `rgba(3,8,15,${a})`);
+  X.fillStyle = g; X.fillRect(-200, 1180, 1480, 120); X.fillStyle = `rgba(3,8,15,${a})`; X.fillRect(-200, 1300, 1480, 400); X.restore(); };
 const P = [
   // ── 01 · cuadro 0 (ya armado, sin fundido): el cofre empolvado, el haz que roza el candado sin abrirlo y la plata
   plano(0, 'gancho', (t, k, q) => {
@@ -399,6 +402,7 @@ const P = [
     boveda(t, 1500, 380, ORO, .8);
     cofre(470, 1170, 1.75, { t });
     X.save(); X.globalAlpha = .6; for (let i = 0; i < 26; i++) { const y = ((azar(i, 1) * 900 + t * (20 + azar(i, 2) * 30)) % 900) + 600; X.fillStyle = 'rgba(215,205,185,.8)'; X.fillRect(150 + azar(i, 3) * 720, y, 3, 3); } X.restore();
+    piso();
     numero('2010', ZC, 495, 170, BL, 1, { mezcla: false });
     titulo([[['CASI NADIE ', BL], ['LO TOCA', ORO]]], 385, 70, 1);
     CHICO0(590);
@@ -543,6 +547,7 @@ const P = [
     boveda(t, 1300, 505, ORO, .8);
     const pos = [[260, 1180, .48], [505, 1180, .48], [750, 1180, .48], [380, 900, .48], [630, 900, .48], [505, 620, .48]];
     pos.forEach(([x, y, s], i) => { const tb = i === 3 ? 6 * Math.sin(t * 40) * ramp(t, t04.cajas + .3, .3) : 0; cajaFuerte(x + tb, y, s, { t: t + i, oxido: i === 3 ? .8 : 0, dial: i * .7 }); });
+    piso(.7);
     titulo([[['¿CUÁLES ', BL], ['PRIMERO?', ORO]]], 400, 96, 1);
   }, { giro: 1 }),
 
