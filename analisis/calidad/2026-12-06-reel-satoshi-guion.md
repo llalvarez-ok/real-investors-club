@@ -378,3 +378,22 @@ Bítcoin» de la voz y dejarlo en pantalla. Nunca un matiz de Laura ni las pausa
   rótulo: en presente se lee como un riesgo de hoy, y hoy esa máquina no existe. En condicional dice lo mismo que la voz.
   Debajo, «en teoría · algunas billeteras»: OK.
 - Salió el 06 («nada está decidido»): no deja nada falso.
+
+## Laura · v3c
+
+**APROBADO con un cambio de voz** (bloque 06 nuevo; 04 fuera y 02 «mucho más potente»: OK, no tocan nada de cumplimiento).
+
+- **06, frase 1** «Pero Satóshi ya había dejado una idea en dos mil diez: si una pieza se rompe de a poco, se cambia a
+  tiempo por una más fuerte.»: OK, fiel. Es el caso gradual de la cita (BitcoinTalk, 14/06/2010: «If the hash breakdown
+  came gradually, we could transition to a new hash in an orderly way»), en condicional y sin decir que habló de cuántica.
+- **06, frase 2** «…es lo que hoy se discute: claves nuevas, antes de que exista esa máquina.» → **«La pensó para otra
+  pieza, pero es lo que hoy se discute: pasar a claves nuevas, más fuertes, antes de que exista esa máquina.»** «Claves
+  nuevas» solas se oyen como «cambiá tu clave» (otra del mismo tipo, que no protege de nada); lo que priorizan los 9
+  desarrolladores del 03/12 son firmas poscuánticas, o sea claves de un tipo más fuerte. «Se discute» ya deja claro que no
+  hay nada aprobado ni fecha (borradores para fines de enero de 2027): no hace falta decirlo en la voz.
+- **«De golpe»: no hace falta.** La frase dice «si… de a poco», así que no presenta el caso gradual como el plan entero.
+  Si Gonzalo o Lean lo quieren sumar, solo así: «Y si se rompía de golpe, acordar cuál era la cadena buena y seguir desde
+  ahí.» Nunca «congelar»: Satoshi fijaba la cadena honesta, no monedas (congelar es BIP-361, otro debate).
+- **Pantalla del 06:** la hoja del foro de 2010 sin computadora cuántica en el mismo cuadro y con el rótulo de que era
+  otra pieza («2010 · Satoshi · para OTRA pieza»). Si el render pone «el plan de Satoshi contra la cuántica», rechazo.
+- Voz: «pasar» y «más fuertes» no arrancan con /k/ ni suman voseo agudo; +3 palabras, revisar el largo de IG.
