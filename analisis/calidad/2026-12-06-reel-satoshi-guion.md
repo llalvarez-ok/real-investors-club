@@ -225,3 +225,16 @@ lenta que 2,8, se acorta primero «Al final, te pregunto qué harías vos.» →
 Lean elige A o B; voz frase por frase con whisper sin pista después de la EQ; «Imaginá» en arranque de frase y «Dejalo» /
 «suscribite» con 3 semillas mínimo y acento verificado; «mudar» / «mude» verificados (que no salga «mudo»); vigencia del
 precio (±10 % de 43.651 → recalcular el 01-1); al video, la puerta completa con cuadros 0, 1 y 3 y comparación a ciegas.
+
+## Laura · v2b
+
+**APROBADO sin cambios** en las dos frases nuevas de Valeria.
+
+1. **06 · «Si las congelan, para muchos se rompe la regla de oro: solo el dueño decide sobre sus monedas.»** OK. Describe
+   bien el principio (nadie más que el dueño puede mover sus monedas) y arregla el dilema que se daba vuelta. «Para muchos»
+   sigue: es una postura del debate (Adam Back y otros), no un hecho.
+2. **07 · opinión A: «Para mí, si esas monedas se mueven algún día, van a mover el precio más que cualquier rumor.»** OK,
+   no es predicción de precio en el sentido de cumplimiento: no da dirección (sube o baja), ni nivel, ni plazo, ni una
+   acción a tomar; es condicional («si… algún día»), va en primera persona y la sigue «Es mi opinión, no una
+   recomendación». Condición: en pantalla no puede ir junto a una flecha, un color de subida o bajada ni un precio
+   objetivo; si Renata pone gráfico ahí, neutro.
