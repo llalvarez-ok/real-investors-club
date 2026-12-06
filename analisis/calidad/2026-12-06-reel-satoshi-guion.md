@@ -257,3 +257,109 @@ precio (±10 % de 43.651 → recalcular el 01-1); al video, la puerta completa c
 con el aviso, el riesgo y la voz con IA. 4 OK (clon: contenido sintético marcado en pantalla y en la plataforma). 5 OK
 (app de Bitcoin genérica, sin marca). 6 OK (todo vector, sin fotos ni logos; computadora cuántica sin marca; cofre sin
 cara). 7 OK (de los Reels ajenos queda solo el tema). 8 OK.
+
+## Valeria · v3
+
+**La vara de Lean para esta pasada:** alguien que nunca leyó nada de Bitcoin lo entiende a la primera escucha y no se va
+en los primeros 3 s. **Mi error en la v2, dicho claro:** aprobé un gancho con «48.000 millones» porque cumplía «número
+antes del segundo 5». Ese criterio estaba mal aplicado: un número que el que mira no siente como suyo no retiene. Desde
+hoy, C3 se cumple solo si el número le dice algo a un principiante; si no, manda C2 (que le hable a él).
+
+### Veredicto: **APROBADO CON CAMBIOS** (v3b, aplicados en `textos-voz.json` y en la tabla de `guion.md`)
+
+Condición: Laura mira **tres frases marcadas** (abajo) antes de generar la voz. Si las aprueba, pasa a producción sin
+volver a mí; el video vuelve a mi puerta completa (cuadros 0, 1 y 3, whisper sin pista después de la EQ, medidor y
+comparación a ciegas).
+
+La v3 de Gonzalo tenía bien la decisión grande (una idea, sin jerga, sin los 48.000 M) y Laura la dejó correcta. **Así
+como estaba no pasaba**, por tres razones:
+
+1. **Gancho.** «Una computadora del futuro podría abrir algunas billeteras de Bítcoin de hace más de quince años.» Leído
+   en voz alta, en los primeros 3 s se oye «Una computadora del futuro podría abrir algunas billeteras»: suena a
+   ciencia ficción, y el final («de hace más de quince años») le dice al que mira «esto no es tuyo». Lo que le habla a él
+   («¿Y la tuya?») llegaba a los 5,4 s, cuando ya se fue. Y el cuadro 0 era una billetera de cuero de 2009: un objeto
+   que no es suyo, de una época que no conoce.
+2. **Largo.** Con las pausas reales (0,25 coma, 0,32 punto, 0,45 pregunta, 0,42 entre bloques) a 2,8 palabras/s daba
+   **IG 60,7 s y YT 59,3 s** (147 y 143 palabras), no 48. Gonzalo contó las pausas entre bloques pero no las comas, las
+   preguntas ni los puntos dentro del bloque.
+3. **Más de una idea.** El bloque 06 («Ya se discute cómo protegerlas: nada está decidido.») abre otro tema (las
+   propuestas) que no se paga, y «cerca de un miyón de monedas» es un número que un principiante no traduce a nada: son
+   los 48.000 M de la v2 con otra unidad.
+
+### Notas
+
+| # | Criterio | v3 | v3b | Por qué |
+|---|---|---|---|---|
+| C1 | Cuadro 0 sin sonido (plan) | 6 | 8 | v3: billetera de cuero de 2009 + «PODRÍA ABRIR ESTA BILLETERA»: no es del que mira. v3b: **su celular**, con una app genérica, un candado sobre el saldo y un haz que lo roza; «¿TU BITCOIN SE PUEDE ABRIR?». Legible en 0,5 s sin sonido y lo que está en juego es suyo. Techo: sin Lean a cámara, se decide con el render. |
+| C2 | Primera frase / que le hable a quien mira | 5 | 8 | v3: 16 palabras, «del futuro» y «quince años» lo alejan. v3b: «Algunas billeteras de Bítcoin se podrían abrir descubriendo su clave secreta.» (11 palabras, 3,9 s): amenaza concreta (abrir, clave) sin ciencia ficción; «¿Y la tuya?» a los 4,4 s (antes 5,4) y en pantalla desde el cuadro 0. No llega a 9 porque el «vos» de la voz cae después del segundo 3. |
+| C3 | Número antes del 5 | 6 | sin número, no aplica | No hay número que le sirva a un principiante en este tema: no lo inventamos. Lo reemplaza la pregunta personal. |
+| C4 | Persona | 7 | 7 | Sin toma de Lean. No bloquea el guion (igual que en v1b y v2); sí el techo del video. |
+| C7 | Una idea e intrigas | 7 | 8 | v3b, una sola idea: *algunas billeteras se podrían abrir; la tuya, hoy, así no.* Abre «¿Y la tuya?» (4,4 s) → paga «nadie puede abrir la tuya así» (28–32 s); «se abrirían primero…» (12 s) abre cuáles y lo paga la fila (12–27 s). Sale el 06 (otra idea). |
+| — | Claridad a la primera escucha | 7 | 8 | «La llaman cuántica» suponía que ya se habló de una computadora cuántica: ahora se dice entera en la misma frase que la explica. «Primero, las que…» no decía primero en qué: ahora «Se abrirían primero las que…». «Dirección» sigue siendo la palabra floja (ver riesgos). «Pista de su clave a la vista» se entiende como idea (hay algo visible que ayuda a descubrir la clave) con el papelito «PISTA» en pantalla; no le pido más. |
+| C11 | Cierre y voto | 8 | 8 | IG: un solo pedido, sobre uno mismo, con dos emojis; siembra 🔒 🐢 a los ~33 s (67 %), pasada del 60 %: se acepta porque el voto se entiende solo. Sale «¿A vos te preocupa?» en IG: «si te preocupa» ya es la pregunta. YT: pregunta + suscripción. |
+| Rúbrica 6 | Largo | 5 | 8 | IG **49,2 s** y YT **49,6 s** con las pausas reales (120 palabras cada una). Margen chico: ver abajo qué se corta si la voz sale lenta. |
+| Voz | Reglas | 8 | 8 | Voseo; «Bítcoin», «Satóshi»; sin números ni siglas (el «miyón» salió de la voz); ninguna frase arranca con /k/ (revisado por script: Algunas, ¿Y, En, Se, Las, Y, Hoy, Nadie, Para, Es, Dejame, ¿A, Dejalo); ningún verbo de voseo agudo en medio de frase («Dejame», «Dejalo», «suscribite» son graves o esdrújulas y van al arranque o al final). |
+| C12 | Cumplimiento | 8 | 8 | Siguen los 6 cambios de Laura (lista abajo). Tres frases para que las mire. |
+
+### Cambios (frase por frase)
+
+1. **01 · gancho.** «Una computadora del futuro podría abrir algunas billeteras de Bítcoin de hace más de quince años.» →
+   «Algunas billeteras de Bítcoin se podrían abrir descubriendo su clave secreta.» **[Laura]** Es la misma afirmación que
+   estaba en el 02 («En teoría, podría descubrir algunas claves secretas»), con «algunas» y «podrían». Sale «más de quince
+   años»: la antigüedad pasa al 03 («Las más viejas»).
+2. **02.** «La llaman cuántica: muchísimo más potente que las de hoy.» + «En teoría, podría descubrir algunas claves
+   secretas.» → «En teoría, lo haría una computadora cuántica: muchísimo más potente que las de hoy.» **[Laura]**
+   «En teoría» y el condicional siguen.
+3. **03.** «Primero, las que tienen una pista de su clave a la vista.» → «Se abrirían primero las que tienen a la vista una
+   pista de su clave.» **[Laura]** «Tienen» (cambio 2 de Laura) sigue; el orden nuevo es para que «primero» se entienda.
+4. **03.** «…Satóshi, el creador de Bítcoin: se estima que cerca de un miyón de monedas.» → «…Satóshi, el creador de
+   Bítcoin.» El número sale de la voz (no se entendía y era la segunda idea); queda chico en pantalla con «se estima» y la
+   fuente. «Se atribuyen» (cambio 3 de Laura) sigue.
+5. **06 fuera** («Ya se discute cómo protegerlas: nada está decidido.»). Otra idea, sin pago, 3,5 s. Al salir la
+   afirmación sale con su matiz; no queda nada sin matizar.
+6. **08ig.** Sale «¿A vos te preocupa?»; queda «Dejame un candado si te preocupa, o una tortuga si para vos hay tiempo.»
+   (con «para vos», cambio 6 de Laura).
+7. **Pantalla** (`guion.md`): cuadro 0 con el celular del que mira y «¿TU BITCOIN SE PUEDE ABRIR?» **[Laura: es una
+   pregunta, no una afirmación, con «en teoría · algunas billeteras» debajo]**; la billetera de 2009 pasa al 03 («Las más
+   viejas»); siembra 🔒 🐢 al 05; en el 07, sin flechas, colores de subida o bajada ni precios (condición de Laura v2b).
+
+**Matices de Laura v3, uno por uno:** 1 «algunas» (ahora en el 01, con «podrían») · 2 «tienen» · 3 «se atribuyen» (y
+«de monedas» + «se estima» pasan a la pantalla junto con el número) · 4 «para recibir y enviar» · 5 «Hoy esa máquina
+todavía no existe: nadie puede abrir la tuya así» · 6 «para vos». Además siguen «en teoría», «Nadie sabe si va a existir,
+ni cuándo» y la opinión rotulada y dicha.
+
+### Guion final v3b
+
+| Bloque | IG | YT |
+|---|---|---|
+| 01 | Algunas billeteras de Bítcoin se podrían abrir descubriendo su clave secreta. ¿Y la tuya? | igual |
+| 02 | En teoría, lo haría una computadora cuántica: muchísimo más potente que las de hoy. | igual |
+| 03 | Se abrirían primero las que tienen a la vista una pista de su clave. Las más viejas, como las que se atribuyen a Satóshi, el creador de Bítcoin. | igual |
+| 04 | Y las que usan la misma dirección para recibir y enviar. | igual |
+| 05 | Hoy esa máquina todavía no existe: nadie puede abrir la tuya así. Nadie sabe si va a existir, ni cuándo. | igual |
+| 07 | Para mí, el riesgo es real, pero avanza más lento que el miedo. Es mi opinión, no una recomendación. | igual |
+| 08 | Dejame un candado si te preocupa, o una tortuga si para vos hay tiempo. | ¿A vos te preocupa? Dejalo en los comentarios, y suscribite a Real Investors Club. |
+
+### Duración estimada (pausas reales, 2,8 palabras/s)
+
+| Versión | Palabras | Voz | Pausas | Total |
+|---|---|---|---|---|
+| v3 de Gonzalo, IG | 147 | 52,5 s | 8,2 s | **60,7 s** |
+| v3 de Gonzalo, YT | 143 | 51,1 s | 8,2 s | **59,3 s** |
+| v3b, IG | 120 | 42,9 s | 6,3 s | **49,2 s** |
+| v3b, YT | 120 | 42,9 s | 6,8 s | **49,6 s** |
+
+Si la voz sale más lenta que 2,8 y el IG pasa de 50 s: primero «muchísimo» → «mucho»; después, sacar «el creador de
+Bítcoin» de la voz y dejarlo en pantalla. Nunca un matiz de Laura ni las pausas.
+
+### Riesgos que quedan (para la puerta del video)
+
+- **«Dirección».** Es la palabra que un principiante puede oír como «dirección de una casa». La sostiene la pantalla
+  («dirección = el código para recibir», el código que se repite en el celular). Si en la hoja de contacto ese rótulo no
+  se lee en 1,5 s, rechazo.
+- **Cuadro 0.** Si el render muestra una computadora, un laboratorio o algo «del futuro» en el cuadro 0, rechazo: tiene
+  que ser el celular del que mira.
+- **Voz.** Frase por frase con `clon_frases.py`, 3 semillas mínimo; ojo con «¿Y la tuya?» (pregunta corta: que suba al
+  final), «Satóshi» y «Bítcoin» con acento en la primera, «descubriendo» entero y la /s/ final de «clave secreta»
+  después de la EQ. Whisper sin pista y después de la cadena. Referencia nueva de Lean (el clon sonaba raro).
+- **`subir.md`** sigue con los textos de la v2 (48.000 M): rehacerlo para la v3b antes de mostrar nada.
