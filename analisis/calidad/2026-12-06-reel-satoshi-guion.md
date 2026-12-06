@@ -238,3 +238,22 @@ precio (±10 % de 43.651 → recalcular el 01-1); al video, la puerta completa c
    acción a tomar; es condicional («si… algún día»), va en primera persona y la sigue «Es mi opinión, no una
    recomendación». Condición: en pantalla no puede ir junto a una flecha, un color de subida o bajada ni un precio
    objetivo; si Renata pone gráfico ahí, neutro.
+
+## Laura · v3
+
+**APROBADO con 6 cambios mínimos**, ya hechos en `textos-voz.json` y en la tabla de `guion.md` (≈ +11 palabras, ≈ +4 s).
+
+| # | Bloque | Antes | Ahora | Por qué |
+|---|---|---|---|---|
+| 1 | 01 | «podría abrir billeteras de Bítcoin de hace más de quince años» | «podría abrir **algunas** billeteras…» | No todas las de 2009-2010 tienen la clave a la vista; sin «algunas» se entiende «todas las viejas». |
+| 2 | 03 | «las que **dejaron** una pista de su clave a la vista» | «las que **tienen** una pista…» | En las viejas la pista (clave pública) quedó a la vista por el formato de esa época, no por descuido del dueño. Pantalla: el papelito dice «PISTA», no «media clave» (la pista no es la mitad de la clave). |
+| 3 | 03 | «como las de Satóshi… cerca de un miyón» | «como las que **se atribuyen** a Satóshi… cerca de un miyón **de monedas**» | El millón es del patrón Patoshi (Lerner): no está probado que sean de Satoshi. Y «un millón» solo se entendía como un millón de billeteras. Rótulo «ATRIBUIDAS A SATOSHI». |
+| 4 | 04 | «las que usan siempre la misma dirección» | «las que usan la misma dirección **para recibir y enviar**» | Solo queda la pista a la vista cuando se envía desde esa dirección y vuelve a quedar plata ahí (Glassnode, «operativa»). Recibir siempre en la misma no alcanza. |
+| 5 | 05 | «Hoy, tus monedas no corren peligro: esa máquina todavía no existe.» | «Hoy esa máquina todavía no existe: nadie puede abrir la tuya así.» | Demasiado fuerte: tus monedas pueden correr otros peligros (estafas, exchange, claves perdidas) y el aviso del 02/12 habla de criptografía más débil. Lo verificable es que la máquina no existe y que no se conocen ataques; «así» lo limita a este método. Pantalla: «HOY · ESA MÁQUINA TODAVÍA NO EXISTE», chico «no se conoce una computadora así». |
+| 6 | 08ig | «o una tortuga si hay tiempo» | «o una tortuga si **para vos** hay tiempo» | «Si hay tiempo» se oye como «si tenés tiempo». Sin verbo agudo de voseo en el medio. El voto es una opinión sobre el riesgo, no una predicción de precio: OK. |
+
+**Los 8 puntos:** 1 OK (sin compra/venta ni promesas; opinión rotulada en el 07 y en pantalla). 2 OK (no hay «señales»).
+3 OK en pantalla todo el video; **`subir.md` sigue con los textos de la v2** (48.000 M, plan de 2010): rehacerlo para la v3
+con el aviso, el riesgo y la voz con IA. 4 OK (clon: contenido sintético marcado en pantalla y en la plataforma). 5 OK
+(app de Bitcoin genérica, sin marca). 6 OK (todo vector, sin fotos ni logos; computadora cuántica sin marca; cofre sin
+cara). 7 OK (de los Reels ajenos queda solo el tema). 8 OK.

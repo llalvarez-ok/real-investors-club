@@ -1,4 +1,86 @@
-# Reel/Short «El tesoro de Satoshi y la cuántica» · guion v2 (06/12/2026)
+# Reel/Short «El tesoro de Satoshi y la cuántica» · guion v3 (06/12/2026)
+
+## v3 · corta, una sola idea
+
+**Por qué hay una v3.** Lean rechazó la v2: «el video es muy confuso. Una persona sin conocimiento no entiende nada. El
+video empieza con la frase 48.000 millones de dólares… eso no tiene ningún sentido para atrapar la atención de alguien».
+Además tenía demasiadas ideas en 90 s. Lean eligió rehacerla corta.
+
+**La idea, una sola:** *una computadora del futuro podría abrir las billeteras de Bitcoin más viejas, y la tuya hoy no
+corre peligro.* Lo que sobraba se fue: el plan de Satoshi de 2010, la caja fuerte como metáfora larga, la propuesta de
+congelar, el dilema y los 48.000 M. Satoshi queda en una sola frase, como intriga.
+
+- **Autor:** Gonzalo. Datos solo de `analisis/2026-12-06-satoshi-cuantica-datos.md` (Paula). Pendiente: Laura y Valeria.
+- **Voz:** clon de Lean, frase por frase (`clon_frases.py`), voseo, una frase por línea en `textos-voz.json`
+  (v2 en `textos-voz-v2.json` y `textos-voz-opinion-b-v2.json`). En la voz: «Bítcoin», «Satóshi», «miyón», números en
+  palabras, sin siglas. En pantalla y subtítulos: «Bitcoin», «Satoshi», «millón». Ninguna frase arranca con /k/
+  (revisado por script). Ningún voseo agudo en el medio de una frase («Dejame», «Dejalo» y «suscribite» son graves o
+  esdrújulas). `revisar_guion.revisar_texto` solo marca el voseo, que en Reels va.
+- **Largo:** IG **135 palabras ≈ 48 s**, YT **133 ≈ 47,5 s** a 2,8 palabras/s, sin contar las pausas entre bloques
+  (≈ 0,4 s × 7 → IG ≈ 51 s y YT ≈ 50 s en la mezcla: si Valeria lo quiere bajo 50, se acortan las pausas, no los matices).
+- **Sin jerga:** nada de hash, bloque, firma, clave pública, BIP ni direcciones técnicas. «Cuántica» se explica en la
+  misma frase: «muchísimo más potente que las de hoy». «Dirección» se usa porque es la palabra que ve cualquiera que
+  recibió Bitcoin en su app; en pantalla se aclara «el código para recibir».
+- **Matices de Laura que se mantienen:** «podría» y «en teoría» (02), «se estima» (03), «hoy esa máquina todavía no
+  existe: nadie puede abrir la tuya así» (05), «nadie sabe si va a existir, ni cuándo» (05), «nada está decidido» (06), opinión rotulada (07).
+- **Avisos fijos todo el video** (abajo, zona segura): «Contenido educativo. No constituye recomendación de inversión.» ·
+  «Invertir en cripto implica riesgo de perder capital.» · «Voz generada con IA (clon de la voz de Lean)».
+- **Vigencia:** no hay precios ni «esta semana»: el texto vale el día que salga. El único número (≈ 1 millón de Satoshi)
+  es una estimación estable.
+
+| s | Bloque | Voz (texto para el clon) | Pantalla |
+|---|---|---|---|
+| 0–5,4 | 01 | Una computadora del futuro podría abrir algunas billeteras de Bítcoin de hace más de quince años. | Cuadro 0: una billetera de Bitcoin de 2009 en vector con volumen (cuero gastado, polvo, «2009» grabado) y un haz frío que empieza a abrir su cierre. Grande, 5 palabras: «PODRÍA ABRIR ESTA BILLETERA». Chico: «en teoría · computadora del futuro». Contador que corre de «2026» a «+15 AÑOS» sobre la billetera. |
+| 5,4–6,4 | 01 | ¿Y la tuya? | Corte: la mano del que mira con su celular y una app de Bitcoin genérica (sin marca), el haz gira hacia ella. «¿Y LA TUYA?» en dorado, grande. |
+| 6,4–10 | 02 | La llaman cuántica: muchísimo más potente que las de hoy. | La computadora cuántica dorada en vector (sin logos) baja al cuadro; al lado, una laptop común que se achica. «COMPUTADORA CUÁNTICA = muchísimo más potente que las de hoy». |
+| 10–12,5 | 02 | En teoría, podría descubrir algunas claves secretas. | Un candado con teclado: los números de la clave se van iluminando uno por uno. Sello «EN TEORÍA». |
+| 12,5–16,8 | 03 | Primero, las que tienen una pista de su clave a la vista. | Fila de billeteras; la primera tiene un papelito que dice «PISTA» asomando (no media clave: la pista no es la clave). «1.º · LAS QUE TIENEN UNA PISTA A LA VISTA». |
+| 16,8–23,2 | 03 | Las más viejas, como las que se atribuyen a Satóshi, el creador de Bítcoin: se estima que cerca de un miyón de monedas. | Un cofre viejo con polvo (vector), sin cara de nadie; la pila de monedas sube con un contador «≈ 1.000.000 BTC». Rótulo «ATRIBUIDAS A SATOSHI · creador de Bitcoin» y chico «SE ESTIMA · 0,9 a 1,17 M (patrón Patoshi, Lerner; Bitquery)». |
+| 23,2–26,1 | 04 | Y las que usan la misma dirección para recibir y enviar. | Vuelve el celular del que mira: el mismo código para recibir se repite y, al enviar desde él, aparece el papelito de pista. «2.º · LAS QUE USAN LA MISMA DIRECCIÓN PARA RECIBIR Y ENVIAR» y chico «dirección = el código para recibir». |
+| 26,1–30 | 05 | Hoy esa máquina todavía no existe: nadie puede abrir la tuya así. | El haz se apaga; la billetera del que mira queda cerrada con un ✓ verde. «HOY · ESA MÁQUINA TODAVÍA NO EXISTE». Chico: «no se conoce una computadora así (Google Quantum AI, 2026)». |
+| 30–32,9 | 05 | Nadie sabe si va a existir, ni cuándo. | Calendario 3D que pasa hojas y se queda en «¿?». Sello «NADIE SABE SI VA A EXISTIR · NI CUÁNDO». Ningún año. |
+| 32,9–36,1 | 06 | Ya se discute cómo protegerlas: nada está decidido. | Mesa con dos hojas «PROPUESTA · BORRADOR» y un escudo a medio armar sobre las billeteras viejas. «SE DISCUTE CÓMO PROTEGERLAS · NADA DECIDIDO». Asoman chiquitos 🔒 y 🐢 (siembra del voto, ~67 % del texto). |
+| 36,1–40,7 | 07 | Para mí, el riesgo es real, pero avanza más lento que el miedo. | Rótulo fijo «Opinión de Lean · no es recomendación». Carrera: una tortuga (el riesgo) y una ola roja (el miedo) que la pasa. Texto tal cual se dice. |
+| 40,7–42,9 | 07 | Es mi opinión, no una recomendación. | «Es mi opinión, no una recomendación.» |
+| 42,9–44,3 | 08ig | ¿A vos te preocupa? | Vuelve la billetera del cuadro 0 con el celular del que mira al lado: «¿A VOS TE PREOCUPA?» |
+| 44,3–48,2 | 08ig | Dejame un candado si te preocupa, o una tortuga si para vos hay tiempo. | Dos botones grandes: «🔒 me preocupa» · «🐢 hay tiempo». Tarjeta de Instagram. |
+| 42,9–44,3 | 08yt | ¿A vos te preocupa? | Igual que IG. |
+| 44,3–47,5 | 08yt | Dejalo en los comentarios, y suscribite a Real Investors Club. | «Dejalo en los comentarios» · tarjeta del canal con el logo oficial. |
+
+**Intrigas (abre → paga):** «¿Y la tuya?» (5 s) → «nadie puede abrir la tuya así» (26–30 s), con una segunda pregunta en
+el medio: «¿cuáles se abrirían?» (12,5 s) → la fila de las dos clases de billeteras (12,5–26 s). Satoshi (17 s) es la
+intriga del medio. Ningún tramo de más de 6 s sin un golpe nuevo.
+
+**Fuentes** (en pantalla al cierre y en la descripción): Lerner y Bitquery (estimación de las monedas de Satoshi);
+Glassnode y Chaincode Labs (billeteras con la clave a la vista: las viejas y las que repiten dirección); Google Quantum AI
+(2026, secundarias: no existe hoy una máquina capaz); BIP-360 y BIP-361 en borrador y declaración de nueve
+desarrolladores del 03/12/2026 (se discute cómo proteger, sin fecha de activación).
+
+### Autocrítica de Gonzalo (leídos en voz alta los primeros 3 s; las notas las pone Valeria)
+
+Primeros 3 s, en voz alta: «Una computadora del futuro podría abrir billeteras de Bítcoin…». Se dice de una
+respiración; la pregunta «¿Y la tuya?» cae a los 5,4 s.
+
+- **C2 · Primera frase.** «Una computadora del futuro podría abrir billeteras de Bítcoin»: en las primeras 8 palabras hay
+  una amenaza (abrir) sobre algo que el que mira tiene o quiere tener (billeteras de Bitcoin), sin sigla ni contexto previo.
+  La plata propia entra explícita en «¿Y la tuya?». Riesgo: «computadora del futuro» suena a ciencia ficción si la imagen
+  no muestra la billetera abriéndose desde el cuadro 0.
+- **C3 · Número grande antes del segundo 5.** Línea: «…de hace más de quince años.» La primera cifra («quince») llega
+  ≈ 4,5 s, dentro del plazo, pero no es un número grande: es una edad. Es a propósito (Lean rechazó abrir con los 48.000 M).
+  El número grande («cerca de un miyón») llega a los ≈ 20 s. En pantalla, el contador «+15 AÑOS» está desde el cuadro 0.
+- **C7 · Progresión.** Golpes: la billetera vieja se abre (0 s) → el haz gira a la tuya (5 s) → aparece la máquina (6 s) →
+  la clave se ilumina (10 s) → la fila de las primeras (12,5 s) → el cofre de Satoshi (17 s) → tu celular con la misma
+  dirección (23 s) → el haz se apaga y tu billetera queda a salvo (26 s) → el calendario sin fecha (30 s) → el escudo a
+  medio armar (33 s) → la tortuga y el miedo (36 s) → el voto (43 s). Cada 2,5 a 6,4 s cambia lo que está en juego; el
+  tramo más largo es el de Satoshi (6,4 s), que lleva el contador como movimiento.
+- **C11 · Cierre.** Línea IG: «¿A vos te preocupa? Dejame un candado si te preocupa, o una tortuga si hay tiempo.» Es una
+  pregunta sobre uno mismo, con un emoji, sin predicción pública. YT: «Dejalo en los comentarios, y suscribite a Real
+  Investors Club.» La siembra (🔒 y 🐢 en pantalla) llega a los 33 s, el ~67 % del texto: no cumple el «antes del 60 %» en
+  la voz; no la dije para no sumar palabras ni ideas. Si Valeria la exige, va en el bloque 05 sin voz, solo en pantalla.
+
+---
+
+# Historial: guion v2 (reemplazado por la v3)
 
 v2 en lenguaje simple (Lean: «hay un idioma que la gente no entiende»): una sola metáfora, **cada Bitcoin es una caja
 fuerte que se abre con una clave secreta**. Sin hash, bloques, cadena, firma ni llave pública. Revisado por Laura
