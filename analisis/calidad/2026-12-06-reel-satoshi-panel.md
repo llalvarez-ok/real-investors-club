@@ -247,3 +247,112 @@ Tiempo: se sacan «Y hay algo que pocos saben» y «La pensó para otra parte…
 Con los cambios, el panel estima: 5 de 6 al segundo 3 (6 si la computadora en el cuadro 0 frena a Matías), Diego y Mica llegan al final, y los cinco lo cuentan igual: **«Bitcoin bajó por miedo a una computadora, pero no le robó a nadie, y si hace falta le cambian los candados.»** Hay que volver a pasarlo con la mezcla real.
 
 Para la voz: «¿El motivo?» y «¿Te asustaste esta semana?» son preguntas (el clon no siempre las entona); «Es un cambio…» y «Y esto…» no arrancan con /k/; «cambiarle», «candados» y «contraseña» van en el medio de la frase.
+
+---
+
+# Guion v4b
+
+Pieza: `produccion/reel-satoshi-cuantica/guion.md`, sección «v4b» (voz en `textos-voz.json`, pantalla y segundos del guion). Mismo panel, sin leer el «Por qué», las notas para cumplimiento ni las de la voz. Se juzga a 3,0 palabras/s (≈ 58 s IG); si sale a 2,66 como la v3b, son ≈ 65 s y todo lo de abajo pesa más.
+
+## 1. Segundo 0 a 3 (cuadro 0: celular con «US$ 100 → US$ 74» en rojo, «TU SALDO: −26 %», al lado la computadora tirando un haz contra un candado que se raja, notificación «Bitcoin se desploma: miedo a una computadora que podría robarlo», «Sin pedirte que compres ni vendas» y los tres avisos fijos; voz «Tu Bítcoin vale un cuarto menos que el miércoles.»)
+
+| | Sin sonido | Con sonido | Lo que pensó |
+|---|---|---|---|
+| Mica | **Me quedo** | **Me quedo** | «Setenta y cuatro. Eso es mi app. ¿Y ese candado roto?» |
+| Diego | **Me quedo** | **Me quedo** | «Lo vi el jueves. ¿Robarlo? A ver.» |
+| Laura | **Me quedo** | **Me quedo** | «"Podría robarlo"… ¿el mío? Espero.» |
+| Matías | **Me quedo** (por poco) | **Me quedo** (por poco) | «Una compu reventando un candado con un láser. Ok, ¿qué rompe?» No lee la notificación ni los avisos; lo frena el dibujo. |
+| Sandra | **Me quedo** | **Me quedo** | «"Sin pedirte que compres ni vendas." Te doy un rato.» |
+| Nico | **Me quedo** | **Me quedo** | «"Podría robarlo." Con el "podría", no corrijo nada. Sigo.» |
+
+**6 de 6** al segundo 3. Ojo: en el cuadro 0 hay ocho cosas escritas (saldo, sello, notificación, «recreación», «Sin pedirte…» y tres avisos). Mica y Matías leen solo el 74 y el candado; Sandra es la única que lee la línea de abajo. Si el «Sin pedirte…» queda del mismo tamaño que los avisos, Sandra tampoco lo encuentra.
+
+## 2. Recorrido
+
+| Seg. | Voz | Mica | Diego | Laura | Matías | Sandra | Nico |
+|---|---|---|---|---|---|---|---|
+| 3,4 | «¿El motivo? Miedo a una computadora que podría robar Bítcoin.» | «¿Me pueden robar?» | «Eso leí.» | «¿Robar el mío? Uh.» | «Robar. Ok.» | «Ya empezamos. Miro.» | «Bien dicho: miedo, podría.» |
+| **7,6** | **«Lo que viste en tu app fue miedo, no un robo.»** | «Uf.» | «Ok. ¿Y ahora?» | «Eso quería saber.» | **SE VA.** «Ah, no pasó nada. Next.» | «Sin gritar. Bien.» | «Correcto.» |
+| 12,0 | «No se conoce ni un robo así.» | sigue | sigue | «Ni uno. Bien.» | — | «No exagera. Me gusta.» | sigue |
+| 14,8 | «El aviso del gobierno de Estados Unidos decía: no es una amenaza inmediata y generalizada.» | «¿Generalizada? Larga.» Lee la cita grande, se queda con «no es una amenaza». | «Si no era amenaza, ¿por qué bajó tanto?» Nadie se lo contesta en todo el video. | «"Inmediata y generalizada"… ¿o sea que para algunos sí? ¿Para mí?» | — | «El gobierno dice que no es urgente. Bien.» | «El de la NSA. Ok.» |
+| 20,9 | «Y si un día pasa, hay una salida.» | «Ah, ¿hay algo?» | «"Hay una salida." Mmm… ¿salida es vender? ¿O ahora me vendés la salida?» Dedo arriba, pero se queda: le contesta el «¿y ahora?». | «¿Qué salida? ¿Tengo que hacer algo?» | — | «"Hay una salida"… así arrancaban los de 2022.» Se tensa; espera el link. | «A ver con qué sale.» |
+| 24,2 | «El creador de Bítcoin dejó escrita una idea en dos mil diez.» | «¿Dos mil diez? Bueno, si es la salida…» | «Historia. Te doy un poco más.» | «Un papel viejo.» Lee abajo: «"La escribió sobre otra pieza del sistema, no sobre los candados." ¿Qué pieza?» | — | «Un papel viejo, no un link. Bajo el dedo.» | «Satoshi, el post del hash. Honesto el rótulo.» |
+| 28,7 | «Si algo se debilita de a poco, se cambia a tiempo por algo más fuerte.» | «Lógico.» | «Como la moto: se cambia la cubierta antes de que reviente.» | «Ok.» | — | «Sentido común. Bien.» | sigue |
+| **34,4** | **«Y hoy los que cuidan Bítcoin discuten cambiar los candados por otros más fuertes.»** | «Candados, ok, lo veo.» | sigue | **Se confunde.** «¿Los que cuidan mi Bitcoin? ¿Mercado Pago?» Y abajo sigue escrito «no sobre los candados»: «¿Pero no decía que no era sobre los candados? ¿Sirve o no sirve?» | — | «¿Quién cuida Bitcoin?» Mira el chip: «BIP-360»… «Eso no lo leo.» | «BIP-360. Bien que lo pongan.» |
+| 39,5 | «Sería un cambio de Bítcoin, no de tu contraseña de la app.» | «Ah, yo no tengo que hacer nada.» | «Bien.» | «Ah, no es mi contraseña. Bueno.» Le vuelve el alivio, pero le queda la duda del rótulo. | — | «Bien que lo aclare.» | «¿Y los que tenemos billetera propia? ¿Movemos o no?» Comentario. |
+| 44,6 | «Para mí, el riesgo es real, pero avanza más lento que el miedo.» | «¿Real? Ah, pero lento.» Se queda por el «real». | «Ok, pero ¿sigue bajando o no?» | «Eso le voy a decir a mi hijo.» | — | «Esto. Esto quería oír.» | «Opinión razonable.» |
+| **49,9** | **«Es mi opinión, no una recomendación.»** | sigue | **SE VA.** «Ya está, el aviso legal. Terminó.» | sigue | — | «Y lo aclara. Sigo a este.» | sigue |
+| 53,0 | «¿Te asustaste esta semana?» | «Un poco.» | — | «Mucho.» | — | «Un poco.» | «No.» |
+| 54,9 | «Respondé con una carita: asustada o tranquila.» | «😱.» | — | «😱.» | — | «😌.» | «"Carita asustada", ok. 😌.» |
+
+**Llegan al final 4 de 6** (Mica, Laura, Sandra y Nico). Salidas: **Matías en el 7,6** («fue miedo, no un robo»: para él, si no pasó nada, no hay video) y **Diego en el 49,9** («Es mi opinión, no una recomendación»: le suena a fin). Diego ya se llevó la idea; Matías no es el público de esta pieza.
+
+Comparado con la v4: Diego pasa de irse en el 23,4 a irse en el 49,9, y Mica, que se iba en el 36,3, llega al final.
+
+## 3. Qué no entendieron
+
+| Palabra o idea | Quién | Qué adivinó |
+|---|---|---|
+| **Rótulo fijo «La escribió sobre otra pieza del sistema, no sobre los candados» (24,2 a 39,5)** | Laura, Sandra (Mica no lo lee) | Laura lo lee justo cuando la voz dice «cambiar los candados» (34,4) y entiende lo contrario: «la idea no sirve para esto». Es lo único del video que le hace dudar de la idea central. |
+| «inmediata y **generalizada**» (14,8) | Laura, Mica | Laura: «¿para algunos sí es amenaza? ¿para mí?». Mica: palabra larga, la saltea. |
+| «hay una **salida**» (20,9) | Diego, Sandra, Laura | Diego: «¿salida = vender?» o «ahora me la vendés». Sandra: frase de vendedor. Laura: «¿tengo que hacer algo?». Se entiende, pero con miedo, justo en el giro. |
+| «**los que cuidan** Bítcoin» (34,4) | Laura, Sandra | Laura: «¿Mercado Pago?». Sandra: «¿quién?». |
+| «BIP-360 y BIP-361» (chip, 34,4) | todos menos Nico | Nadie lo lee; ruido en un cuadro ya cargado. |
+| «otra pieza del sistema» (rótulo) | Laura, Sandra | ¿Qué pieza? ¿De la app? |
+| «¿por qué bajó si no era amenaza?» | Diego | Nunca se contesta. No echa a nadie, pero Diego se queda con la pregunta. |
+
+Lo que antes rompía y ya no: «cuentas», «claves», «una parte / otra parte», «el aviso oficial», «el mercado», «algo que pocos saben». «Candados» lo entienden todos porque lo ven.
+
+## 4. Qué se lleva (por WhatsApp)
+
+- **Mica:** «Bitcoin bajó por miedo a una compu que podría robar, pero no robó nada, y si pasa le cambian los candados. Yo no tengo que hacer nada.»
+- **Diego** (se fue en el 49,9): «Dice que fue miedo, no robo, y que si pasa lo arreglan cambiando los candados.»
+- **Laura:** «Bajó por miedo a una computadora, no robaron nada y no es mi contraseña… aunque había un cartel que decía que la idea no era para los candados, no entendí eso.» → **una idea, con una duda que le dejó el rótulo.**
+- **Matías** (se fue en el 7,6): «Nada, una compu que no robó nada.»
+- **Sandra:** «Bitcoin bajó por un susto, nadie robó nada, y si pasa tiene arreglo. El pibe no vende nada.»
+- **Nico:** «Bajó por el miedo cuántico, cero robos, y los devs ya discuten candados nuevos. ¿Y los que tenemos billetera propia?»
+
+Cinco de los cinco que llegan lejos lo cuentan en una frase, y es la misma: **«Bajó por miedo, no robaron nada, y si pasa le cambian los candados.»**
+
+## 5. Qué haría
+
+| | Acción | Por qué |
+|---|---|---|
+| Mica | **comenta 😱** | Es fácil y la pregunta le habla a ella. No guarda: «ya lo entendí». |
+| Diego | nada | Se fue en el aviso. No le contestaron si sigue bajando. |
+| Laura | **comenta 😱 y se lo manda al hijo** | «Mirá, no tenés que cambiar nada.» Esta vez comparte por alivio, no por confusión. |
+| Matías | nada | Sin robo no hay historia. |
+| Sandra | **comenta 😌 y sigue la cuenta** | «Primero que me explica sin venderme nada.» Si se cambia «salida», también guarda. |
+| Nico | **comenta**: «¿Y los que tenemos billetera propia, movemos?» | Pregunta real; hay que tenerle la respuesta lista (Laura de cumplimiento), si no, se convierte en la crítica. |
+
+## Veredicto: **NO PASA tal cual, por una sola cosa de pantalla. Con ese cambio, PASA.**
+
+- Al segundo 3: **6 de 6** (cumple; Matías por el dibujo de la computadora).
+- Una frase al final: **sí**, los cinco que llegan lejos dicen lo mismo.
+- Palabra clave sin entender: **el rótulo «no sobre los candados»** queda escrito mientras la voz dice «cambiar los candados» y Laura entiende que la salida no sirve. Es la única contradicción de la pieza; con eso, la regla de «nadie se queda sin entender una palabra clave» no se cumple.
+- La voz no hace falta regenerarla para pasar. Los cambios de voz de abajo son recomendados (suben a Diego y a Sandra), no obligatorios.
+
+## Cambios palabra por palabra
+
+**Obligatorio (pantalla, no toca la voz):**
+
+| Seg. | Antes | Después | Quién y por qué |
+|---|---|---|---|
+| 24,2 a 39,5 (rótulo fijo) | «La escribió en 2010 sobre otra pieza del sistema, no sobre los candados» · «No fue un plan contra esta computadora» | Una sola línea, solo del 24,2 al 34,0: **«La escribió para otra pieza de Bitcoin · la regla es la misma»**. Desde el 34,4, sin rótulo: solo el candado nuevo y el sello. «No fue un plan contra esta computadora» va a la descripción (si Laura de cumplimiento lo exige en pantalla, que sea al pie y con la misma letra chica de los avisos, nunca junto a «candados»). | **Laura**: deja de leer «no sobre los candados» mientras oye «cambiar los candados». **Sandra**: una línea, no dos. **Nico**: sigue siendo honesto. |
+| 34,4 (chip) | «Desarrolladores de Bitcoin, propuestas BIP-360 y BIP-361» | **«Programadores de Bitcoin · propuesta en borrador»** (BIP-360 y BIP-361 a la descripción) | **Todos menos Nico**: una sigla menos en un cuadro que ya tiene sello, candados y tres avisos. |
+
+**Recomendados (voz, dos frases a regenerar):**
+
+| Seg. | Antes | Después | Quién y por qué |
+|---|---|---|---|
+| 20,9 | Y si un día pasa, hay una salida. | **Y si un día pasa, tiene arreglo.** | **Diego**: «salida» le suena a vender o a que le venden algo; «arreglo» le contesta el «¿y ahora?». **Sandra**: «hay una salida» es frase de los de 2022. Sigue siendo condicional; no dice que tu Bitcoin esté a salvo. Arranca con «Y», no con /k/. |
+| 34,4 | Y hoy los que cuidan Bítcoin discuten cambiar los candados por otros más fuertes. | **Y hoy los programadores de Bítcoin discuten cambiar los candados por otros más fuertes.** | **Laura**: «los que cuidan» = Mercado Pago. **Sandra**: sabe quién discute. Coincide con el chip. |
+| 14,8 (solo si Laura de cumplimiento lo acepta) | El aviso del gobierno de Estados Unidos decía: no es una amenaza inmediata y generalizada. | El aviso del gobierno de Estados Unidos decía que no es una amenaza inmediata. (La cita completa, con «y generalizada», queda escrita en pantalla con comillas.) | **Laura**: «generalizada» le abre «¿para algunos sí?». **Mica**: una palabra larga menos; −0,8 s. Si cumplimiento pide la cita completa en la voz, se deja: no echa a nadie, solo deja la duda. |
+
+**Cuadro 0:** «Sin pedirte que compres ni vendas» más grande que los tres avisos fijos y separado de ellos; si queda igual, **Sandra** no lo encuentra y la frase deja de trabajar.
+
+**Lo que no se toca:** «Lo que viste en tu app fue miedo, no un robo» (7,6), «No se conoce ni un robo así» (12,0), «Si algo se debilita de a poco, se cambia a tiempo por algo más fuerte» (28,7; Diego lo traduce solo a la cubierta de la moto), «Sería un cambio de Bítcoin, no de tu contraseña de la app» (39,5; es lo que Laura le manda al hijo) y «el riesgo es real, pero avanza más lento que el miedo» (44,6).
+
+**Para tener listo antes de publicar:** la respuesta a Nico («¿los que tenemos billetera propia, movemos?») y a Diego («si no era amenaza, ¿por qué bajó?»). Van a estar entre los primeros comentarios.
+
+Con el rótulo cambiado, el panel estima 6 de 6 al segundo 3, 4 o 5 al final (Diego llega a la pregunta si «tiene arreglo» lo engancha más), y la misma frase en todos. Hay que volver a pasarlo con la mezcla real: si sale a 2,66 palabras/s (≈ 65 s), Mica y Laura empiezan a mirar el reloj en el 49,9.
