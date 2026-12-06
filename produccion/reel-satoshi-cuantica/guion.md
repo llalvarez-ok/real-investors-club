@@ -1,3 +1,74 @@
+# Reel/Short «Bitcoin cayó por miedo, no por un robo» · guion v4b (06/12/2026)
+
+## v4b · Federico (cambios del panel sobre la v4 de Laura)
+
+**Por qué hay una v4b.** El panel de novatos dio NO PASA a la v4 (`analisis/calidad/2026-12-06-reel-satoshi-panel.md`,
+«Guion completo v4»): llegaban al final 3 de 6; «claves» se entendía como la contraseña de la app (Laura terminaba
+creyendo que tenía que cambiarla); el bloque de 2010 era una segunda idea; «Y hay algo que pocos saben» sonaba a curso.
+La v4 queda en `textos-voz-v4.json` y más abajo en este archivo.
+
+**Idea única (por WhatsApp):** «Bitcoin bajó por miedo a una computadora, pero no hubo ni un robo, y si un día pasa,
+ya se discute cambiarle los candados.»
+
+**Qué cambió y qué se respetó de Laura (v4):**
+- «abrir cuentas» → «robar», siempre como **«miedo a una computadora que podría robar»** (no es la causa única, no es un
+  hecho). No se dice en ningún lado que «tu Bitcoin está a salvo».
+- Sale «cuentas» de la voz y de la notificación; por eso sale también el rótulo «cuenta = dirección…».
+- Sale «Suena a película» (Lean: lo de la computadora sonaba a ciencia ficción; se gana 1,5 s).
+- La cita sigue completa: «no es una amenaza inmediata y generalizada», con quién la firmó en pantalla. El aviso es «del
+  gobierno de Estados Unidos» (el panel no sabía de quién era «el aviso oficial» ni qué «mercado»).
+- «Y hay algo que pocos saben» → «Y si un día pasa, hay una salida.» (condicional; contesta el «¿y ahora?» de Diego).
+- 2010: sin «una parte / otra parte». **La aclaración de Satoshi sale de la voz y queda en pantalla** todo el tramo:
+  «La escribió en 2010 sobre otra pieza del sistema, no sobre los candados · no fue un plan contra esta computadora».
+- «claves» → «candados» (lo ven en pantalla) y se agrega «Sería un cambio de Bítcoin, no de tu contraseña de la app.»
+- Avisos fijos de Laura, opinión rotulada y «Es mi opinión, no una recomendación.»: sin cambios.
+- Cierre IG: «asustada o tranquila» (va con «carita», no con quien mira).
+
+Palabras: IG 143, YT 147. Frases de 6 a 15 palabras. Ninguna arranca con /k/ (Tu, ¿El, Lo, No, El, Y, El, Si, Y, Sería,
+Para, Es, ¿Te, Respondé, Te). Único voseo agudo: «Respondé», al inicio. Segundos estimados a 3 palabras/s + pausas de
+`clon_frases.py` (0,25 coma o dos puntos, 0,32 punto, 0,45 pregunta, 0,42 entre bloques, 0,12 de aire).
+
+| Seg. | Bloque | Voz (texto para el clon) | Pantalla |
+|---|---|---|---|
+| 0,0 | 01 · gancho | Tu Bítcoin vale un cuarto menos que el miércoles. | **Cuadro 0:** celular con una app genérica (sin marca), saldo «US$ 100 → US$ 74» cayendo en rojo; sello «TU SALDO: −26 %». **Al lado del celular** (panel, para Matías): computadora en vector con volumen tirando un haz contra un candado que se raja. Notificación corta arriba: «Bitcoin se desploma: miedo a una computadora que podría robarlo» (genérica, sin nombre de medio, con «recreación» chico). Chico abajo: «Sin pedirte que compres ni vendas». Avisos fijos todo el video (zona segura): «Contenido educativo. No constituye recomendación de inversión.» · «Invertir en cripto implica riesgo de perder capital.» · «Voz generada con IA (clon de la voz de Lean)». |
+| 3,4 | 01 | ¿El motivo? Miedo a una computadora que podría robar Bítcoin. | Cámara entra a la notificación; la computadora y el candado crecen. Rótulos «MIEDO A…» y «PODRÍA» subrayado. |
+| 7,6 | 02 · fue miedo | Lo que viste en tu app fue miedo, no un robo. | El saldo vuelve: dentro de la app, «Tus Bitcoin: los mismos» (misma cantidad, solo cambia el valor). Dos sellos: «MIEDO ✓» «ROBO ✗». |
+| 12,0 | 02 | No se conoce ni un robo así. | Contador «Robos así: 0» · chico: «Ningún caso conocido · desarrolladores de Bitcoin, 03/12». |
+| 14,8 | 02 | El aviso del gobierno de Estados Unidos decía: no es una amenaza inmediata y generalizada. | Gráfico real BTC-USD 02-05/12 (Yahoo Finance) cayendo; encima, la cita en texto grande y legible sin sonido: «“No es una amenaza inmediata y generalizada”» · debajo, en dos líneas: «Aviso de NSA, CISA y la Casa Blanca · 02/12». |
+| 20,9 | 03 · la salida | Y si un día pasa, hay una salida. | El gráfico se aleja; el candado rajado del cuadro 0 vuelve al centro. Rótulo «SI UN DÍA PASA…». |
+| 24,2 | 03 | El creador de Bítcoin dejó escrita una idea en dos mil diez. | Papel viejo: «Satoshi Nakamoto · creador de Bitcoin · 14/06/2010» (post recreado, sin logo del foro). **Aclaración fija desde acá hasta el 39,5, dos líneas, zona segura:** «La escribió sobre otra pieza del sistema, no sobre los candados» · «No fue un plan contra esta computadora». Sin la computadora en el mismo cuadro que la hoja. |
+| 28,7 | 03 | Si algo se debilita de a poco, se cambia a tiempo por algo más fuerte. | Animación: una pieza con grietas sale y entra otra igual, más gruesa, en dorado: «SE CAMBIA A TIEMPO». Sigue la aclaración. |
+| 34,4 | 03 | Y hoy los que cuidan Bítcoin discuten cambiar los candados por otros más fuertes. | Candado rajado → candado nuevo más grueso; sello «EN DISCUSIÓN · BORRADOR · SIN FECHA». Chico: «Desarrolladores de Bitcoin, propuestas BIP-360 y BIP-361». |
+| 39,5 | 03 | Sería un cambio de Bítcoin, no de tu contraseña de la app. | El celular del cuadro 0 con la pantalla de inicio de sesión intacta y un tilde: «Tu contraseña de la app: no es esto». |
+| 44,6 | 04 · opinión | Para mí, el riesgo es real, pero avanza más lento que el miedo. | Balanza: «RIESGO» (lento, una tortuga) contra «MIEDO» (rápido, el gráfico rojo). Rótulo «Opinión de Lean · no es recomendación». |
+| 49,9 | 04 | Es mi opinión, no una recomendación. | Mismo rótulo, más grande. |
+| 53,0 | 05ig · cierre | ¿Te asustaste esta semana? | Vuelve el celular del cuadro 0 con dos botones: «😱 me asusté» · «😌 tranquilo». |
+| 54,9 | 05ig | Respondé con una carita: asustada o tranquila. | Los dos emojis laten; tarjeta de Instagram (foto de Lean: cara solo acá). Fin ≈ 57,9 s. |
+| 53,0 | 05yt · cierre | ¿Te asustaste esta semana? | Igual que IG. |
+| 54,9 | 05yt | Te leo en los comentarios. Y suscribite a Real Investors Club. | Tarjeta del canal con el logo oficial. Fin ≈ 59,0 s. |
+
+**Duración estimada:** IG ≈ 57,9 s y YT ≈ 59,0 s a 3,0 palabras/s; a 3,2: 54,9 y 55,9; a 2,8: 61,3 y 62,5. Si la
+mezcla sale lenta (la v3b quedó en 2,66), lo primero que se acorta es la cita del aviso («El aviso de Estados Unidos
+decía: …», −1 s) y, si no alcanza, «Es mi opinión, no una recomendación.» pasa a ser solo rótulo (preguntar a Laura).
+
+**Para Laura (puntos nuevos):**
+- «podría robar Bítcoin»: es el miedo del titular (con «miedo a» y «podría»), no una afirmación nuestra; técnicamente
+  sería robar monedas de direcciones con la clave a la vista.
+- «No se conoce ni un robo así.»: mismo respaldo que «ni un caso» (nueve desarrolladores, 03/12; rumor sin pruebas).
+- «Y si un día pasa, hay una salida.»: condicional; la salida es la propuesta en discusión (borrador sin fecha), con el
+  sello en pantalla. No dice que tu Bitcoin esté a salvo ni que la salida esté aprobada.
+- «Sería un cambio de Bítcoin, no de tu contraseña de la app.»: cierto (la propuesta cambia cómo se firman las
+  transacciones, no el acceso a la app). No le dice al que mira que no haga nada con su plata.
+- «del gobierno de Estados Unidos»: NSA, CISA y la oficina de la Casa Blanca (ONCD) son organismos del gobierno.
+- Satoshi: la voz no dice para qué escribió la idea; la pantalla dice que fue sobre otra pieza y que no fue un plan
+  contra esta computadora.
+
+**Para la voz:** «¿El motivo?» y «¿Te asustaste esta semana?» son preguntas (el clon no siempre las entona). Verificar
+con whisper sin pista y después de la EQ: «no es una amenaza» (no «no hay»), «Estados Unidos», «candados», «contraseña»
+y la /s/ final de «candados» y «más fuertes».
+
+---
+
 # Reel/Short «Bitcoin cayó por miedo, no por un robo» · guion v4 (06/12/2026)
 
 ## v4 · Federico (gancho 1 del panel de novatos, con sus cambios)
