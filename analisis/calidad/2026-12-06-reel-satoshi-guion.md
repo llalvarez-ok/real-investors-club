@@ -556,3 +556,26 @@ Puntos de Federico:
 - Satoshi solo en pantalla: OK, **con condiciones para el render**: la aclaración «La escribió sobre otra pieza del sistema, no sobre los candados · No fue un plan contra esta computadora» legible todo el tramo (24,2–39,5 s; pasar `lectura.js` y zona segura), sin la computadora en el cuadro de la hoja, y la descripción de `subir.md` con la fuente (BitcoinTalk, 14/06/2010, hablaba del hash). La voz no dice que Satoshi pensó en los candados: dice un principio general fiel a la cita.
 - Sigue la vigencia de la v4: «un cuarto menos que el miércoles» y el −26 % valen esta semana con Bitcoin a ±5 % de 43.651; si sale el lunes o después, «que hace una semana» y recalcular.
 - Voz (para Matías): verificar con whisper sin pista y después de la EQ «ya se estudia» y «programan».
+
+## Carolina · v4b
+
+### Veredicto: **APROBADO para mostrarle a Lean**, con los dos cambios de pantalla del panel (ya aplicados en la tabla v4b de `guion.md`) y tres condiciones.
+
+**La frase:** «Bitcoin bajó por miedo a una computadora, no robaron nada, y si un día pasa ya se estudia cambiar los candados, no tu contraseña.» Le importa hoy porque abre la app y ve un 26 % menos.
+
+**¿Atrapa a Lean?** Esta vez sí, y por lo que él pidió: arranca en la app del que mira y con su plata de esta semana («Tu Bítcoin vale un cuarto menos que el miércoles»), no con 48.000 millones, ni con «una computadora del futuro», ni con Satoshi. La computadora aparece como **el miedo del titular** («miedo a… podría»), no como premisa de película, y la voz no dice «cuántica». Se parece a lo que aprobó (Bitcoin 62.000: hecho de hoy, precio que el novato ve, opinión suya) y no a lo que rechazó: cero jerga en la voz («candados» y «contraseña de la app» los entiende un novato porque los ve), una idea, y la salida de Satoshi que él mismo pidió en la v3c, contada como regla de sentido común («se cambia a tiempo»; Diego la tradujo solo a la cubierta de la moto).
+
+**Panel:** 6 de 6 al segundo 3 (pasa la vara de 5 de 6), 4 de 6 al final, y los cinco que llegan lejos se llevan la misma frase. La única contradicción (el rótulo «no sobre los candados» mientras la voz dice «cambiar los candados») era de pantalla y ya se sacó.
+
+**Lo que choca, resuelto:**
+- «ya se estudia una salida» queda (manda cumplimiento: no hay solución aprobada). Si Lean quiere probar algo menos «de vendedor», la única variante que veo fiel a Laura es «Y si un día pasa, ya se estudia cómo arreglarlo.», y necesita el sí de Laura antes de generar la voz. No se cambió.
+- «inmediata y generalizada» queda en la voz. Decirla sin «generalizada» la haría más tranquilizadora que el original; no hay forma corta de evitar la cita recortada.
+- Rótulo de Satoshi: una línea del 24,2 al 34,0, «La escribió para otra pieza de Bitcoin · la regla es la misma»; desde el 34,4, nada. «No fue un plan contra esta computadora» y BIP-360/361 pasan a la descripción. Chip: «Programadores de Bitcoin · propuesta en borrador» (coincide con «los que programan» de la voz).
+- «Sin pedirte que compres ni vendas»: renglón propio, 1,6× los avisos, separado de ellos.
+
+**Condiciones (si no se cumplen, no llega a Lean el video):**
+1. **Laura confirma el rótulo nuevo de Satoshi** antes del render: su condición era la aclaración de dos líneas hasta el 39,5. El cambio sigue siendo honesto («para otra pieza»), pero es suyo decirlo.
+2. **Duración:** Lean pidió 40–50 s y esto da ≈ 58 s a 3,0 palabras/s (≈ 65 s a 2,66). Se acepta hasta 60 s porque la salida de Satoshi la pidió él; si la mezcla pasa los 60, se recorta antes de mostrarlo (primero «asustada o tranquila» del cierre IG, que ya está en los botones; después lo que proponga Federico con Laura). Se le dice a Lean la duración real.
+3. **Choque con el Reel del miedo del 05/12** (`produccion/reel-btc-miedo-ia/`, sin publicar): mismo hecho, misma cita del aviso y casi la misma opinión («el peligro fue mucho más chico que el miedo»). Lean tiene que saberlo al ver este guion: o publica uno solo, o este sale como continuación («si pasa, se cambian los candados, no tu contraseña» es lo nuevo) con días de diferencia. Además, «el miércoles» y el −26 % valen solo esta semana con Bitcoin a ±5 % de 43.651.
+
+**Puerta del video (pendiente):** voz que suene a Lean (si el clon sigue con la referencia de 10 s y suena raro, se rechaza y se espera su audio limpio de 1–2 min), cuadros 0, 1 y 3 legibles sin sonido, whisper sin pista después de la EQ («no es una amenaza», «ya se estudia», «programan», «candados», «contraseña»), `lectura.js`, `movimiento.py` y el medidor. Respuestas listas para los primeros comentarios (Nico: «¿los que tenemos billetera propia movemos?»; Diego: «si no era amenaza, ¿por qué bajó?»), revisadas por Laura.
