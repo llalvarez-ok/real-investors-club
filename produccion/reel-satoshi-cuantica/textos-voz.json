@@ -1,15 +1,14 @@
 {
  "01": [
-  "Una computadora del futuro podría abrir algunas billeteras de Bítcoin de hace más de quince años.",
+  "Algunas billeteras de Bítcoin se podrían abrir descubriendo su clave secreta.",
   "¿Y la tuya?"
  ],
  "02": [
-  "La llaman cuántica: muchísimo más potente que las de hoy.",
-  "En teoría, podría descubrir algunas claves secretas."
+  "En teoría, lo haría una computadora cuántica: muchísimo más potente que las de hoy."
  ],
  "03": [
-  "Primero, las que tienen una pista de su clave a la vista.",
-  "Las más viejas, como las que se atribuyen a Satóshi, el creador de Bítcoin: se estima que cerca de un miyón de monedas."
+  "Se abrirían primero las que tienen a la vista una pista de su clave.",
+  "Las más viejas, como las que se atribuyen a Satóshi, el creador de Bítcoin."
  ],
  "04": [
   "Y las que usan la misma dirección para recibir y enviar."
@@ -18,15 +17,11 @@
   "Hoy esa máquina todavía no existe: nadie puede abrir la tuya así.",
   "Nadie sabe si va a existir, ni cuándo."
  ],
- "06": [
-  "Ya se discute cómo protegerlas: nada está decidido."
- ],
  "07": [
   "Para mí, el riesgo es real, pero avanza más lento que el miedo.",
   "Es mi opinión, no una recomendación."
  ],
  "08ig": [
-  "¿A vos te preocupa?",
   "Dejame un candado si te preocupa, o una tortuga si para vos hay tiempo."
  ],
  "08yt": [
