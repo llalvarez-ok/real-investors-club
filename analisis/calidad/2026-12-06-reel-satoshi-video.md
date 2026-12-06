@@ -1,0 +1,75 @@
+# Puerta de calidad · Reel/Short «El tesoro de Satoshi y la cuántica» (video, guion v2, opinión B)
+
+Fecha: 06/12/2026. Revisó: Valeria. Piezas: `RIC-reel-satoshi-ig.mp4` (90,6 s) y `RIC-reel-satoshi-yt.mp4` (91,5 s), en el
+scratchpad de la sesión (no van a git). Vara: `diseno/estandar-excelencia.md` + «que lo entienda un principiante» (Lean dijo
+que la v1 tenía «un idioma que la gente no entiende»).
+
+## Veredicto: **RECHAZADO** (dos arreglos de imagen; la voz queda como está)
+
+## Lo que se revisó
+
+- Cuadros 0, 1, 2,2, 3, 39, 45,5, 68,3, 86, 88,5 y 90,3 s de IG y 0, 3, 86, 88,5 y 90,3 s de YT a 360 px, más la hoja
+  `produccion/reel-satoshi-cuantica/revision/hoja-ig.png`.
+- Barrido a 4 cuadros por segundo de la franja de subtítulos (y 1310–1460) buscando texto fuera de x 140–870, y de la
+  franja de los avisos (y 1420–1500) buscando fondo claro detrás.
+- Whisper (medium, sin pista) sobre tramos cortados de la mezcla final y sobre las semillas crudas.
+- Silencios de la pista de voz por bloque (`silencedetect` −40 dB, 0,5 s).
+- Chequeos del productor: lectura.js 0 MAL, movimiento.py sin tramos quietos, −14,0 LUFS, medidor (toma media 2,75 s,
+  21,2 cortes por minuto, 0 % quieto, voz desde 0,05 s, 166 palabras por minuto).
+
+## Arreglos (escena, sin regenerar voz)
+
+1. **Subtítulo fuera de la zona segura, 0,75–2,7 s (IG y YT).** «UNOS US$ 48.000 MILLONES» va de x 4 a x 1008 en una sola
+   línea (la zona segura es 140–870). En celulares altos se pierden la «U» y la «S» de los bordes, y la columna de botones
+   tapa «NES». Es la cifra del gancho. Hay que partirla en dos líneas («UNOS US$ 48.000» / «MILLONES») o bajar el cuerpo
+   hasta que entre en 140–870. `lectura.js` no midió el ancho de este subtítulo: hay que sumar ese chequeo a la herramienta.
+2. **Avisos ilegibles sobre el cofre, 2,75–5,9 s (IG y YT).** Con el zoom al cofre, la madera, el candado y las monedas quedan
+   detrás del subtítulo y de los avisos (mediana de brillo 113–143, cuando en el resto del video es menos de 78). «Contenido
+   educativo…» y «Voz generada con IA (clon de la voz de Lean)» no se leen, y las palabras del subtítulo que todavía no se
+   dijeron (gris) se pierden sobre el dorado. Hay que poner un degradé oscuro detrás de la franja y 1380–1520 mientras dure el
+   zoom, o encuadrar el cofre para que termine arriba de y ≈ 1300. Es la regla C12: el aviso y la marca de contenido
+   sintético tienen que leerse todo el tiempo.
+
+Después de arreglar: rerender de los dos, repetir el barrido de la franja de subtítulos y de la de avisos, y sacar de nuevo
+los cuadros 1, 3 y 4,5. Si eso queda limpio, sale sin otra pasada completa.
+
+## Audio: las tres dudas de whisper
+
+| Frase | Whisper sobre la mezcla entera | Tramo cortado de la mezcla | Semilla cruda elegida | Juicio |
+|---|---|---|---|---|
+| 04_03 «¿Y qué cajas se abrirían primero?» (s7) | «caja» | «¿Y qué cajas se abrirían primero?» | «cajas» | Error de whisper. Queda. |
+| 08yt_01 «…y suscribite a Real Investors Club.» (s7) | «suscríbete» | «suscribite a real investors club» | «suscribite» | Error de whisper. Queda. La s11 sí dice «suscríbete»: no cambiarla. |
+| 06_02 «…solo el dueño decide sobre sus monedas.» (s23) | «su moneda» | «su moneda» (3 cortes, IG y YT, a 16 y 48 kHz) | «sus monedas» (s7, s11 y s23) | Es del audio: la cadena de EQ y la música bajan la /s/ final de «sus» y «monedas» (en la semilla cruda la /s/ final dura ~0,16 s, en la mezcla queda la mitad). No cambia el sentido, el cartel y el subtítulo dicen «SUS MONEDAS» y en rioplatense la /s/ aspirada es natural. **Se acepta**; no se regenera. Para la próxima: medir la /s/ final después de la cadena y, si se pierde, subir 2–3 dB en 5–8 kHz solo en la voz. |
+
+Pausas: dentro de cada bloque no hay silencios de más de 0,5 s salvo «¿…Satóshi?» → «Hielo» (0,53 s, después de pregunta,
+buscado); el silencio más largo (0,76 s) es entre bloques, dentro de la regla de pausas que pidió Lean. 2,8 palabras/s.
+
+## Notas por criterio
+
+| # | Criterio | Nota | Por qué |
+|---|---|---|---|
+| C1 | Cuadro 0 sin sonido | 8 | Cofre con candado y un haz que lo ataca + «≈ US$ 48.000 M · ¿QUIÉN ABRE PRIMERO?». Se entiende a 360 px. Los rótulos chicos no se leen, pero no hacen falta. |
+| C2 | Primera frase | 8 | «Hay unos cuarenta y ocho mil millones de dólares en Bitcoin…»: plata y misterio sin contexto. No es del que mira hasta el segundo 10 («te pueden afectar»). |
+| C3 | Número antes del 5 s | 10 | Cifra en el cuadro 0 y en la voz a los 0,9 s. |
+| C4 | Persona | 8 | Satoshi como personaje del tesoro + voz de Lean (clon) y su opinión rotulada. Sin cara (pedido de Lean: solo en la tarjeta). |
+| C5 | Ocupación | 8 | Cofre, caja fuerte, teclado, computadora y placas ocupan la mitad o más en casi todos los cuadros. |
+| C6 | Cambio visual | 9 | 16 escenas distintas en la hoja, ninguna repetida seguida; 21 cortes por minuto. |
+| C7 | Progresión | 8 | Tesoro → caja fuerte → computadora nueva → cuáles primero → idea que divide → dilema → opinión → elección. Una intriga cada 10–15 s. |
+| C8 | Audio | 8 | Una /s/ final debilitada en la mezcla («sus monedas»), sin cambio de sentido; lo demás limpio. |
+| C9 | Subtítulos | **5** | Gancho fuera de zona segura (0,75–2,7 s) y subtítulo de 3–5,9 s con bajo contraste sobre el cofre. |
+| C10 | Ritmo de voz | 9 | 2,8 palabras/s, 166 por minuto. |
+| C11 | Cierre | 9 | IG: elegir con un emoji (🧊 / 🔓), fácil y sobre uno mismo, anunciado en el 53 s. YT: pregunta + suscripción con la tarjeta del canal. |
+| C12 | Reglas | **0 hasta arreglar** | Avisos y marca de voz sintética ilegibles 3 s seguidos en el arranque. Lo demás cumple: opinión rotulada, «solo una propuesta», cifras estimadas marcadas, sin recomendación. |
+
+Principiante: la metáfora única (cada Bitcoin = una caja fuerte con clave) se sostiene en pantalla y en voz; no aparecen
+hash, firma ni llave pública. El papelito de la «pista de la clave» con caracteres hexadecimales es decorado y no se nombra:
+pasa.
+
+## Comparación a ciegas (cuadro 0)
+
+Fila de 4 a 360 px (`scratchpad/val/fila-satoshi.png`): «Bitcoin llegó a 62.000» (14/11), **este**, «Bitcoin cayó donde
+se juntan dos zonas» (13/11) y «Dije 62.000» (26/11, cara de Lean). Las de la vara del millón no tienen imagen (YouTube
+bloqueado desde la nube; se juzga contra su patrón: objeto o persona en conflicto + cifra grande antes del 5 s).
+El nuestro no es el que se saltea: es el único con un objeto en conflicto (el haz pegando en el candado) y una pregunta
+de intriga; pierde contra «Dije 62.000» (cara) y empata con los expedientes. **Ganada.** El rechazo es solo por los dos
+arreglos de imagen.
