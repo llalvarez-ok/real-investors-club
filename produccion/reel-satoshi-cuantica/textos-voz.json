@@ -1,40 +1,39 @@
 {
  "01": [
-  "Hay unos cuarenta y ocho mil miyones de dólares en Bítcoin, casi intactos desde dos mil diez.",
+  "Hay unos cuarenta y ocho mil miyones de dólares en Bítcoin que casi nadie toca desde dos mil diez.",
   "Se estima que son de Satóshi, su creador.",
-  "No son tuyos, pero te afectan.",
-  "Y Satóshi dejó un plan por si fallaba una pieza clave."
+  "No son tuyos, pero si se mueven, te pueden afectar."
  ],
  "03": [
-  "Habla del sello que encadena los bloques: el jash.",
-  "Si se rompía del todo, fijar la cadena honesta, y seguir con uno nuevo.",
-  "Pero una computadora cuántica apunta a otra pieza: la firma."
+  "Imaginá cada Bítcoin en una caja fuerte.",
+  "Se abre con una clave secreta que tiene solo el dueño.",
+  "En dos mil diez, Satóshi escribió que si otra pieza se rompía del todo, había que cambiarla.",
+  "Pero no habló de estas claves."
  ],
  "04": [
-  "La llave que prueba que tus monedas son tuyas.",
-  "En teoría, esa máquina podría copiarla, si está a la vista.",
-  "Nadie sabe si habrá una capaz, ni cuándo.",
-  "¿Y qué llaves están a la vista?"
+  "Y ahora hay computadoras nuevas: las cuánticas.",
+  "En teoría, una muy potente podría descubrir algunas claves.",
+  "Nadie sabe si va a existir, ni cuándo.",
+  "¿Y qué cajas se abrirían primero?"
  ],
  "05": [
-  "Las más viejas, como las de Satóshi: serían de las primeras.",
-  "Y si se mueven, podría sentirlo tu Bítcoin.",
-  "Para protegerlas, hay una propuesta que divide a la comunidad.",
+  "Las más viejas, como las de Satóshi: dejan una pista de su clave a la vista.",
+  "Si esas monedas se mueven, el precio de tu Bítcoin lo podría sentir.",
+  "Para proteger a todos, hay una idea que divide a la comunidad.",
   "Al final, te pregunto qué harías vos."
  ],
  "06": [
-  "Pasar a llaves nuevas, y congelar las monedas que no se muden a tiempo.",
-  "Incluidas las de Satóshi.",
-  "Si las congelan, para muchos se rompe la regla de oro: nadie toca tus monedas.",
-  "Si no, ese tesoro podría quedar para el primero que tenga esa máquina.",
-  "Es un borrador, nada está decidido."
+  "La idea: mudar las monedas a cajas más seguras, y congelar las que nadie mude a tiempo.",
+  "Nadie las podría usar, ni Satóshi.",
+  "Si las congelan, para muchos se rompe la regla de oro: solo el dueño decide sobre sus monedas.",
+  "Si no, el primero que tenga esa computadora se podría quedar con el tesoro.",
+  "Por ahora es solo una propuesta: nada está decidido."
  ],
  "07": [
-  "Para mí, si esas monedas se mueven algún día, eso va a pesar más que cualquier rumor.",
+  "Para mí, si esas monedas se mueven algún día, van a mover el precio más que cualquier rumor.",
   "Es mi opinión, no una recomendación."
  ],
  "08ig": [
-  "Guardalo para el próximo susto.",
   "¿Vos qué harías con las de Satóshi?",
   "Hielo, las congelo.",
   "Y candado abierto, las dejo."

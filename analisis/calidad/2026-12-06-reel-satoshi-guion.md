@@ -119,3 +119,31 @@ Contra la v1 (IG 260 palabras, ~103 s a ritmo real) son ~15 s menos, sin perder 
    recorte la hacía sonar más tranquilizadora de lo que es. Ahora: «Cayó tras el aviso oficial sobre criptografía del
    02/12 · “No es una amenaza inmediata y generalizada” (NSA-CISA-ONCD)» en `guion.md` y `guion.json`. El rótulo es chico y
    dura 2 s: no se pide que se lea entero, pero si Renata lo acorta, que acorte la primera parte, nunca la cita.
+
+## Laura · v2
+
+**APROBADO con cambios mínimos (aplicados en `textos-voz.json` y `textos-voz-opinion-b.json`).** La simplificación se
+entiende; en tres lugares había quedado algo más fuerte o más falso que los datos de Paula.
+
+1. **03 · Satoshi.** «si una pieza fallaba, había que cambiarla» justo después de la caja y la clave hace creer que
+   Satoshi dejó un plan para la clave que amenaza la cuántica. Su post del 14/06/2010 habla del hash (SHA-256), no de las
+   firmas, y de que se rompa «del todo». → «En dos mil diez, Satóshi escribió que si **otra pieza de Bítcoin se rompía del
+   todo**, había que cambiarla.» y «Pero **no habló de estas claves**, ni de las monedas que nadie mueve.» (en ese post no
+   habla de firmas ni de monedas quietas: es cierto).
+2. **01 · gancho.** «si se mueven, te afectan» afirmaba el efecto como seguro → «si se mueven, **te pueden afectar**.»
+3. **05 · «tu Bítcoin lo podría sentir».** Después de hablar de cajas que se abren, un principiante puede entender que
+   peligran sus propias monedas. Se habla del precio → «Si esas monedas se mueven, **el precio de** tu Bítcoin lo podría
+   sentir.»
+4. **06 · propuesta.** «Por ahora es solo una propuesta» es correcto (BIP-361, en borrador), pero se perdió el «nada está
+   decidido» de la v1b → «Por ahora es solo una propuesta: **nada está decidido**.»
+5. **OK sin cambios:** «En teoría, una muy potente podría descubrir algunas claves» (teoría + condicional + «algunas»; el
+   05 dice cuáles) y «Nadie sabe si va a existir, ni cuándo»; «dejan una pista de su clave a la vista» (clave pública
+   expuesta en las salidas viejas P2PK: simplificación fiel); «se estima que son de Satóshi»; «casi nadie toca»; congelar
+   «las que nadie cambie a tiempo» (BIP-361); «para muchos se rompe»; el «se podría quedar» condicional; opiniones A y B
+   rotuladas «Es mi opinión, no una recomendación».
+6. **Pantalla:** `guion.md` y `guion.json` siguen con la v1b. Renata: «te pueden afectar» y el rótulo del 06 tienen que
+   coincidir con la voz; la hoja del foro de 2010 no se puede ubicar junto a la clave como si fuera la misma pieza.
+
+Los 8 puntos: 1 OK · 2 OK (no hay «señales») · 3 OK si el aviso fijo va en pantalla y descripción · 4 OK (clon: contenido
+sintético marcado) · 5 OK (sin brókers) · 6 OK (sin logos de Google/IBM; estatua solo con licencia) · 7 OK (estructura
+propia) · 8 OK.
