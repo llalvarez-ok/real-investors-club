@@ -3,8 +3,8 @@
 Nuestra versión de https://www.instagram.com/reel/Dgku-ERBuS6/, rehecha para novatos. Lean: «sigue sin gustarme pero producilo y probemos para saber si yo soy el equivocado». **Es una prueba.**
 
 - Guion v4b de Federico; panel de novatos 6/6 al segundo 3 y 4/6 al final; cumplimiento de Laura; APROBADO de Carolina (guion y video) en `analisis/calidad/2026-12-06-reel-satoshi-guion.md` y `-video.md`.
-- Voz: clon de Lean (Qwen3-TTS) con la referencia nueva (21 s de su nota de voz, fuera del repo), frase por frase, semillas 7, 11 y 23. **Contenido sintético: marcarlo.** Si Lean no reconoce su voz en los primeros 10 s, no se sube.
-- IG y YT de 54,5 s, −14 LUFS, toma media 2,7 s, 0 % quieto. Escena de Renata en `escena.html` (v2 en `escena-v2.html`).
+- **Voz grabada por Lean (07/12/2026).** La versión con el clon (06/12) la rechazó Lean («parece desanimado»): el Short `FhDZmiP0ctc` pasó a privado. Su toma (95,6 s) se cortó sin la retoma del aviso ni la pausa de 7 s, con la cadena de estudio de `voz_grabada.py`. **Sin contenido sintético.** Lean cambió palabras: «Hoy», «el día miércoles», «no fue un robo», «No existe hasta el momento un robo así», «mucho más lento», «no es una recomendación».
+- IG y YT de ~64 s (con el clon eran 54,5 s), −14 LUFS, toma media 2,7 s, 0 % quieto. Escena de Renata en `escena.html` (v2 en `escena-v2.html`).
 - **Vigencia:** «un cuarto menos que el miércoles» y el −26 % valen esta semana y con Bitcoin a ±5 % de 43.651. Si no, regenerar la 01_00 y el saldo del celular.
 - **Choque:** el Reel del miedo del 05/12 (`produccion/reel-btc-miedo-ia/`, sin publicar) cuenta el mismo hecho. Publicar uno solo, o este unos días después.
 - **Cómo medimos quién tenía razón (Carolina):** salida a los 3 s en Instagram contra Bitcoin zonas (35,8 %) y Corea (37,3 %). Si se va más del 50 %, gana Lean.
@@ -21,11 +21,11 @@ Para mí, el riesgo es real, pero avanza más lento que el miedo. Es mi opinión
 
 👇 Respondé con una carita: 😱 asustada o 😌 tranquila.
 
-Contenido educativo. No constituye recomendación de inversión. Invertir en cripto implica riesgo de perder capital. Voz generada con IA (clon de mi voz).
+Contenido educativo. No constituye recomendación de inversión. Invertir en cripto implica riesgo de perder capital.
 
 #bitcoin #criptomonedas #bitcoinhoy #finanzaspersonales #realinvestorsclub
 
-Al publicar: activar la etiqueta «Hecho con IA».
+Al publicar: **no** hace falta la etiqueta «Hecho con IA» (voz grabada por Lean).
 
 ## YouTube Short
 
@@ -41,10 +41,9 @@ La idea de Satoshi (BitcoinTalk, 14/06/2010) era sobre otra pieza del sistema (e
 Datos: Yahoo Finance (BTC-USD); declaración NSA-CISA-ONCD (02/12/2026); declaración de nueve desarrolladores de Bitcoin (03/12/2026); BitcoinTalk (14/06/2010); BIP-360 y BIP-361 (borradores).
 
 Contenido educativo. No constituye recomendación de inversión. Invertir en cripto implica riesgo de perder capital.
-Voz generada con IA (clon de la voz de Lean). Contenido sintético marcado en la plataforma.
 
 **Etiquetas:** bitcoin, bitcoin hoy, caida de bitcoin, computacion cuantica bitcoin, criptomonedas, real investors club
-**Configuración:** categoría 27 (Educación), idioma español, contenido sintético sí, playlists «Shorts de Real Investors Club» y «Noticias y conceptos de trading en 1 minuto».
+**Configuración:** categoría 27 (Educación), idioma español, contenido sintético no (voz grabada), playlists «Shorts de Real Investors Club» y «Noticias y conceptos de trading en 1 minuto».
 **Comentario para fijar:** ¿Te asustaste esta semana? 😱 o 😌 👇
 
 ## Respuestas listas para los primeros comentarios (revisarlas con Laura antes de usarlas)

@@ -1,0 +1,26 @@
+{
+ "titulo": "Bitcoin cayó por miedo, no por un robo",
+ "version": "v4b con la voz grabada por Lean (07/12/2026, Notas de voz). Los dos cierres usan su «Respondé con una carita».",
+ "bloques": [
+  {
+   "id": "01",
+   "voz": "Tu Bítcoin vale un cuarto menos que el miércoles. ¿El motivo? Miedo a una computadora que podría robar Bítcoin."
+  },
+  {
+   "id": "02",
+   "voz": "Lo que viste en tu app fue miedo, no un robo. No se conoce ni un robo así. El aviso del gobierno de Estados Unidos decía: no es una amenaza inmediata y generalizada."
+  },
+  {
+   "id": "03",
+   "voz": "Y si un día pasa, ya se estudia una salida. El creador de Bítcoin dejó escrita una idea en dos mil diez. Si algo se debilita de a poco, se cambia a tiempo por algo más fuerte. Y hoy los que programan Bítcoin discuten cambiar los candados por otros más fuertes. Sería un cambio de Bítcoin, no de tu contraseña de la app."
+  },
+  {
+   "id": "04",
+   "voz": "Para mí, el riesgo es real, pero avanza más lento que el miedo. Es mi opinión, no una recomendación."
+  },
+  {
+   "id": "05",
+   "voz": "¿Te asustaste esta semana? Respondé con una carita: asustada o tranquila."
+  }
+ ]
+}

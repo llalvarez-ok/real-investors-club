@@ -149,6 +149,14 @@ function tarjetaYT(y, k, t, tboton) {
   texto('Real Investors Club', ZC, y + 95, `900 60px ${TIT}`, BL, 'center', 1); texto('@REALinvestorsc', ZC, y + 162, `500 30px ${SANS}`, GR, 'center', 1);
   const kb = ramp(t, tboton, .3); rr(200, y + 240, 610, 110, 22); X.fillStyle = kb > .5 ? '#262a33' : '#ff0033'; X.fill();
   texto(kb > .5 ? 'Suscripto ✓' : 'Suscribite', ZC, y + 296, `800 44px ${SANS}`, '#fff', 'center', 1, { id: 'boton', noLeer: kb > .5 }); X.restore(); }
+// tarjeta chica del canal de YouTube (logo oficial), del mismo tamaño que la de Instagram
+function tarjetaYTmini(y, k, t, tboton) {
+  if (k <= 0) return; X.save(); X.globalAlpha = cl(k * 2); X.translate(0, 50 * (1 - out3(k)));
+  rr(150, y, 710, 150, 28); X.fillStyle = 'rgba(13,33,66,.95)'; X.fill(); X.lineWidth = 2.5; X.strokeStyle = hex(ORO, .55); X.stroke();
+  const L = IMG.logo; if (L) { const h = 96, w = h * L.naturalWidth / L.naturalHeight; X.drawImage(L, 182, y + 27, Math.min(w, 120), h); }
+  texto('Real Investors Club', 318, y + 54, `800 30px ${SANS}`, BL, 'left', 1, { pass: true }); texto('@REALinvestorsc', 318, y + 98, `500 24px ${SANS}`, GR, 'left', 1, { pass: true });
+  const kb = ramp(t, tboton, .3); rr(626, y + 45, 214, 60, 14); X.fillStyle = kb > .5 ? '#262a33' : '#ff0033'; X.fill();
+  texto(kb > .5 ? 'Suscripto ✓' : 'Suscribite', 733, y + 76, `800 28px ${SANS}`, '#fff', 'center', 1, { id: 'boton', pass: true }); X.restore(); }
 // tarjeta de Instagram con la foto real de Lean (única aparición de su cara) y los números del día
 function tarjetaIGmini(y, k, t, tboton) {
   if (k <= 0) return; X.save(); X.globalAlpha = cl(k * 2); X.translate(0, 50 * (1 - out3(k)));
@@ -381,7 +389,7 @@ const t3 = { ini: INI('03'), salida: W('03', 'ya se estudia', 0, false, .06), cr
   hoy: W('03', 'Y hoy', 0, false, .6), cambiar: W('03', 'cambiar los', 0, false, .7), candados: W('03', 'los candados', 0, false, .73), seria: W('03', 'Sería', 0, false, .82),
   notu: W('03', 'no de tu', 0, false, .9) };
 const t4 = { ini: INI('04'), real: W('04', 'es real', 0, false, .25), pero: W('04', 'pero avanza', 0, false, .3), lento: W('04', 'más lento', 0, false, .42), es: W('04', 'Es mi', 0, false, .7) };
-const t5 = V === 'ig'
+const t5 = true // voz grabada por Lean: los dos cierres usan «Respondé con una carita» (07/12/2026)
   ? { ini: INI('05'), resp: W('05', 'Respondé', 0, false, .45), asust: W('05', 'asustada', 0, false, .75), tranq: W('05', 'tranquila', 0, false, .9) }
   : { ini: INI('05'), leo: W('05', 'Te leo', 0, false, .45), sus: W('05', 'suscribite', 0, false, .7), club: W('05', 'Club', 0, false, .95) };
 // cortes (con un mínimo de lectura entre uno y otro, por si la voz real sale más rápida)
@@ -391,7 +399,7 @@ const c3 = {}; c3.pasa = t3.ini; c3.hoja = SIG(t3.creador - .1, c3.pasa, 2.6); c
 c3.cambio = SIG(t3.cambia - .15, c3.grieta, 2.3); c3.candados = SIG(t3.hoy - .1, c3.cambio, 2.6); c3.borrador = SIG(t3.cambiar - .1, c3.candados, 1.9);
 c3.btc = SIG(t3.seria - .15, c3.borrador, 2.3); c3.app = SIG(t3.notu - .85, c3.btc, 1.2);
 const c4 = {}; c4.balanza = t4.ini; c4.carrera = SIG(t4.pero - .5, c4.balanza, 1.9); c4.op = SIG(t4.es - .3, c4.carrera, 2.1);
-const c5 = {}; c5.preg = t5.ini; c5.cierre = SIG((V === 'ig' ? t5.resp : t5.leo) - .1, c5.preg, V === 'ig' ? 1.6 : 2.2);
+const c5 = {}; c5.preg = t5.ini; c5.cierre = SIG(t5.resp - .1, c5.preg, 1.6);
 const RS = t => t >= c3.hoja && t < Math.min(c3.candados, t3.hoy - .05);   // rótulo de Satoshi: de «El creador» hasta «Y hoy»
 const OPIN = t => t >= INI('04') - .02 && t < INI('05') - .02;
 
@@ -584,12 +592,12 @@ const P = [
   // ── 05 · cierre: vuelve el celular del cuadro 0 con las dos caritas
   plano(c5.preg, 'pregunta', (t, k, q) => {
     velo(ORO, .14, 505, 900);
-    celular(ZC, 900, .95, (w, h) => appBotones(w, h, t, { on1: V === 'ig' ? 0 : .4 * pulso(t % 1.2, .2, .6), on2: 0 }));
+    celular(ZC, 900, .95, (w, h) => appBotones(w, h, t, { on1: 0, on2: 0 }));
     titulo([['¿TE ASUSTASTE', BL], ['ESTA SEMANA?', ORO]], 430, 88, 1);
   }, { empuje: 1.2 }),
 ];
-if (V === 'ig') P.push(
-  plano(c5.cierre, 'ig-caritas', (t, k, q) => {
+P.push(
+  plano(c5.cierre, 'caritas', (t, k, q) => {
     velo(ORO, .16, 505, 800);
     const on1 = ramp(t, t5.asust - .1, .2) * (1 - ramp(t, t5.tranq - .1, .2)), on2 = ramp(t, t5.tranq - .1, .2);
     celular(330, 760, .7, (w, h) => appBotones(w, h, t, { on1, on2 }), { rot: -.04 });
@@ -599,13 +607,8 @@ if (V === 'ig') P.push(
       X.font = `150px "Noto Color Emoji"`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(emo, 0, 0); X.restore();
       texto(txt, 700, y + 112, `800 32px ${SANS}`, on > .3 ? ORO : GR, 'center', 1, { pass: true }); }
     titulo([['¿TE ASUSTASTE', BL], ['ESTA SEMANA?', ORO]], 430, 88, 1);
-    tarjetaIGmini(1030, ramp(t, c5.cierre + .4, .45), t, t5.tranq + .5);
-  }));
-else P.push(
-  plano(c5.cierre, 'yt-cierre', (t, k, q) => {
-    velo(ORO, .14, 505, 900);
-    titulo([['¿TE ASUSTASTE', BL], ['ESTA SEMANA?', ORO]], 430, 88, 1);
-    tarjetaYT(800, ramp(t, c5.cierre + .1, .45), t, t5.club);
+    if (V === 'ig') tarjetaIGmini(1030, ramp(t, c5.cierre + .4, .45), t, t5.tranq + .5);
+    else tarjetaYTmini(1030, ramp(t, c5.cierre + .4, .45), t, t5.tranq + .5);
   }));
 
 // sonidos propios (los cortes ya ponen whoosh o cinta)
@@ -614,7 +617,7 @@ ev(c2.mismos + .2, 'moneda'); ev(c2.sellos + .15, 'sello'); ev(c2.sellos + .55, 
 ev(c3.pasa + .1, 'sube'); ev(t3.salida, 'pop'); ev(c3.hoja + .1, 'cinta'); ev(t3.d2010 - .1, 'sello'); ev(c3.grieta + .4, 'impacto'); ev(c3.cambio + .6, 'clic');
 ev(c3.candados + .3, 'whoosh'); ev(c3.candados + 1.3, 'impacto'); ev(c3.borrador + .15, 'sello'); ev(c3.btc + .6, 'clic'); ev(c3.app + .4, 'pop');
 ev(c4.balanza + .2, 'cinta'); ev(c4.carrera + .2, 'whoosh'); ev(c4.op + .1, 'sello');
-if (V === 'ig') { ev(c5.preg + .2, 'clic'); ev(t5.asust, 'pop'); ev(t5.tranq, 'pop'); } else { ev(c5.preg + .2, 'clic'); ev(t5.club, 'clic'); }
+ev(c5.preg + .2, 'clic'); ev(t5.asust, 'pop'); ev(t5.tranq, 'pop');
 
 arrancar({
   planos: P, fantasma, maxSub: 60,
@@ -685,7 +688,7 @@ armaSubs(); window.listo = window.listo.then(r => { armaSubs(); return r; });
 { const s0 = subtitulos; subtitulos = t => { const dy = t < INI('02') - .05 ? -112 : -64; X.save(); X.translate(0, dy); s0(t); X.restore();
     if (window.SUBCAJA) { window.SUBCAJA.y0 += dy; window.SUBCAJA.y1 += dy; } }; }
 // encima de todo (sobre el hud): los tres avisos fijos, «Sin pedirte…» en el bloque 01, el rótulo de Satoshi y el de la opinión
-const AVISOS = ['Contenido educativo. No constituye recomendación de inversión.', 'Invertir en cripto implica riesgo de perder capital.', 'Voz generada con IA (clon de la voz de Lean)'];
+const AVISOS = ['Contenido educativo. No constituye recomendación de inversión.', 'Invertir en cripto implica riesgo de perder capital.'];
 const SINP = 'Sin pedirte que compres ni vendas';
 function avisos(t) { X.save(); X.setTransform(1, 0, 0, 1, 0, 0);
   const g = X.createLinearGradient(0, 1352, 0, 1372); g.addColorStop(0, 'rgba(3,8,15,0)'); g.addColorStop(1, 'rgba(3,8,15,.9)'); X.fillStyle = g; X.fillRect(0, 1346, 1080, 20);
