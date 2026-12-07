@@ -1,0 +1,85 @@
+{
+ "fecha": "2026-12-07",
+ "video": "V1u6Ug5XUIQ",
+ "antes": {
+  "kind": "youtube#video",
+  "etag": "3808a8u97WesXh_ReYSRfjLAza0",
+  "id": "V1u6Ug5XUIQ",
+  "snippet": {
+   "publishedAt": "2026-12-07T01:35:02Z",
+   "channelId": "UC2_-XjgJ9kpNE-RBR3wruSg",
+   "title": "6 de diciembre de 2026",
+   "description": "",
+   "thumbnails": {
+    "default": {
+     "url": "https://i.ytimg.com/vi/V1u6Ug5XUIQ/default.jpg",
+     "width": 120,
+     "height": 90
+    },
+    "medium": {
+     "url": "https://i.ytimg.com/vi/V1u6Ug5XUIQ/mqdefault.jpg",
+     "width": 320,
+     "height": 180
+    },
+    "high": {
+     "url": "https://i.ytimg.com/vi/V1u6Ug5XUIQ/hqdefault.jpg",
+     "width": 480,
+     "height": 360
+    }
+   },
+   "channelTitle": "Real Investors Club",
+   "categoryId": "27",
+   "liveBroadcastContent": "none",
+   "defaultLanguage": "es",
+   "localized": {
+    "title": "6 de diciembre de 2026",
+    "description": ""
+   },
+   "defaultAudioLanguage": "es"
+  },
+  "status": {
+   "uploadStatus": "processed",
+   "privacyStatus": "public",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "madeForKids": false
+  }
+ },
+ "despues": {
+  "id": "V1u6Ug5XUIQ",
+  "snippet": {
+   "title": "Tu Bitcoin vale 26 % menos: fue miedo, no un robo #Shorts",
+   "description": "Bitcoin pasó de US$ 58.868 (cierre del 02/12/2026) a unos US$ 43.651 (06/12): −26 %. La caída vino del miedo a una computadora que algún día podría robar Bitcoin, de un rumor sin pruebas y de liquidaciones en cadena. El aviso de la NSA, la CISA y la Casa Blanca (02/12) decía «no es una amenaza inmediata y generalizada», y no se conoce ningún robo así.\n\nLa idea de Satoshi (BitcoinTalk, 14/06/2010) era sobre otra pieza del sistema (el hash), no sobre los candados: no fue un plan contra esta computadora. Lo que hoy se discute son borradores sin fecha (BIP-360 y BIP-361).\n\n¿Te asustaste esta semana? Te leo en los comentarios.\n\nDatos: Yahoo Finance (BTC-USD); declaración NSA-CISA-ONCD (02/12/2026); declaración de nueve desarrolladores de Bitcoin (03/12/2026); BitcoinTalk (14/06/2010); BIP-360 y BIP-361 (borradores).\n\nContenido educativo. No constituye recomendación de inversión. Invertir en cripto implica riesgo de perder capital.",
+   "tags": [
+    "bitcoin",
+    "bitcoin hoy",
+    "caida de bitcoin",
+    "computacion cuantica bitcoin",
+    "criptomonedas",
+    "real investors club"
+   ],
+   "categoryId": "27",
+   "defaultLanguage": "es",
+   "defaultAudioLanguage": "es"
+  },
+  "status": {
+   "privacyStatus": "public",
+   "selfDeclaredMadeForKids": false,
+   "containsSyntheticMedia": false
+  }
+ },
+ "playlists": [
+  [
+   "Shorts de Real Investors Club",
+   "PLIpcK30CCatM",
+   "ok"
+  ],
+  [
+   "Noticias y conceptos de trading en 1 minuto",
+   "PLQNFhTbDHaU0",
+   "ok"
+  ]
+ ],
+ "comentario": "UgzVdo-qBnNyhH3o8Yh4AaABAg"
+}
