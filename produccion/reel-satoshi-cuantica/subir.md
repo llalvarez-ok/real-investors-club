@@ -3,8 +3,8 @@
 Nuestra versión de https://www.instagram.com/reel/Dgku-ERBuS6/, rehecha para novatos. Lean: «sigue sin gustarme pero producilo y probemos para saber si yo soy el equivocado». **Es una prueba.**
 
 - Guion v4b de Federico; panel de novatos 6/6 al segundo 3 y 4/6 al final; cumplimiento de Laura; APROBADO de Carolina (guion y video) en `analisis/calidad/2026-12-06-reel-satoshi-guion.md` y `-video.md`.
-- **Voz grabada por Lean (07/12/2026).** La versión con el clon (06/12) la rechazó Lean («parece desanimado»): el Short `FhDZmiP0ctc` pasó a privado. Su toma (95,6 s) se cortó sin la retoma del aviso ni la pausa de 7 s, con la cadena de estudio de `voz_grabada.py`. **Sin contenido sintético.** Lean cambió palabras: «Hoy», «el día miércoles», «no fue un robo», «No existe hasta el momento un robo así», «mucho más lento», «no es una recomendación».
-- IG y YT de ~64 s (con el clon eran 54,5 s), −14 LUFS, toma media 2,7 s, 0 % quieto. Escena de Renata en `escena.html` (v2 en `escena-v2.html`).
+- **Voz grabada por Lean (07/12/2026).** La versión con el clon (06/12) la rechazó Lean («parece desanimado»): el Short `FhDZmiP0ctc` pasó a privado. Su toma (95,6 s) se cortó sin la primera toma de la frase inicial (la dijo dos veces), sin la retoma del aviso ni la pausa larga, con la cadena de estudio de `voz_grabada.py`. **Sin contenido sintético.** Lean cambió palabras: «Hoy», «el día miércoles», «no fue un robo», «No existe hasta el momento un robo así», «mucho más lento», «no es una recomendación».
+- IG y YT de ~58 s (con el clon eran 54,5 s), −14 LUFS, toma media 2,7 s, 0 % quieto. Escena de Renata en `escena.html` (v2 en `escena-v2.html`).
 - **Vigencia:** «un cuarto menos que el miércoles» y el −26 % valen esta semana y con Bitcoin a ±5 % de 43.651. Si no, regenerar la 01_00 y el saldo del celular.
 - **Choque:** el Reel del miedo del 05/12 (`produccion/reel-btc-miedo-ia/`, sin publicar) cuenta el mismo hecho. Publicar uno solo, o este unos días después.
 - **Cómo medimos quién tenía razón (Carolina):** salida a los 3 s en Instagram contra Bitcoin zonas (35,8 %) y Corea (37,3 %). Si se va más del 50 %, gana Lean.
