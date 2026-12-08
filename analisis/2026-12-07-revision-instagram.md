@@ -52,3 +52,14 @@ La regla acordada el 06/12 es mirar la salida a los 3 s a las 48 h, **el 09/12**
 4. **Un Reel por día de lunes a viernes durante dos semanas:** Bitcoin 3 veces y oro 2, siempre con un nivel y un seguimiento.
 5. **Cerrar con una pregunta de dos opciones** («¿llega a X o vuelve a Y?») y no con «comentá una palabra».
 6. **El link:** que la historia diaria lleve el sticker de link al vivo o al último video de YouTube. El de la bio no lo toca nadie.
+
+## Actualización 08/12/2026: el Satoshi perdió la prueba
+
+A las ~24 h, el Reel de Satoshi con la voz de Lean llegó a **183 cuentas**, con **70,9 % de salida a los 3 s**, 8,5 s vistos en promedio y 0 guardados. Superó por mucho el 50 % acordado: **Lean tenía razón**, el guion «para novatos» no atrapa. Lean dijo que no está conforme con el progreso ni con el contenido de Instagram.
+
+Propuesta nueva, pendiente de Lean: que Lean hable y nosotros editemos rápido.
+- Lean graba de 30 a 45 s con su lectura del día y el nivel que mira.
+- Nosotros sumamos el gráfico real, los subtítulos y los cortes, y se lo devolvemos en menos de 1 h.
+- Sin guionistas, sin fábulas y sin clon. Un Reel por día hábil durante dos semanas.
+- Vara: menos del 45 % de salida a los 3 s.
+- Los agentes solo verifican los datos, cuidan el cumplimiento y editan.
